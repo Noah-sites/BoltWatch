@@ -1,5 +1,8 @@
 {
   "players": {
+    "attempted": "2026-12-07T16:43:09+00:00",
+    "check_status": "ok",
+    "checked": "2026-12-07T16:43:09+00:00",
     "data": [
       {
         "a": 4,
@@ -275,6 +278,9 @@
     "updated": "2026-12-07T00:12:38+00:00"
   },
   "schedule": {
+    "attempted": "2026-12-07T16:43:09+00:00",
+    "check_status": "ok",
+    "checked": "2026-12-07T16:43:09+00:00",
     "data": [
       {
         "against": 5,
@@ -1122,6 +1128,9 @@
   "schema": 1,
   "season": 20262027,
   "standings": {
+    "attempted": "2026-12-07T16:43:09+00:00",
+    "check_status": "ok",
+    "checked": "2026-12-07T16:43:09+00:00",
     "data": {
       "division": "Atlantic",
       "ga": 83,
