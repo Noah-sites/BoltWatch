@@ -12,7 +12,8 @@ readSaved();
 function pickLine(p){let lines=p.lines;return [...lines].sort((a,b)=>(b.gp??-1)-(a.gp??-1))[0]}
 function stat(label,value){return '<div class="stat"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>'}
 function metric(label,value){return '<div class="metric"><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>'}
-function photoFor(p){const mapped=PLAYER_PHOTOS[p.name];if(mapped)return ['portrait','nhl'].includes(mapped[3])?mapped:null;return (p.id?['https://assets.nhle.com/mugs/nhl/20262027/TBL/'+Number(p.id)+'.png','https://www.nhl.com/player/'+Number(p.id),'NHL','nhl']:null)}
+function currentNhlPhoto(id){return ['https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/assets/player-headshots/nhl-20262027-'+Number(id)+'.png','https://www.nhl.com/player/'+Number(id),'NHL · Tampa Bay 2026–27','nhl']}
+function photoFor(p){const mapped=PLAYER_PHOTOS[p.name];if(mapped&&/^https:\/\/assets\.nhle\.com\/mugs\/nhl\/20262027\/TBL\/\d+\.png$/.test(mapped[0]))return currentNhlPhoto(mapped[0].match(/(\d+)\.png$/)[1]);if(mapped)return ['portrait','nhl'].includes(mapped[3])?mapped:null;return Number(p.id)>=8000000?currentNhlPhoto(p.id):null}
 function portrait(p){const photo=photoFor(p);return '<div class="portrait '+(photo?esc(photo[3]):'')+'"><span class="initials">'+esc(initials(p))+'</span>'+(photo?'<img alt="'+esc(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(photo[0])+'" data-fallback="'+esc(photo[4]||'')+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\'}else{this.hidden=true}">':'')+'</div>'}
 function render(){
 const q=$('search').value.toLowerCase(),sort=$('sort').value;

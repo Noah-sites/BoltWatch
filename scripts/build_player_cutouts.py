@@ -16,6 +16,29 @@ manifest_path = ROOT / "manifest.json"
 manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
 source = Path("data/scouting-photos.js").read_text()
 photos = json.loads(re.search(r"const PLAYER_PHOTOS=(\{[\s\S]*?\});", source).group(1))
+# Current NHL photos must be real, current-season Tampa Bay roster portraits.
+# Never publish an old-team image or a grayscale placeholder as a current mug.
+current_nhl = {p["name"]: p["id"] for p in json.loads(Path("data/nhl.json").read_text())["players"]["data"]
+               if isinstance(p.get("id"), int)}
+for name, player_id in current_nhl.items():
+    photos[name] = [f"https://assets.nhle.com/mugs/nhl/20262027/TBL/{player_id}.png",
+                    f"https://www.nhl.com/player/{player_id}", "NHL · Tampa Bay 2026–27", "nhl"]
+
+def is_current_hockey_portrait(im):
+    # Reject NHL's grayscale silhouette and images without a visible blue jersey.
+    # The official TBL seasonal URL is the only accepted source.
+    sample = im.convert("RGBA")
+    bounds = sample.getchannel("A").point(lambda a: 255 if a >= 128 else 0).getbbox()
+    if not bounds:
+        return False
+    sample = sample.crop(bounds)
+    lower = sample.crop((0, int(sample.height * 0.72), sample.width, sample.height))
+    pixels = [(r,g,b) for r,g,b,a in lower.getdata() if a >= 128]
+    if not pixels:
+        return False
+    blue = sum(b > r * 1.16 and b > g * 1.06 and b-r >= 18 for r,g,b in pixels)
+    return blue / len(pixels) >= 0.055
+
 session = requests.Session()
 session.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"})
 model = None
@@ -25,7 +48,7 @@ for name, photo in photos.items():
         failures.append(name + " (not a headshot source)")
         continue
     urls = list(dict.fromkeys(u for u in [photo[0], photo[4] if len(photo)>4 else ""] if u.startswith("https://")))
-    key = hashlib.sha256((name + "|" + "|".join(urls)).encode()).hexdigest()[:20]
+    key = hashlib.sha256((name + "|" + "|".join(urls) + ("|strict-tbl-v1" if name in current_nhl else "")).encode()).hexdigest()[:20]
     path = ROOT / (key + ".png")
     if not path.exists():
         result = None
@@ -58,6 +81,9 @@ for name, photo in photos.items():
                     solid = sum(alpha.histogram()[128:]) / (out.width * out.height)
                     if not 0.06 < solid < 0.99:
                         continue
+                    if name in current_nhl and not is_current_hockey_portrait(out):
+                        print(f"{name}: rejected placeholder or non-Lightning jersey", flush=True)
+                        continue
                     out.thumbnail((320,320))
                     result = out
                     break
@@ -65,6 +91,10 @@ for name, photo in photos.items():
                 print(f"{name}: source unavailable ({type(exc).__name__})", flush=True)
         if result is None:
             failures.append(name)
+            if name in current_nhl:
+                for url in urls:
+                    manifest.pop(url, None)
+                (Path("assets/player-headshots") / f"nhl-20262027-{current_nhl[name]}.png").unlink(missing_ok=True)
             continue
         result.save(path, optimize=True)
     for url in list(dict.fromkeys(urls + photo[5:])):
@@ -92,6 +122,9 @@ for name, photo in photos.items():
     path = Path(path_str)
     with Image.open(path) as src:
         im = src.convert("RGBA")
+        if name in current_nhl and not is_current_hockey_portrait(im):
+            (HEAD / f"nhl-20262027-{current_nhl[name]}.png").unlink(missing_ok=True)
+            continue
         bounds = im.getchannel("A").point(lambda a: 255 if a >= 32 else 0).getbbox()
         if not bounds:
             continue
@@ -117,6 +150,8 @@ for name, photo in photos.items():
         canvas.alpha_composite(im, ((320-im.width)//2, 320-im.height))
         # Version the rendered asset, so browsers cannot keep the old tiny image.
         dest = HEAD / (hashlib.sha256((path.stem + "|framing-v2").encode()).hexdigest()[:20] + ".png")
+        if name in current_nhl:
+            dest = HEAD / f"nhl-20262027-{current_nhl[name]}.png"
         canvas.save(dest, optimize=True)
     for url in photo[:1] + photo[4:5]:
         head_manifest[url] = dest.as_posix()

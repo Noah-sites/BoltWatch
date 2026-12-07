@@ -17,11 +17,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/whl/60x60/29470.jpg"
   ],
   "Andrei Vasilevskiy": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8476883.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476883.png",
     "https://www.nhl.com/player/8476883",
-    "NHL (2025–26 portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476883.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Andrew Bruder": [
     "https://assets.leaguestat.com/echl/60x60/10774.jpg",
@@ -31,11 +30,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/10774.jpg"
   ],
   "Anthony Cirelli": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8478519.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478519.png",
     "https://www.nhl.com/player/8478519",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478519.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Benjamin Rautiainen": [
     "https://liiga-backend-prod.s3.eu-north-1.amazonaws.com/2027/362185137%3Atappara/33490124.png",
@@ -46,11 +44,10 @@ const PLAYER_PHOTOS={
     "https://www.sjry.fi/media/filer_public_thumbnails/filer_public/e2/e6/e2e6ce41-6d1f-4c9c-8bba-b4b150982ccf/sjry-saitti_rautiainen.jpg__1000x1000_q85_crop_subsampling-2_upscale.jpg"
   ],
   "Brandon Hagel": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8479542.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8479542.png",
     "https://www.nhl.com/player/8479542",
-    "NHL (2025–26 portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8479542.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Brandon Saigeon": [
     "https://assets.leaguestat.com/echl/60x60/8284.jpg",
@@ -60,11 +57,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/8284.jpg"
   ],
   "Brayden Point": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8478010.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478010.png",
     "https://www.nhl.com/player/8478010",
-    "NHL (2025–26 portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478010.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Brendan Furry": [
     "https://assets.leaguestat.com/ahl/240x240/9693.jpg",
@@ -94,11 +90,10 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "Charle-Edouard D'Astous": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8480426.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8480426.png",
     "https://www.nhl.com/player/8480426",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8480426.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Clark Bishop": [
     "https://assets.leaguestat.com/ahl/240x240/6453.jpg",
@@ -129,11 +124,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/11078.jpg"
   ],
   "Conor Geekie": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8483447.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8483447.png",
     "https://www.nhl.com/player/8483447",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8483447.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Cooper Flinton": [
     "https://assets.leaguestat.com/ahl/240x240/10526.jpg",
@@ -164,25 +158,22 @@ const PLAYER_PHOTOS={
     "https://www.iihf.com/_next/image?q=75&url=https%3A%2F%2Fphoto.iihf.hockey%2Fzenphoto%2Falbums%2F2020-wm20-422%2Fportraits%2FIHRUS12609200001.jpg&w=2560"
   ],
   "Dennis Hildeby": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TOR/8483710.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8483710.png",
     "https://www.nhl.com/player/8483710",
-    "NHL · Toronto-era roster portrait",
-    "nhl",
-    "https://assets.leaguestat.com/ahl/240x240/9679.jpg"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Dominic James": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8483752.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8483752.png",
     "https://www.nhl.com/player/8483752",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8483752.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Dylan Duke": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8482663.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482663.png",
     "https://www.nhl.com/player/8482663",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482663.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Dyllan Gill": [
     "https://assets.leaguestat.com/ahl/240x240/10393.jpg",
@@ -199,18 +190,16 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/ahl/60x60/9381.jpg"
   ],
   "Emil Lilleberg": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8482929.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482929.png",
     "https://www.nhl.com/player/8482929",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482929.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Erik Cernak": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8478416.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478416.png",
     "https://www.nhl.com/player/8478416",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478416.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Ethan Czata": [
     "https://assets.leaguestat.com/ohl/240x240/8964.jpg",
@@ -253,11 +242,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/ahl/60x60/9901.jpg"
   ],
   "Gage Goncalves": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8482201.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482201.png",
     "https://www.nhl.com/player/8482201",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482201.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Grant Spada": [
     "https://assets.leaguestat.com/ohl/240x240/9063.jpg",
@@ -293,18 +281,16 @@ const PLAYER_PHOTOS={
     "nhl"
   ],
   "Ilya Mikheyev": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8481624.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481624.png",
     "https://www.nhl.com/player/8481624",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481624.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "J.J. Moser": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8482655.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482655.png",
     "https://www.nhl.com/player/8482655",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482655.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Jack Dougherty": [
     "https://assets.leaguestat.com/echl/60x60/9581.jpg",
@@ -326,18 +312,16 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "Jake Guentzel": [
-    "https://a.espncdn.com/i/headshots/nhl/players/full/3042083.png",
-    "https://www.espn.com/nhl/player/_/id/3042083",
-    "ESPN",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8477404.png"
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8477404.png",
+    "https://www.nhl.com/player/8477404",
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Jakob Pelletier": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8481592.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481592.png",
     "https://www.nhl.com/player/8481592",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481592.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Jan Golicic": [
     "https://www.eishockey.info/photos/20251001-Jan-Golicic-Tampa-Bay-Lightning-460-NHL-Media.jpg",
@@ -346,11 +330,10 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "Jansen Harkins": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8478424.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478424.png",
     "https://www.nhl.com/player/8478424",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478424.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Jarod Crespo": [
     "https://assets.leaguestat.com/echl/60x60/11411.jpg",
@@ -373,11 +356,10 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "Jeffrey Viel": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8479705.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8479705.png",
     "https://www.nhl.com/player/8479705",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8479705.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Joe Connor": [
     "https://www.collegehockeynews.com/images/hs/team/041/059224_joe_connor.jpg",
@@ -386,11 +368,10 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "John Carlson": [
-    "https://a.espncdn.com/i/headshots/nhl/players/full/5118.png",
-    "https://www.espn.com/nhl/player/_/id/5118",
-    "ESPN",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8474590.png"
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8474590.png",
+    "https://www.nhl.com/player/8474590",
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "John Parker-Jones": [
     "https://assets.leaguestat.com/echl/60x60/9449.jpg",
@@ -453,11 +434,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/11631.jpg"
   ],
   "Lucas Mercuri": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8482518.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482518.png",
     "https://www.nhl.com/player/8482518",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8482518.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Luciano Wilson": [
     "https://assets.leaguestat.com/echl/60x60/11265.jpg",
@@ -501,11 +481,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/ahl/60x60/8884.jpg"
   ],
   "Max Crozier": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8481719.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481719.png",
     "https://www.nhl.com/player/8481719",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481719.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Max Vilén": [
     "https://assets.leaguestat.com/lhjmq/240x240/23761.jpg",
@@ -564,18 +543,16 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/10716.jpg"
   ],
   "Nick Abruzzese": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8481720.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481720.png",
     "https://www.nhl.com/player/8481720",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481720.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Nikita Kucherov": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8476453.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476453.png",
     "https://www.nhl.com/player/8476453",
-    "NHL (2025–26 portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476453.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Noah Steen": [
     "https://assets.leaguestat.com/ahl/240x240/11025.jpg",
@@ -599,11 +576,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/ahl/60x60/8484.jpg"
   ],
   "Pontus Holmberg": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8480995.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8480995.png",
     "https://www.nhl.com/player/8480995",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8480995.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Roman Luttsev": [
     "https://img.khl.ru/teamplayers/15522/42067/320.jpg",
@@ -621,18 +597,16 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/8222.jpg"
   ],
   "Ryan McDonagh": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8474151.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8474151.png",
     "https://www.nhl.com/player/8474151",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8474151.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Sam O'Reilly": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8484770.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8484770.png",
     "https://www.nhl.com/player/8484770",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8484770.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Scott Ratzlaff": [
     "https://assets.leaguestat.com/echl/60x60/11084.jpg",
@@ -642,11 +616,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/11084.jpg"
   ],
   "Scott Sabourin": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8477149.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8477149.png",
     "https://www.nhl.com/player/8477149",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8477149.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Shawn Element": [
     "https://assets.leaguestat.com/ahl/240x240/8837.jpg",
@@ -712,11 +685,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/7708.jpg"
   ],
   "Victor Hedman": [
-    "https://a.espncdn.com/i/headshots/nhl/players/full/5157.png",
-    "https://www.espn.com/nhl/player/_/id/5157",
-    "ESPN",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8475167.png"
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8475167.png",
+    "https://www.nhl.com/player/8475167",
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Warren Clark": [
     "https://www.collegehockeynews.com/images/hs/team/042/059655_warren_clark.jpg",
@@ -725,11 +697,10 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "Yanni Gourde": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8476826.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476826.png",
     "https://www.nhl.com/player/8476826",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476826.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ],
   "Zach Faremouth": [
     "https://assets.leaguestat.com/echl/60x60/10780.jpg",
@@ -746,10 +717,9 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/9677.jpg"
   ],
   "Zemgus Girgensons": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8476878.png",
+    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476878.png",
     "https://www.nhl.com/player/8476878",
-    "NHL (seasonal portrait)",
-    "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8476878.png"
+    "NHL · Tampa Bay 2026–27",
+    "nhl"
   ]
 };
