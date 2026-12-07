@@ -150,7 +150,8 @@ for name, photo in photos.items():
         # Use visual-review overrides for waist-up poses, preserving the head and
         # upper jersey rather than squeezing the entire torso into a tiny tile.
         torso_crop = {"Benjamin Rautiainen": 0.60, "Caleb Heil": 0.62,
-                      "Aiden Foster": 0.72, "Holden Wale": 0.70}
+                      "Aiden Foster": 0.54, "Holden Wale": 0.70,
+                      "Kristóf Papp": 0.66}
         if name in torso_crop:
             im = im.crop((0, 0, im.width, max(1, round(im.height * torso_crop[name]))))
         # Pillow.thumbnail never enlarges a small image; resize explicitly.
@@ -159,6 +160,12 @@ for name, photo in photos.items():
                  "Hagen Burrows", "Everett Baldwin", "Ethan Hay"}
         low_res = min(im.size) < 100
         target_h = 220 if low_res or name in tight else 272
+        if low_res and name in {"Ethan Szmagaj", "Nathan Dunkley", "Aaron Luchuk", "Luciano Wilson"}:
+            target_h = 260
+        # Match the reference head-and-shoulders scale for these audited sources.
+        target_h = {"Aiden Foster": 272, "Kristóf Papp": 265,
+                    "Joona Saarelainen": 272, "Jack Harvey": 272,
+                    "Oleg Kulebiakin": 272}.get(name, target_h)
         if name == "Joona Saarelainen":
             target_h = 272
         scale = min(304 / im.width, target_h / im.height)
@@ -167,7 +174,7 @@ for name, photo in photos.items():
         canvas = Image.new("RGBA", (320, 320))
         canvas.alpha_composite(im, ((320-im.width)//2, 320-im.height))
         # Version the rendered asset, so browsers cannot keep the old tiny image.
-        dest = HEAD / (hashlib.sha256((path.stem + "|framing-v2").encode()).hexdigest()[:20] + ".png")
+        dest = HEAD / (hashlib.sha256((path.stem + ("|framing-v3" if name in {"Aiden Foster", "Kristóf Papp", "Ethan Szmagaj", "Nathan Dunkley", "Aaron Luchuk", "Luciano Wilson", "Oleg Kulebiakin"} else "|framing-v2")).encode()).hexdigest()[:20] + ".png")
         if name in current_nhl:
             dest = HEAD / f"nhl-20262027-{current_nhl[name]}.png"
         canvas.save(dest, optimize=True)

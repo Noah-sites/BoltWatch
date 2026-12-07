@@ -2,7 +2,8 @@
 (() => {
   const raw = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/';
   const published = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/b06a62237e4703cb7c97e64139a439925cbd226b/';
-  const rev = 'b06a62237e47';
+  const rev = 'audit3';
+  const manifestRev = Date.now().toString(36);
   let manifest = null;
   const pending = new WeakMap();
   const valid = /^assets\/player-(?:cutouts|headshots)\/[a-f0-9]{20}\.png$|^assets\/player-headshots\/nhl-20262027-\d+\.png$/;
@@ -15,7 +16,7 @@
     const entry = official ? manifest[official] : manifest[original] || manifest[img.dataset.fallback];
     if (!entry || !valid.test(entry) || pending.get(img) === entry) return;
     pending.set(img, entry);
-    const urls = [raw+entry+'?v='+rev, published+entry, entry+'?v='+rev];
+    const urls = [entry+'?v='+rev, raw+entry+'?v='+rev, ...(nhlId?[published+entry]:[])];
     function attempt(i) {
       if (i >= urls.length || !img.isConnected) return;
       const url = urls[i];
@@ -49,9 +50,9 @@
   (async()=>{
     const combined = {};
     for (const folder of ['player-cutouts','player-headshots']) {
-      for (const base of ['',published,raw]) {
+      for (const base of ['',raw]) {
         try {
-          const r = await fetch(base+'assets/'+folder+'/manifest.json?v='+rev,{cache:'no-cache'});
+          const r = await fetch(base+'assets/'+folder+'/manifest.json?v='+manifestRev,{cache:'no-cache'});
           if (!r.ok) continue;
           const data = await r.json();
           if (data && typeof data==='object' && !Array.isArray(data))

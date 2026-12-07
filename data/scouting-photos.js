@@ -3,9 +3,9 @@
    League assets may be unavailable for individual IDs; renderers retain initials in that case. */
 const PLAYER_PHOTOS={
   "Aaron Luchuk": [
-    "https://assets.leaguestat.com/echl/60x60/7725.jpg",
+    "https://assets.leaguestat.com/echl/240x240/7725.jpg",
     "https://echl.com/players/7725/aaron-luchuk",
-    "ECHL",
+    "ECHL · roster portrait",
     "portrait",
     "https://assets.leaguestat.com/echl/60x60/7725.jpg"
   ],
@@ -222,9 +222,9 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "Ethan Szmagaj": [
-    "https://assets.leaguestat.com/echl/60x60/10797.jpg",
+    "https://assets.leaguestat.com/echl/240x240/10797.jpg",
     "https://echl.com/players/10797/ethan-szmagaj",
-    "ECHL",
+    "ECHL · roster portrait",
     "portrait",
     "https://assets.leaguestat.com/echl/60x60/10797.jpg"
   ],
@@ -420,9 +420,9 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/10176.jpg"
   ],
   "Kristóf Papp": [
-    "https://assets.leaguestat.com/echl/60x60/10689.jpg",
+    "https://assets.leaguestat.com/echl/240x240/10689.jpg",
     "https://echl.com/players/10689/kristof-papp",
-    "ECHL",
+    "ECHL · roster portrait",
     "portrait",
     "https://assets.leaguestat.com/echl/60x60/10689.jpg"
   ],
@@ -440,9 +440,9 @@ const PLAYER_PHOTOS={
     "nhl"
   ],
   "Luciano Wilson": [
-    "https://assets.leaguestat.com/echl/60x60/11265.jpg",
+    "https://assets.leaguestat.com/echl/240x240/11265.jpg",
     "https://echl.com/players/11265/luciano-wilson",
-    "ECHL",
+    "ECHL · roster portrait",
     "portrait",
     "https://assets.leaguestat.com/echl/60x60/11265.jpg"
   ],
@@ -536,9 +536,9 @@ const PLAYER_PHOTOS={
     "portrait"
   ],
   "Nathan Dunkley": [
-    "https://assets.leaguestat.com/echl/60x60/10716.jpg",
+    "https://assets.leaguestat.com/echl/240x240/10716.jpg",
     "https://echl.com/players/10716/nathan-dunkley",
-    "ECHL",
+    "ECHL · roster portrait",
     "portrait",
     "https://assets.leaguestat.com/echl/60x60/10716.jpg"
   ],
@@ -562,11 +562,11 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/ahl/60x60/11025.jpg"
   ],
   "Oleg Kulebiakin": [
-    "https://assets.leaguestat.com/lhjmq/240x240/23745.jpg",
-    "https://chl.ca/lhjmq-mooseheads/players/23745",
-    "QMJHL",
+    "https://www.surlabande.com/media/d8f9403eb5854f20850406662bce18ee.webp",
+    "https://www.surlabande.com/blog/article/moosheads-dhalifax-2025-2026/",
+    "Sur la bande · Halifax roster portrait",
     "portrait",
-    "https://www.surlabande.com/media/d8f9403eb5854f20850406662bce18ee.webp"
+    "https://assets.leaguestat.com/lhjmq/240x240/23745.jpg"
   ],
   "Olivier Rodrigue": [
     "https://assets.leaguestat.com/ahl/240x240/8484.jpg",
