@@ -140,14 +140,19 @@ def main():
             data = NORMALIZERS[key](request(endpoint))
             prior = db.get(key,{}).get("data")
             guard(key, prior, data)
+            now = datetime.now(timezone.utc).isoformat(timespec="seconds")
             if prior != data:
-                db[key] = {"updated":datetime.now(timezone.utc).isoformat(timespec="seconds"),"data":data}
-                changed = True
+                db[key] = {"updated":now,"data":data}
                 print(key, "updated")
             else:
                 print(key, "unchanged")
+            db[key].update(checked=now, attempted=now, check_status="ok")
+            changed = True
         except Exception as exc:
             errors += 1
+            if key in db:
+                db[key].update(attempted=datetime.now(timezone.utc).isoformat(timespec="seconds"), check_status="error")
+                changed = True
             print(f"::warning::{key} retained previous data: {exc}")
     if changed:
         DEST.parent.mkdir(parents=True, exist_ok=True)
