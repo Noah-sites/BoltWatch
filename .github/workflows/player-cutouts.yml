@@ -1,6 +1,8 @@
 name: Player portrait cutouts
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '45 19 * * *'
   push:
     branches: [main]
     paths:
