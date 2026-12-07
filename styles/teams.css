@@ -21,3 +21,8 @@ header .site-nav a:hover{color:var(--text);background:#122541}
 .schedule-team{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;white-space:nowrap}
 .schedule-team-logo{display:block;width:24px;height:24px;object-fit:contain;background:transparent;flex:0 0 24px}
 .schedule-team-logo[hidden]{display:none}
+
+/* NHL opponent logos: match existing compact schedule crests. */
+.schedule-opponent{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.schedule-opponent-logo{display:block;width:24px;height:24px;object-fit:contain;background:transparent;flex:0 0 24px}
+.schedule-opponent-logo[hidden]{display:none}
