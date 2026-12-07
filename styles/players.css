@@ -220,3 +220,6 @@ main:not(.advanced-layout){max-width:1280px}
 .sidebar .injury-report .kicker{letter-spacing:.5px;font-size:9px}
 .sidebar .injury-report h2{font-size:15px;white-space:nowrap}
 .sidebar .injury-count{font-size:10px;padding:3px 5px}
+
+/* Compact, accessible watchlist star toggle. */
+.scroll .player-identity .star{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;padding:0;margin:0;font-size:20px;line-height:1;border:0;background:transparent;color:#9aacc5;touch-action:manipulation}.scroll .player-identity .star.on{color:#ffc96b}.scroll .player-identity .star:hover{color:#ffc96b}.scroll .player-identity .star:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-radius:4px}
