@@ -187,10 +187,10 @@ function bwCardHydrateHockey(root,p,l){
 
 /* Microstats layout: a source-aware registry, with no synthetic data. */
 const BWPC_MICRO_GROUPS=[
- ['Shooting',[['goals','Goals'],['xGoals','MoneyPuck xG'],['shots','Shots on goal'],['inZoneShots','Non-rush unblocked attempts'],['rushShots','Rush unblocked attempts'],['shotsOffHDPasses','Shots off high-danger passes']]],
- ['Playmaking',[['primaryAssists','Primary assists'],['xAssists','xAssists'],['primaryShotAssists','Primary shot assists'],['inZoneShotAssists','In-zone shot assists'],['rushShotAssists','Rush shot assists'],['highDangerPasses','High-danger passes']]],
- ['Transition',[['zoneEntries','Zone entries'],['entriesWithPossession','Entries with possession'],['zoneExits','Zone exits'],['exitsWithPossession','Exits with possession']]],
- ['Skating & puck involvement',[['skatingSpeed','Top skating speed'],['forecheckInvolvement','Forecheck involvement'],['hits','Hits'],['dZonePuckTouches','D-zone puck touches']]]
+ ['Shooting',[['goals','Goals'],['xGoals','MoneyPuck xG'],['shots','Shots on goal'],['inZoneShots','Non-rush unblocked attempts'],['rushShots','Rush unblocked attempts'],['shotsOffHDPasses','Shots off high-danger passes'],['hdShots','High-danger attempts'],['hdXG','High-danger xG'],['rebounds','Rebounds created'],['maxShotSpeed','Top shot speed']]],
+ ['Playmaking',[['primaryAssists','Primary assists'],['secondaryAssists','Secondary assists'],['xAssists','xAssists'],['primaryShotAssists','Primary shot assists'],['inZoneShotAssists','In-zone shot assists'],['rushShotAssists','Rush shot assists'],['highDangerPasses','High-danger passes']]],
+ ['Transition',[['zoneEntries','Zone entries'],['entriesWithPossession','Entries with possession'],['zoneExits','Zone exits'],['exitsWithPossession','Exits with possession'],['offZoneTime','Offensive-zone puck time'],['neutralZoneTime','Neutral-zone puck time'],['defZoneTime','Defensive-zone puck time']]],
+ ['Skating & puck involvement',[['skatingSpeed','Top skating speed'],['forecheckInvolvement','Forecheck involvement'],['hits','Hits'],['dZonePuckTouches','D-zone puck touches'],['takeaways','Takeaways'],['giveaways','Giveaway avoidance'],['speedBursts','Speed bursts over 20 mph'],['distanceSkated','Total distance skated']]]
 ];
 function bwCardMicroEligible(p,l){return p.pos!=='G'&&l?.league==='NHL'&&l.gp>0}
 
@@ -199,7 +199,7 @@ function bwCardMicroMoneyPuck(p,l,doc){
  const id=Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0),row=doc.players?.[id];
  if(!row)return null;
  const metrics={};
- for(const [key,sourceKey] of Object.entries({goals:'goals',xGoals:'microXGoals',shots:'microShots',inZoneShots:'microNonRush',rushShots:'microRush',primaryAssists:'assists',hits:'microHits'})){
+ for(const [key,sourceKey] of Object.entries({goals:'goals',xGoals:'microXGoals',shots:'microShots',inZoneShots:'microNonRush',rushShots:'microRush',primaryAssists:'assists',hits:'microHits',hdShots:'microHDShots',hdXG:'microHDxG',rebounds:'microRebounds',secondaryAssists:'microSecondary',takeaways:'microTakeaways',giveaways:'microGiveaways'})){
   const m=row[sourceKey];if(!bwCardValidRank(m))continue;
   metrics[key]={rank:m.rank,source:'MoneyPuck.com',basis:((key==='inZoneShots'||key==='rushShots')?'Event-inferred rush classification; unblocked attempts · ':'')+'5v5 per 60 · '+m.v.toFixed(2)+' per 60 · '+m.n+' NHL positional peers · min. 200 min · updated '+String(doc.fetched).slice(0,10)};
  }
@@ -228,6 +228,11 @@ function bwCardMicroCombined(p,l,mp,edge){
  if(Number.isInteger(m?.rank)&&m.rank>=0&&m.rank<=100&&Number.isFinite(m.mph)&&m.mph>0&&m.mph<40){
   doc.players[id].metrics.skatingSpeed={rank:m.rank,source:'NHL EDGE',basis:'Maximum skating speed · '+m.mph.toFixed(2)+' mph · NHL EDGE qualifying skaters · all situations · updated '+String(edge.fetched).slice(0,10)};
  }
+ const specs={maxShotSpeed:['Maximum shot speed','mph',130],distanceSkated:['Season distance skated','mi',3000],speedBursts:['Season bursts over 20 mph','bursts',10000],offZoneTime:['Offensive-zone puck-time share','%',100],neutralZoneTime:['Neutral-zone puck-time share','%',100],defZoneTime:['Defensive-zone puck-time share','%',100]};
+ for(const [key,[label,unit,max]] of Object.entries(specs)){
+  const x=m?.metrics?.[key];if(!Number.isInteger(x?.rank)||x.rank<0||x.rank>100||!Number.isFinite(x.v)||x.v<0||x.v>max)continue;
+  doc.players[id].metrics[key]={rank:x.rank,source:'NHL EDGE',basis:label+' · '+x.v.toFixed(unit==='bursts'?0:1)+' '+unit+' · NHL EDGE qualifying skaters · all situations · updated '+String(edge.fetched).slice(0,10)};
+ }
  return doc;
 }
 
@@ -237,11 +242,11 @@ function bwCardMicroMarkup(p,l,doc=null){
  const player=doc?.season===20262027?doc?.players?.[id]:null;
  const rankFor=k=>{const m=player?.metrics?.[k];return Number.isInteger(m?.rank)&&m.rank>=0&&m.rank<=100&&typeof m.source==='string'&&m.source.trim()&&typeof m.basis==='string'&&m.basis.trim()?m:null};
  const valid=BWPC_MICRO_GROUPS.flatMap(([,metrics])=>metrics).filter(([k])=>rankFor(k)).length;
- const groups=BWPC_MICRO_GROUPS.map(([title,metrics])=>'<div class="bwpc-micro-group"><h4>'+esc(title)+'</h4><dl>'+metrics.map(([k,label])=>{
+ const groups=BWPC_MICRO_GROUPS.map(([title,metrics])=>[title,metrics.filter(([k])=>rankFor(k))]).filter(([,metrics])=>metrics.length).map(([title,metrics])=>'<div class="bwpc-micro-group"><h4>'+esc(title)+'</h4><dl>'+metrics.map(([k,label])=>{
    const m=rankFor(k);const tone=m?bwCardTone(m.rank):'pending';
    return '<div class="bwpc-micro-row" title="'+esc(m?m.source+' · '+m.basis:'Data not connected')+'"><dt>'+esc(label)+'</dt><dd class="'+tone+'" aria-label="'+esc(m?m.rank+' percentile; '+m.source+'; '+m.basis:'Not available')+'">'+(m?m.rank+'%':'—')+'</dd></div>';
  }).join('')+'</dl></div>').join('');
- return '<section class="bwpc-micro" id="bwpc-micro"><div class="bwpc-micro-header"><div><h3>Microstats</h3><p>'+(valid?'MoneyPuck · 5v5 per 60; NHL EDGE · top speed (all situations)':'No qualifying current-season data available')+'</p></div><span>2026–27 · '+esc(player?.kind==='projected'?'Projected':'Current season')+'</span></div><div class="bwpc-micro-grid">'+groups+'</div><div class="bwpc-micro-foot"><span>'+(valid?'Percentiles · '+valid+' of 20 metrics available':'No qualifying percentiles loaded')+'</span><div class="bwpc-micro-legend"><i></i><span>Low</span><i></i><span>Average</span><i></i><span>High</span></div></div></section>';
+ return '<section class="bwpc-micro" id="bwpc-micro"><div class="bwpc-micro-header"><div><h3>Microstats</h3><p>'+(valid?'MoneyPuck · 5v5 per 60; NHL EDGE · all situations':'No qualifying current-season data available')+'</p></div><span>2026–27 · '+esc(player?.kind==='projected'?'Projected':'Current season')+'</span></div><div class="bwpc-micro-grid">'+groups+'</div><div class="bwpc-micro-foot"><span>'+(valid?'Percentiles · '+valid+' metrics available':'No qualifying percentiles loaded')+'</span><div class="bwpc-micro-legend"><i></i><span>Low</span><i></i><span>Average</span><i></i><span>High</span></div></div></section>';
 }
 
 
