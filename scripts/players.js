@@ -68,41 +68,56 @@ function bwCardLine(p){
  return lines.find(l=>l.league==='NHL'&&l.gp>0)||lines.find(l=>l.gp>0)||lines[0]||null;
 }
 function bwCardGroup(p){return p.pos==='G'?'goalies':p.pos==='D'?'defensemen':'forwards'}
-function bwCardMetric(p,l,k){
- if(!l)return null;
- if(k==='ptsRate'||k==='gRate'||k==='aRate'||k==='wRate'){
-  const x=k==='ptsRate'?pts(l):l[k==='gRate'?'g':k==='aRate'?'a':'w'];
-  return Number.isFinite(x)&&l.gp>0?x/l.gp:null;
- }
- return Number.isFinite(l[k])?l[k]:null;
+function bwCardAdvancedSample(p,l,k){
+ if(!l||l.stints)return null;
+ const id=[p.name,l.league,l.team].join('|'),rec=advRecord(p,l),pos=possessionRecord(p,l);
+ let v,gp,source;
+ if((k==='sat'||k==='usat')&&Number.isFinite(pos?.[k])){v=pos[k];gp=pos.gp;source='possession:'+String(pos.provider||POSSESSION_SOURCE.name).toLowerCase()}
+ else if(k!=='sat'&&k!=='usat'&&Number.isFinite(LOG_SUPPLEMENT[id]?.[k]?.v)){const x=LOG_SUPPLEMENT[id][k];v=x.v;gp=x.gp;source=x.source}
+ else if(k!=='sat'&&k!=='usat'&&Number.isFinite(rec?.[k])){v=rec[k];gp=rec.agp;source='primary:'+rec.source}
+ else {const x=supplemental(p,l,k);if(!x)return null;v=x.v;gp=x.gp;source=/^usat_/.test(x.source)?'possession:onice':x.source}
+ if(!Number.isFinite(v)||!Number.isFinite(gp)||gp<5||!source)return null;
+ return {v,gp,source};
 }
+const BWPC_RATE_ADV={ixgRate:'ixg',gaxRate:'gax',sogRate:'sog',gsaxRate:'gsax',xgaRate:'xga'};
+const BWPC_ADV=new Set(['sat','usat','shpct','hdsv',...Object.keys(BWPC_RATE_ADV)]);
+function bwCardSample(p,l,k){
+ if(!l||!Number.isFinite(l.gp)||l.gp<5)return null;
+ if(BWPC_ADV.has(k)){const base=BWPC_RATE_ADV[k]||k,a=bwCardAdvancedSample(p,l,base);if(!a)return null;return {v:BWPC_RATE_ADV[k]?a.v/a.gp:a.v,source:a.source,gp:a.gp}}
+ let v;
+ if(['ptsRate','gRate','aRate','wRate'].includes(k)){
+  const x=k==='ptsRate'?pts(l):l[k==='gRate'?'g':k==='aRate'?'a':'w'];
+  v=Number.isFinite(x)?x/l.gp:null;
+ }else v=l[k];
+ return Number.isFinite(v)?{v,source:'season',gp:l.gp}:null;
+}
+function bwCardMetric(p,l,k){return bwCardSample(p,l,k)?.v??null}
 function bwCardPercentile(p,l,k){
- if(!l||l.gp<5)return null;
- const value=bwCardMetric(p,l,k);if(!Number.isFinite(value))return null;
- const pool=data.filter(q=>bwCardGroup(q)===bwCardGroup(p)).flatMap(q=>seasonLines(q,q.lines).filter(x=>x.league===l.league&&x.gp>=5).map(x=>({name:q.name,v:bwCardMetric(q,x,k)})));
- // One observation per player, and only comparable, measured samples.
- const unique=new Map();for(const x of pool)if(Number.isFinite(x.v)){if(unique.has(x.name))unique.set(x.name,null);else unique.set(x.name,x.v)}
+ const sample=bwCardSample(p,l,k);if(!sample)return null;
+ const value=sample.v,lower=['gaa','xgaRate'].includes(k);
+ const pool=data.filter(q=>bwCardGroup(q)===bwCardGroup(p)).flatMap(q=>seasonLines(q,q.lines).filter(x=>x.league===l.league).map(x=>({name:q.name,s:bwCardSample(q,x,k)})));
+ const unique=new Map();for(const x of pool)if(x.s&&x.s.source===sample.source){if(unique.has(x.name))unique.set(x.name,null);else unique.set(x.name,x.s.v)}
  const vs=[...unique.values()].filter(Number.isFinite);
  if(vs.length<5||unique.get(p.name)!==value)return null;
- const worse=vs.filter(v=>k==='gaa'?v>value:v<value).length, tied=vs.filter(v=>v===value).length;
+ const worse=vs.filter(v=>lower?v>value:v<value).length,tied=vs.filter(v=>v===value).length;
  return {rank:Math.round(100*(worse+(tied-1)/2)/(vs.length-1)),n:vs.length};
 }
 function bwCardNumber(k,v){
  if(!Number.isFinite(v))return '—';
- return k==='sv'?(v*100).toFixed(1)+'%':k==='gaa'||k.endsWith('Rate')?v.toFixed(2):String(v);
+ return k==='sv'?(v*100).toFixed(1)+'%':['sat','usat','shpct','hdsv'].includes(k)?v.toFixed(1)+'%':k==='gaa'||k.endsWith('Rate')?((['gaxRate','gsaxRate'].includes(k)&&v>0?'+':'')+v.toFixed(2)):String(v);
 }
-function bwCardTone(rank){return rank==null?'neutral':rank>=90?'elite':rank>=65?'high':rank>=35?'middle':'low'}
+function bwCardTone(rank){return rank==null?'neutral':rank>=90?'elite':rank>=65?'high':rank>=35?'middle':rank>=10?'low':'bottom'}
 function bwCardMarkup(p,l){
  const goalie=p.pos==='G', headline=goalie?'sv':'ptsRate', score=bwCardPercentile(p,l,headline), raw=bwCardMetric(p,l,headline);
  const basics=goalie?[['GP',l?.gp],['W',l?.w],['GAA',bwCardNumber('gaa',l?.gaa)],['SV%',bwCardNumber('sv',l?.sv)],['GS',advValueSafe(p,l,'gs')],['SO',advValueSafe(p,l,'so')]]:[['GP',l?.gp],['G',l?.g],['A',l?.a],['PTS',l?pts(l):null],['P/GP',l?rate(l):null],['+/-',pmFormat(l?.pm)],['ATOI',l?advFormat('toi',advValue(p,l,'toi')):null]];
  const comparisons=goalie?[['Save %','sv'],['GAA','gaa'],['Wins / GP','wRate']]:[['Points / GP','ptsRate'],['Goals / GP','gRate'],['Assists / GP','aRate']];
- const advanced=goalie?[['GSAx','gsax'],['Expected GA','xga'],['High-danger SV%','hdsv']]:[['Shot attempts %','sat'],['Unblocked attempts %','usat'],['Goals above xG','gax'],['Expected goals','ixg'],['Shooting %','shpct'],['Shots on goal','sog']];
- const boxes=comparisons.map(([label,k])=>{
-  const v=bwCardMetric(p,l,k),pr=bwCardPercentile(p,l,k);
-  return '<div class="bwpc-tile '+bwCardTone(pr?.rank)+'"><small>'+esc(label)+'</small><strong>'+esc(bwCardNumber(k,v))+'</strong><span>'+(pr?pr.rank+'th percentile · '+pr.n+' peers':'Percentile unavailable')+'</span></div>';
- }).concat(advanced.map(([label,k])=>'<div class="bwpc-tile neutral" title="'+esc(l?advancedTitle(p,l,k):'Not available')+'"><small>'+esc(label)+'</small><strong>'+esc(l?advFormat(k,advValue(p,l,k)):'—')+'</strong><span>Measured stat</span></div>')).join('');
+ const advanced=goalie?[['GSAx / GP','gsaxRate'],['Expected GA / GP','xgaRate'],['High-danger SV%','hdsv']]:[['Shot attempts %','sat'],['Unblocked attempts %','usat'],['Goals above xG / GP','gaxRate'],['Expected goals / GP','ixgRate'],['Shooting %','shpct'],['Shots / GP','sogRate']];
+ const boxes=comparisons.concat(advanced).map(([label,k])=>{
+  const v=bwCardMetric(p,l,k),pr=bwCardPercentile(p,l,k),sample=bwCardSample(p,l,k);
+  return '<div class="bwpc-tile '+bwCardTone(pr?.rank)+'" title="'+esc((sample?sample.gp+' GP · ':'')+(pr?pr.n+' comparable tracked players':'Fewer than five comparable players or missing data'))+'"><small>'+esc(label)+'</small><strong>'+(pr?pr.rank+'%':'—')+'</strong><span>'+esc(bwCardNumber(k,v))+' · '+(pr?pr.n+' peers':'Unranked')+'</span></div>';
+ }).join('');
  const photo=playerPhoto(p);
- return '<article class="bwpc"><div class="bwpc-head">'+miniPortrait(p)+'<div class="bwpc-identity"><small>'+esc(l?.team||'Tampa Bay organization')+'</small><h2>'+esc(p.name)+rosterInjury(p.name)+'</h2><p>'+esc([p.pos,p.age?'Age '+p.age:null,l?.league].filter(Boolean).join(' · '))+'</p></div><div class="bwpc-rating"><small>'+(goalie?'SAVE PERCENTAGE':'POINTS PER GAME')+'</small><strong>'+esc(bwCardNumber(headline,raw))+'</strong><span>'+(score?score.rank+'th percentile · '+score.n+' peers':'Season statistic')+'</span></div><div class="bwpc-actions"><button type="button" class="bwpc-star '+(stars.has(p.name)?'on':'')+'" aria-label="'+(stars.has(p.name)?'Remove from':'Add to')+' watchlist" aria-pressed="'+stars.has(p.name)+'">'+(stars.has(p.name)?'★':'☆')+'</button><button type="button" class="btn close bwpc-close" id="close">Close</button></div></div><div class="bwpc-strip" style="--bwpc-count:'+basics.length+'">'+basics.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(fmt(v))+'</strong></div>').join('')+'</div><div class="bwpc-body"><section><h3>Performance profile</h3><p class="bwpc-caption">Tracked '+esc(l?.league||'league')+' '+bwCardGroup(p)+' · min. 5 GP · 5 comparable players. Not NHL-wide WAR.</p><div class="bwpc-grid">'+boxes+'</div><p class="bwpc-caption">Blue = higher relative rank; red = lower. Neutral tiles show raw statistics, not percentiles. Advanced samples may cover different game counts.</p></section><section id="bwpc-history"><h3>Season trends</h3><p class="bwpc-caption">Loading official NHL career statistics…</p></section></div><footer class="bwpc-foot"><strong>BOLT<span>WATCH</span></strong><small>2026–27 regular season'+(photo?' · <a href="'+esc(photo[1])+'" target="_blank" rel="noopener">Photo source</a>':'')+'</small></footer></article>';
+ return '<article class="bwpc"><div class="bwpc-head">'+miniPortrait(p)+'<div class="bwpc-identity"><small>'+esc(l?.team||'Tampa Bay organization')+'</small><h2>'+esc(p.name)+rosterInjury(p.name)+'</h2><p>'+esc([p.pos,p.age?'Age '+p.age:null,l?.league].filter(Boolean).join(' · '))+'</p></div><div class="bwpc-rating '+bwCardTone(score?.rank)+'"><small>'+(goalie?'SAVE PERCENTAGE':'POINTS PER GAME')+'</small><strong>'+(score?score.rank+'%':'—')+'</strong><span>'+esc(bwCardNumber(headline,raw))+' · '+(score?score.n+' peers':'Unranked')+'</span></div><div class="bwpc-actions"><button type="button" class="bwpc-star '+(stars.has(p.name)?'on':'')+'" aria-label="'+(stars.has(p.name)?'Remove from':'Add to')+' watchlist" aria-pressed="'+stars.has(p.name)+'">'+(stars.has(p.name)?'★':'☆')+'</button><button type="button" class="btn close bwpc-close" id="close">Close</button></div></div><div class="bwpc-strip" style="--bwpc-count:'+basics.length+'">'+basics.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(fmt(v))+'</strong></div>').join('')+'</div><div class="bwpc-body"><section><h3>Performance profile</h3><p class="bwpc-caption">Tracked '+esc(l?.league||'league')+' '+bwCardGroup(p)+' · percentile rank · min. 5 GP and 5 comparable players. Not NHL-wide WAR.</p><div class="bwpc-grid">'+boxes+'</div><p class="bwpc-caption">Blue = higher rank; red = lower. Large numbers are percentiles, not raw percentages. Raw values and peer counts are below. Advanced totals ranked per game within the same source; unavailable ranks shown as —.</p></section><section id="bwpc-history"><h3>Season trends</h3><p class="bwpc-caption">Loading official NHL career statistics…</p></section></div><footer class="bwpc-foot"><strong>BOLT<span>WATCH</span></strong><small>2026–27 regular season'+(photo?' · <a href="'+esc(photo[1])+'" target="_blank" rel="noopener">Photo source</a>':'')+'</small></footer></article>';
 }
 function advValueSafe(p,l,k){return l?advFormat(k,advValue(p,l,k)):'—'}
 function bwCardStyles(){
@@ -117,10 +132,10 @@ function bwCardStyles(){
  '#detail .bwpc-actions{display:grid;justify-items:center;gap:8px;height:auto;margin:0;padding:0}#detail .bwpc-close{float:none;font-size:11px;padding:7px}#detail .bwpc-star{background:transparent;border:0;color:#dbeafe;font-size:27px;line-height:1;padding:4px;cursor:pointer}#detail .bwpc-star.on{color:#ffc96b}'+
  '#detail .bwpc-strip{display:grid;grid-template-columns:repeat(var(--bwpc-count),minmax(0,1fr));padding:13px 10px;border-bottom:1px solid #d3dce7;text-align:center}#detail .bwpc-strip>div{border-right:1px solid #dce4ed;padding:4px}#detail .bwpc-strip>div:last-child{border:0}#detail .bwpc-strip small{display:block;color:#64748b;font-size:10px;font-weight:600}#detail .bwpc-strip strong{display:block;font-size:21px;margin-top:5px;color:#102d50}'+
  '#detail .bwpc-body{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;padding:16px}#detail .bwpc-body>section{min-width:0}#detail .bwpc-body>section+section{border-left:1px solid #dce4ed;padding-left:16px}#detail .bwpc h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#183552;margin:0 0 5px}#detail .bwpc-caption{font-size:10px;color:#50637b;line-height:1.5;margin:5px 0 10px}'+
- '#detail .bwpc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#detail .bwpc-tile{display:flex;flex-direction:column;justify-content:center;min-height:70px;text-align:center;background:#e4ebf3;border-radius:5px;padding:5px;color:#173a58}#detail .bwpc-tile small,#detail .bwpc-tile span{font-size:10px;line-height:1.3;overflow-wrap:anywhere}#detail .bwpc-tile span{font-size:9px}#detail .bwpc-tile strong{font-size:21px;margin:3px 0;line-height:1.1}#detail .bwpc-tile.elite{background:#1760a9;color:#fff}#detail .bwpc-tile.high{background:#3976ae;color:#fff}#detail .bwpc-tile.middle{background:#dce7ef}#detail .bwpc-tile.low{background:#f0d4d5;color:#873b42}'+
+ '#detail .bwpc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#detail .bwpc-tile{display:flex;flex-direction:column;justify-content:center;min-height:70px;text-align:center;background:#e4ebf3;border-radius:5px;padding:5px;color:#173a58}#detail .bwpc-tile small,#detail .bwpc-tile span{font-size:10px;line-height:1.3;overflow-wrap:anywhere}#detail .bwpc-tile span{font-size:9px}#detail .bwpc-tile strong{font-size:28px;margin:3px 0;line-height:1.1}#detail .bwpc-tile.elite{background:#1760a9;color:#fff}#detail .bwpc-tile.high{background:#3976ae;color:#fff}#detail .bwpc-tile.middle{background:#dce7ef}#detail .bwpc-tile.low{background:#f0d4d5;color:#873b42}#detail .bwpc-tile.bottom{background:#a84855;color:#fff}#detail .bwpc-rating.elite{background:#1760a9}#detail .bwpc-rating.high{background:#3976ae}#detail .bwpc-rating.middle{background:#dce7ef;color:#173a58}#detail .bwpc-rating.low{background:#f0d4d5;color:#873b42}#detail .bwpc-rating.bottom{background:#a84855}#detail .bwpc-rating.middle small,#detail .bwpc-rating.middle span,#detail .bwpc-rating.low small,#detail .bwpc-rating.low span{color:inherit}'+
  '#detail .bwpc-history-svg{width:100%;height:auto;display:block;overflow:visible}#detail .bwpc-history-table{min-width:0;width:100%;font-size:11px;margin-top:8px}#detail .bwpc-history-table th,#detail .bwpc-history-table td{background:transparent;color:#243e5b;border-bottom:1px solid #dce4ed;padding:5px 2px;font-size:10px;text-align:right;position:static}#detail .bwpc-history-table th:first-child,#detail .bwpc-history-table td:first-child{text-align:left}'+
  '#detail .bwpc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #d3dce7;margin:0;padding:12px 16px;color:#102d50}#detail .bwpc-foot strong{font-size:15px;letter-spacing:.5px}#detail .bwpc-foot strong span,#detail .bwpc-foot a,#detail #bwpc-history a{color:#1760a9}#detail .bwpc-foot small{font-size:10px;color:#52657a;text-align:right}'+
- '@media(max-width:600px){#detail.bwpc-dialog{padding:8px}#detail .bwpc-head{grid-template-columns:64px minmax(0,1fr) auto;padding:10px;gap:8px}#detail .bwpc-head .mini-portrait{width:64px;height:74px}#detail .bwpc-rating{grid-column:1/3;grid-row:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px;min-width:0;flex-wrap:wrap}#detail .bwpc-rating strong{font-size:23px}#detail .bwpc-actions{grid-column:3;grid-row:1/3}#detail .bwpc-strip{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}#detail .bwpc-strip strong{font-size:17px}#detail .bwpc-body{grid-template-columns:minmax(0,1fr);padding:12px}#detail .bwpc-body>section+section{border-left:0;border-top:1px solid #dce4ed;padding:12px 0 0}#detail .bwpc-tile strong{font-size:19px}}';
+ '@media(max-width:600px){#detail.bwpc-dialog{padding:8px}#detail .bwpc-head{grid-template-columns:64px minmax(0,1fr) auto;padding:10px;gap:8px}#detail .bwpc-head .mini-portrait{width:64px;height:74px}#detail .bwpc-rating{grid-column:1/3;grid-row:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px;min-width:0;flex-wrap:wrap}#detail .bwpc-rating strong{font-size:23px}#detail .bwpc-actions{grid-column:3;grid-row:1/3}#detail .bwpc-strip{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}#detail .bwpc-strip strong{font-size:17px}#detail .bwpc-body{grid-template-columns:minmax(0,1fr);padding:12px}#detail .bwpc-body>section+section{border-left:0;border-top:1px solid #dce4ed;padding:12px 0 0}#detail .bwpc-tile strong{font-size:25px}}';
  document.head.append(style);
 }
 function bwCardHistory(root,p){
@@ -130,7 +145,7 @@ function bwCardHistory(root,p){
   if(!root.isConnected)return;
   const line=bwCardLine(p),source=line?SOURCES[line.source]||line.source:'';
   const link=id>=8000000?' · <a href="https://www.nhl.com/player/'+id+'" target="_blank" rel="noopener">NHL career stats</a>':'';
-  const summary=line?'<div class="bwpc-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">'+(goalie?[['Games played',line.gp],['Save %',bwCardNumber('sv',line.sv)],['Wins',line.w],['GAA',bwCardNumber('gaa',line.gaa)]]:[['Games played',line.gp],['Points',pts(line)],['Goals',line.g],['Assists',line.a]]).map(([k,v])=>'<div class="bwpc-tile neutral"><small>'+esc(k)+'</small><strong>'+esc(fmt(v))+'</strong></div>').join('')+'</div>':'';
+  const summary=line?'<table class="bwpc-history-table"><tbody>'+(goalie?[['Games played',line.gp],['Save %',bwCardNumber('sv',line.sv)],['Wins',line.w],['GAA',bwCardNumber('gaa',line.gaa)]]:[['Games played',line.gp],['Points',pts(line)],['Goals',line.g],['Assists',line.a]]).map(([k,v])=>'<tr><th scope="row">'+esc(k)+'</th><td>'+esc(fmt(v))+'</td></tr>').join('')+'</tbody></table>':'';
   root.innerHTML='<h3>Season summary</h3><p class="bwpc-caption">'+esc(line?.league||'')+' · Current season · Historical season feed unavailable'+link+'</p>'+summary+'<p class="bwpc-caption">'+esc(source)+'</p>';
   if(!window.BoltWatchPerformance||!Number.isInteger(id)||id<8000000||!p.lines.some(l=>l.league==='NHL'))return;
   try{
