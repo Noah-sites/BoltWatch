@@ -1,0 +1,34 @@
+name: Safari engine compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/performance-chart.js
+      - styles/performance-chart.css
+      - tests/performance-webkit.mjs
+      - .github/workflows/performance-webkit.yml
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps webkit
+      - name: Test iPad-size WebKit rendering
+        run: |
+          python3 -m http.server 8765 > /tmp/boltwatch-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/performance-webkit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: webkit-ipad-chart
+          path: webkit-ipad-player-chart.png
+          if-no-files-found: ignore
