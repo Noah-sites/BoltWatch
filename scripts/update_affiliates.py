@@ -94,6 +94,8 @@ def roster(c,sid,tid):
                 g=integer(pick(r,"goals","g")); a=integer(pick(r,"assists","a"))
                 if g is None or a is None: continue
                 x.update(g=g,a=a)
+                pm=integer(pick(r,"plus_minus","plusMinus","plusminus"),-1000,1000)
+                if pm is not None: x["pm"]=pm
                 shots=integer(pick(r,"shots","shots_on_goal")); pim=integer(pick(r,"penalty_minutes","pim"))
                 if shots is not None and shots>=g:
                     x["sog"]=shots

@@ -64,6 +64,9 @@ def players(j):
                 g, a = p.get("goals"), p.get("assists")
                 require(integer(g) and integer(a), "invalid skater totals")
                 x.update(g=g, a=a)
+                pm = p.get("plusMinus")
+                if integer(pm, -1000, 1000):
+                    x["pm"] = pm
             out.append(x)
     return sorted(out, key=lambda p:p["id"])
 
