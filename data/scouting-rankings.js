@@ -33,7 +33,7 @@ const RANKINGS=[
     "rank": 3,
     "tier": 2,
     "role": "Middle-six / checking winger",
-    "note": "Second-round pedigree and improving professional production support a plausible NHL role; consistency is the next test.",
+    "note": "Second-round pick with improving professional production and NHL potential. Consistency remains a priority.",
     "stage": "Pro development",
     "sources": [
       "nhl",
@@ -72,7 +72,7 @@ const RANKINGS=[
     "rank": 6,
     "tier": 2,
     "role": "Offensive winger; middle-six upside",
-    "note": "Skilled recent second-round pick with offensive upside and substantial skating and physical translation risk.",
+    "note": "Skilled second-round pick with offensive upside who needs to improve his skating and physical play.",
     "stage": "Junior development",
     "sources": [
       "dfo",
@@ -111,7 +111,7 @@ const RANKINGS=[
     "rank": 9,
     "tier": 3,
     "role": "Third-pair defenseman",
-    "note": "Multiple scouting lists identify him as a notable defense prospect; college progression is the next test.",
+    "note": "Promising defense prospect whose development at the NCAA level will be key.",
     "stage": "College development",
     "sources": [
       "dob",
@@ -124,7 +124,7 @@ const RANKINGS=[
     "rank": 10,
     "tier": 3,
     "role": "Offensive depth winger",
-    "note": "College playmaking merits attention, but size and pace create translation risk.",
+    "note": "Promising college playmaker, but size and skating remain concerns.",
     "stage": "College development",
     "sources": [
       "dfo",
