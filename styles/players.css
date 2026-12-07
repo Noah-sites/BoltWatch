@@ -210,3 +210,13 @@ main:not(.advanced-layout){max-width:1280px}
 
 /* Compact watchlist counter and sidebar injury report. */
 .main-tabs .watchlist-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;padding:1px 5px;margin-left:3px;border:1px solid #345375;border-radius:10px;background:#192d45;color:#a9c9eb;font-size:10px;font-weight:750;line-height:1.4;font-variant-numeric:tabular-nums;vertical-align:middle}.main-tabs .tab.active .watchlist-count{background:#214b76;color:#e6f4ff;border-color:#4e91d2}.sidebar .injury-report{margin:0 0 10px;border-radius:8px;align-self:start}.sidebar .injury-report>summary{padding:12px;gap:6px}.sidebar .injury-report .kicker{font-size:9px;letter-spacing:.8px}.sidebar .injury-report h2{font-size:16px;margin:4px 0 0}.sidebar .injury-head-right{gap:5px}.sidebar .injury-count{font-size:10px;padding:4px 6px}.sidebar .injury-body{padding:0 10px 12px}.sidebar .injury-grid{grid-template-columns:minmax(0,1fr);gap:6px}.sidebar .injury-card{padding:8px 9px;gap:4px}.sidebar .injury-name{font-size:12px}.sidebar .injury-type,.sidebar .injury-note{font-size:11px}.sidebar .injury-sources{display:grid;gap:5px}.sidebar .injury-meta{font-size:11px}.sidebar .injury-disclaimer{font-size:10px}
+
+/* Keep native fallback rows on one line: 9 skater columns, 7 goalie columns. */
+.native-panel .scroll tr{grid-template-columns:minmax(210px,3fr) 52px 76px repeat(6,minmax(58px,1fr));grid-auto-flow:column}
+#native-goalies:not(:checked) ~ .scroll tr> :nth-child(n+10){display:none}
+#native-goalies:checked ~ .scroll tr{grid-template-columns:minmax(210px,3fr) 52px 76px repeat(4,minmax(58px,1fr))}
+#native-goalies:checked ~ .scroll tr> :nth-child(n+5):nth-child(-n+9){display:none}
+.sidebar .injury-report>summary>div:first-child{min-width:0;flex:1}
+.sidebar .injury-report .kicker{letter-spacing:.5px;font-size:9px}
+.sidebar .injury-report h2{font-size:15px;white-space:nowrap}
+.sidebar .injury-count{font-size:10px;padding:3px 5px}
