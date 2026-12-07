@@ -140,7 +140,8 @@ def start_time(r):
     return None
 def schedule(c,sid,tid):
     out={}
-    payload=fetch(c,"scorebar",season_id=sid,league_id=4 if c["league"]=="AHL" else 1,numberofdaysback=10000,numberofdaysahead=10000,limit=10000)
+    payload=fetch(c,"schedule",season_id=sid)
+    # The schedule view is season-scoped; team selection is performed locally.
     for r in records(payload):
         ident=integer(pick(r,"game_id","id","ID"),1,9999999999)
         hid=integer(pick(r,"home_team_id","home_id","HomeID"),1)
@@ -166,6 +167,7 @@ def schedule(c,sid,tid):
     if len(out)<65:
         samples=[r for r in records(payload) if pick(r,"game_id","id") and (pick(r,"home_team_id","home_id") or pick(r,"away_team_id","visitor_team_id","visiting_team_id","away_id"))]
         print("Schedule schema",c["league"],json.dumps(samples[:2],ensure_ascii=False)[:5000])
+        print("Schedule payload prefix",c["league"],json.dumps(payload,ensure_ascii=False)[:6500])
     need(65<=len(out)<=85,f"incomplete schedule: {len(out)} usable games; timezone/status must be explicit")
     return sorted(out.values(),key=lambda g:g["start"])
 def guard(key,prior,new):
