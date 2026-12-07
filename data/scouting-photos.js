@@ -141,10 +141,11 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/11149.jpg"
   ],
   "Cooper Soller": [
-    "https://files.eliteprospects.com/layout/players/14-soller%2C-cooper-%2868%29-ep.jpg",
-    "https://www.eliteprospects.com/player/617640/cooper-soller",
-    "Elite Prospects",
-    "action"
+    "https://sfstampede.com/images/2026/9/25/Soller.png?quality=90&width=80",
+    "https://sfstampede.com/sports/mhockey/roster?view=3",
+    "Sioux Falls Stampede",
+    "portrait",
+    "https://files.eliteprospects.com/layout/players/14-soller%2C-cooper-%2868%29-ep.jpg"
   ],
   "Daniel Laatsch": [
     "https://assets.leaguestat.com/echl/60x60/10983.jpg",
@@ -154,10 +155,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/10983.jpg"
   ],
   "Daniil Pylenkov": [
-    "https://news.store.rambler.ru/img/f0406ecef9be0269a96723d3b9d936b2?img-1-resize=width%3A1280%2Cheight%3A1280%2Cfit%3Acover&img-format=auto",
-    "https://sport.rambler.ru/hockey/56213286-daniil-pylenkov-kachestvo-klyushek-otchasti-upalo-20-25-za-regulyarku-pomenyal-konki-po-vozmozhnosti-tozhe-nado-chasche-menyat-bystro-stanovyatsya-myagkimi-a-nagrudnik-pyatyy-god-so-mnoy/",
-    "Rambler Sport",
-    "action"
+    "https://img.khl.ru/teamplayers/12911/26646/320.jpg",
+    "https://www.vhlru.ru/en/players/26646/",
+    "VHL (archival portrait)",
+    "portrait"
   ],
   "Dennis Hildeby": [
     "https://assets.nhle.com/mugs/nhl/20262027/TBL/8483710.png",
@@ -281,6 +282,12 @@ const PLAYER_PHOTOS={
     "ECHL",
     "portrait",
     "https://assets.leaguestat.com/echl/60x60/10573.jpg"
+  ],
+  "Hugo Alnefelt": [
+    "https://ingoalmag.com/wp-content/uploads/2026/04/hugo-alnefelt-mug.webp",
+    "https://ingoalmag.com/goaltenders/hugo-alnefelt/",
+    "NHL / InGoal Magazine",
+    "nhl"
   ],
   "Ilya Mikheyev": [
     "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481624.png",
@@ -497,6 +504,12 @@ const PLAYER_PHOTOS={
     "nhl",
     "https://assets.nhle.com/mugs/nhl/latest/8481719.png"
   ],
+  "Max Vilén": [
+    "https://dmo80yt5fpxz.cloudfront.net/players/medium/23-vilen-max-5-ep.webp",
+    "https://www.eliteprospects.com/player/796654/max-vilen",
+    "Elite Prospects / Dan Hickling",
+    "action"
+  ],
   "Maxim Groshev": [
     "https://assets.leaguestat.com/ahl/240x240/9896.jpg",
     "https://theahl.com/stats/player/9896",
@@ -530,6 +543,12 @@ const PLAYER_PHOTOS={
     "AHL",
     "portrait",
     "https://assets.leaguestat.com/echl/60x60/10669.jpg"
+  ],
+  "Morgan Anderberg": [
+    "https://dmo80yt5fpxz.cloudfront.net/players/medium/bb250925jo077.webp",
+    "https://www.eliteprospects.com/player/855448/morgan-anderberg",
+    "Elite Prospects / Bildbyrån",
+    "action"
   ],
   "Nathan Dunkley": [
     "https://assets.leaguestat.com/echl/60x60/10716.jpg",
@@ -579,6 +598,12 @@ const PLAYER_PHOTOS={
     "NHL",
     "nhl",
     "https://assets.nhle.com/mugs/nhl/latest/8480995.png"
+  ],
+  "Roman Luttsev": [
+    "https://img.khl.ru/teamplayers/15522/42067/320.jpg",
+    "https://vhlru.ru/en/players/42067/",
+    "VHL",
+    "portrait"
   ],
   "Ryan Bednard": [
     "https://assets.leaguestat.com/echl/60x60/8222.jpg",
