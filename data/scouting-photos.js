@@ -562,11 +562,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/ahl/60x60/11025.jpg"
   ],
   "Oleg Kulebiakin": [
-    "https://www.surlabande.com/media/d8f9403eb5854f20850406662bce18ee.webp",
-    "https://www.surlabande.com/blog/article/moosheads-dhalifax-2025-2026/",
-    "Sur la bande · Halifax roster portrait",
-    "portrait",
-    "https://assets.leaguestat.com/lhjmq/240x240/23745.jpg"
+    "https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/assets/portraits/oleg-kulebiakin.webp",
+    "https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/assets/portraits/oleg-kulebiakin.webp",
+    "User-supplied transparent portrait",
+    "portrait"
   ],
   "Olivier Rodrigue": [
     "https://assets.leaguestat.com/ahl/240x240/8484.jpg",

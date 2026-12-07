@@ -44,6 +44,9 @@ session.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebK
 model = None
 success, failures = 0, []
 for name, photo in photos.items():
+    if name == "Oleg Kulebiakin":
+        # Approved supplied image already has clean alpha and framing. Use directly.
+        continue
     if photo[3] not in ("portrait", "nhl"):
         failures.append(name + " (not a headshot source)")
         continue
@@ -132,6 +135,9 @@ HEAD = Path("assets/player-headshots")
 HEAD.mkdir(parents=True, exist_ok=True)
 head_manifest = {}
 for name, photo in photos.items():
+    if name == "Oleg Kulebiakin":
+        # Approved supplied image already has clean alpha and framing. Use directly.
+        continue
     if photo[3] not in ("portrait", "nhl"):
         continue
     path_str = manifest.get(photo[0]) or (manifest.get(photo[4]) if len(photo)>4 else None)
@@ -154,6 +160,13 @@ for name, photo in photos.items():
                       "Kristóf Papp": 0.66}
         if name in torso_crop:
             im = im.crop((0, 0, im.width, max(1, round(im.height * torso_crop[name]))))
+        if name == "Aiden Foster":
+            # The cropped original is wider than it is tall; otherwise the
+            # width constraint shrinks his head. Center-crop shoulder edges
+            # to match the reference NHL head-and-shoulders proportions.
+            width = min(im.width, max(1, round(im.height * 304 / 272)))
+            left = (im.width - width) // 2
+            im = im.crop((left, 0, left + width, im.height))
         # Pillow.thumbnail never enlarges a small image; resize explicitly.
         # Tight face-only source images cannot acquire shoulders by resizing.
         tight = {"Max Vilén", "Oleg Kulebiakin", "Jack Pridham",
@@ -174,7 +187,7 @@ for name, photo in photos.items():
         canvas = Image.new("RGBA", (320, 320))
         canvas.alpha_composite(im, ((320-im.width)//2, 320-im.height))
         # Version the rendered asset, so browsers cannot keep the old tiny image.
-        dest = HEAD / (hashlib.sha256((path.stem + ("|framing-v3" if name in {"Aiden Foster", "Kristóf Papp", "Ethan Szmagaj", "Nathan Dunkley", "Aaron Luchuk", "Luciano Wilson", "Oleg Kulebiakin"} else "|framing-v2")).encode()).hexdigest()[:20] + ".png")
+        dest = HEAD / (hashlib.sha256((path.stem + ("|foster-framing-v4" if name == "Aiden Foster" else "|framing-v3" if name in {"Aiden Foster", "Kristóf Papp", "Ethan Szmagaj", "Nathan Dunkley", "Aaron Luchuk", "Luciano Wilson", "Oleg Kulebiakin"} else "|framing-v2")).encode()).hexdigest()[:20] + ".png")
         if name in current_nhl:
             dest = HEAD / f"nhl-20262027-{current_nhl[name]}.png"
         canvas.save(dest, optimize=True)
