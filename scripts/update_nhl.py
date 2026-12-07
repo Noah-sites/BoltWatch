@@ -53,7 +53,7 @@ def players(j):
             n = (name(p.get("firstName")) + " " + name(p.get("lastName"))).strip()
             gp = p.get("gamesPlayed")
             pos = "G" if goalie else {"L":"LW","R":"RW"}.get(p.get("positionCode"), p.get("positionCode"))
-            require(integer(ident, 1, 99999999) and ident not in ids and n and integer(gp, 0, 82) and pos in ("C", "LW", "RW", "D", "G", "F"), "invalid player")
+            require(integer(ident, 1, 99999999) and ident not in ids and n and integer(gp, 0, 84) and pos in ("C", "LW", "RW", "D", "G", "F"), "invalid player")
             ids.add(ident)
             x = dict(id=ident, name=n, pos=pos, gp=gp)
             if goalie:
@@ -76,7 +76,7 @@ def standings(j):
         require(str(s["seasonId"]) == str(SEASON), "wrong standings season")
     keys = {"rank":"divisionSequence","gp":"gamesPlayed","w":"wins","l":"losses","otl":"otLosses","pts":"points","gf":"goalFor","ga":"goalAgainst"}
     x = {k:s.get(v) for k,v in keys.items()}
-    require(all(integer(v) for v in x.values()) and 1 <= x["rank"] <= 8 and x["gp"] <= 82, "invalid standings")
+    require(all(integer(v) for v in x.values()) and 1 <= x["rank"] <= 8 and x["gp"] <= 84, "invalid standings")
     require(x["gp"] == x["w"] + x["l"] + x["otl"] and x["pts"] == 2*x["w"]+x["otl"], "standings totals inconsistent")
     x["division"] = s.get("divisionName") or "Atlantic"
     return x
