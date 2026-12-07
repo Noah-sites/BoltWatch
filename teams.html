@@ -62,7 +62,7 @@ async function syncNHL(){
     const status=[];
     if(paintStandings(j.standings))status.push('Standings '+BoltWatchFeed.stamp(j.standings.updated));
     if(paintSchedule(j.schedule))status.push('Schedule/scores '+BoltWatchFeed.stamp(j.schedule.updated));
-    if(status.length){const el=document.getElementById('nhl-feed-date');el.textContent='NHL data changed · '+status.join(' · ');el.hidden=false;}
+    if(status.length){const el=document.getElementById('nhl-feed-date');el.textContent='NHL data updated · '+status.join(' · ');el.hidden=false;}
   }catch{}
 }
 
@@ -76,7 +76,7 @@ async function syncAffiliates(){
       if(paintSchedule(t?.schedule,code))parts.push('schedule '+BoltWatchFeed.stamp(t.schedule.updated));
       if(parts.length)status.push(clubs[code].league+' '+parts.join(', '));
     }
-    if(status.length){const el=document.getElementById('affiliate-feed-date');el.textContent='Affiliate data changed · '+status.join(' · ');el.hidden=false}
+    if(status.length){const el=document.getElementById('affiliate-feed-date');el.textContent='Affiliate data updated · '+status.join(' · ');el.hidden=false}
   }catch{}
 }
 if(window.BoltWatchFeed){syncNHL();BoltWatchFeed.watch(syncNHL);syncAffiliates();BoltWatchFeed.watch(syncAffiliates)}
