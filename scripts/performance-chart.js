@@ -98,5 +98,21 @@ window.BoltWatchPerformance = (() => {
       paint();
     }).catch(()=>{if(root.isConnected)root.querySelector('.perf-status').textContent='Official game logs are temporarily unavailable. No estimated data is displayed.'});
   }
-  return {mount};
+  // Use only a complete, matching Tampa Bay season stint; never estimate missing fields.
+  function seasonMetrics(entry,line,goalie=false){
+    if(!Array.isArray(entry?.games)||line?.league!=='NHL'||line.team!=='Tampa Bay Lightning'||!Number.isInteger(line.gp)||line.gp<=0)return {};
+    const games=entry.games.filter(g=>g.teamAbbrev==='TBL');
+    if(games.length!==line.gp||new Set(games.map(g=>g.gameId)).size!==games.length||games.some(g=>!Number.isInteger(g.gameId)))return {};
+    const sum=k=>games.every(g=>Number.isInteger(g[k])&&g[k]>=0)?games.reduce((a,g)=>a+g[k],0):null;
+    const out={};
+    if(!goalie){
+      const goals=sum('goals'),assists=sum('assists');if(goals!==line.g||assists!==line.a)return {};
+      const shots=sum('shots'),pim=sum('pim'),toi=games.map(g=>minute(g.toi));
+      if(shots!==null){out.sog=shots;if(shots>0&&goals<=shots)out.shpct=100*goals/shots}
+      if(pim!==null)out.pim=pim;
+      if(toi.every(v=>finite(v)&&v>=0&&v<=65))out.toi=Math.round(60*toi.reduce((a,b)=>a+b,0)/games.length);
+    }
+    return out;
+  }
+  return {mount,snapshot,seasonMetrics};
 })();
