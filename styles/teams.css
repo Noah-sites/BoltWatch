@@ -16,3 +16,8 @@ header .site-nav a:hover{color:var(--text);background:#122541}
 @media(max-width:360px){header .season{display:none}header .settings-menu{margin-left:auto}}
 
 .hero{padding:14px 0 12px}.hero h1{font-size:clamp(24px,3.3vw,36px);letter-spacing:-1px;margin:4px 0}.hero .kicker{font-size:10px}.pill{margin-top:7px;padding:4px 8px}.cards{gap:10px;margin-bottom:12px}.team-card{padding:12px;border-radius:8px}.team-metrics{margin:8px 0}.team-metrics strong{font-size:25px}.team-metrics .record{font-size:21px}.team-top{margin-bottom:7px}.team-detail{padding-top:8px}.panel-head{padding:12px}.filter-row{padding-bottom:8px}th,td{padding:7px 10px}tbody tr:nth-child(even) td{background:#102139}tbody tr:hover td{background:#16314d}
+
+/* Schedule team crests, with transparent image backgrounds. */
+.schedule-team{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;white-space:nowrap}
+.schedule-team-logo{display:block;width:24px;height:24px;object-fit:contain;background:transparent;flex:0 0 24px}
+.schedule-team-logo[hidden]{display:none}
