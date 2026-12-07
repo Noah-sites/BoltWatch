@@ -6,7 +6,8 @@ const prettyDate = d => d.toLocaleDateString('en-US',{timeZone:'America/New_York
 const prettyTime = d => d.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
 const shortDate = d => d.toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'});
 const finite = x => Number.isInteger(x)&&x>=0;
-const scheduleLogos={"TBL":"https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg","SYR":"https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/syracusecrunch.com/images/responsive_2024/logo_main.svg","ORL":"https://images.seeklogo.com/logo-png/17/1/orlando-solar-bears-logo-png_seeklogo-179308.png"};
+const affiliateLogoSources={"SYR":"https://r2.thesportsdb.com/images/media/team/badge/q9xy2a1582218468.png","ORL":"https://assets.leaguestat.com/echl/logos/61.png"};
+const scheduleLogos={"TBL":"https://assets.nhle.com/logos/nhl/svg/TBL_dark.svg","SYR":"assets/team-logos/SYR.png","ORL":"assets/team-logos/ORL.png"};
 const clubs={TBL:{league:'NHL',row:0,min:70},SYR:{league:'AHL',row:1,min:65},ORL:{league:'ECHL',row:2,min:65}};
 const lastStandingGP=Object.fromEntries(Object.entries(clubs).map(([code,c])=>[code,Number(document.querySelectorAll('#standings-body tr')[c.row].cells[2].textContent)||0]));
 const lastScheduleUpdate={};
@@ -43,7 +44,7 @@ function paintSchedule(feed,code='TBL'){
     const resultLabel=g=>g.score>g.against?'W ':g.result_type==='OT'?'OTL ':g.result_type==='SO'?'SOL ':'L ';
     const status=final(g)?resultLabel(g)+score+(g.score>g.against&&['OT','SO'].includes(g.result_type)?' '+g.result_type:''):live(g)?('Live '+score).trim():g.state==='PPD'?'Postponed':'Scheduled';
     const values=[prettyDate(d),code,(g.home?'vs ':'at ')+g.opponent,prettyTime(d),g.home?'Home':'Away',status];
-    for(const [i,v] of values.entries()){const c=r.insertCell();c.textContent=v;if(i===1){const span=document.createElement('span');span.className='team-tag '+code.toLowerCase();span.textContent=v;const wrap=document.createElement('span');wrap.className='schedule-team';const img=document.createElement('img');img.className='schedule-team-logo';img.src=scheduleLogos[code];img.alt='';img.width=24;img.height=24;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.hidden=true};wrap.append(img,span);c.replaceChildren(wrap)}if(i===5)c.className=live(g)?'pending':'muted'}
+    for(const [i,v] of values.entries()){const c=r.insertCell();c.textContent=v;if(i===1){const span=document.createElement('span');span.className='team-tag '+code.toLowerCase();span.textContent=v;const wrap=document.createElement('span');wrap.className='schedule-team';const img=document.createElement('img');img.className='schedule-team-logo';img.src=scheduleLogos[code];img.alt='';img.width=24;img.height=24;img.loading='lazy';img.decoding='async';img.onerror=()=>{if(affiliateLogoSources[code]&&!img.dataset.retried){img.dataset.retried='1';img.src=affiliateLogoSources[code]}else{img.hidden=true}};wrap.append(img,span);c.replaceChildren(wrap)}if(i===5)c.className=live(g)?'pending':'muted'}
     body.appendChild(r);
   }
   [...body.rows].sort((a,b)=>(a.dataset.sort||'').localeCompare(b.dataset.sort||'')).forEach(r=>body.appendChild(r));
