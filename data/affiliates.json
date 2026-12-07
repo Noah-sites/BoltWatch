@@ -13,6 +13,7 @@
             "id": 7432,
             "name": "Brennan Saulnier",
             "pim": 47,
+            "pm": -7,
             "pos": "F",
             "shpct": 3.23,
             "sog": 31
@@ -24,6 +25,7 @@
             "id": 7708,
             "name": "Tyler Bird",
             "pim": 16,
+            "pm": -5,
             "pos": "F",
             "shpct": 4.26,
             "sog": 47
@@ -35,6 +37,7 @@
             "id": 7725,
             "name": "Aaron Luchuk",
             "pim": 2,
+            "pm": -3,
             "pos": "F",
             "shpct": 25.49,
             "sog": 51
@@ -56,6 +59,7 @@
             "id": 8284,
             "name": "Brandon Saigeon",
             "pim": 2,
+            "pm": -1,
             "pos": "F",
             "shpct": 16.67,
             "sog": 12
@@ -67,6 +71,7 @@
             "id": 8692,
             "name": "Brendan Harris",
             "pim": 0,
+            "pm": -4,
             "pos": "F",
             "shpct": 10.0,
             "sog": 10
@@ -78,6 +83,7 @@
             "id": 9209,
             "name": "Shawn Element",
             "pim": 4,
+            "pm": -4,
             "pos": "F",
             "shpct": 0.0,
             "sog": 11
@@ -89,6 +95,7 @@
             "id": 9449,
             "name": "John Parker-Jones",
             "pim": 41,
+            "pm": -2,
             "pos": "F",
             "shpct": 0.0,
             "sog": 19
@@ -100,6 +107,7 @@
             "id": 9581,
             "name": "Jack Dougherty",
             "pim": 14,
+            "pm": -5,
             "pos": "D",
             "shpct": 0.0,
             "sog": 11
@@ -111,6 +119,7 @@
             "id": 9677,
             "name": "Zach Uens",
             "pim": 0,
+            "pm": -5,
             "pos": "D",
             "shpct": 4.35,
             "sog": 23
@@ -122,6 +131,7 @@
             "id": 10176,
             "name": "Kobe Walker",
             "pim": 0,
+            "pm": 0,
             "pos": "F",
             "shpct": 12.5,
             "sog": 8
@@ -133,6 +143,7 @@
             "id": 10573,
             "name": "Holden Wale",
             "pim": 4,
+            "pm": -8,
             "pos": "D",
             "shpct": 10.0,
             "sog": 20
@@ -144,6 +155,7 @@
             "id": 10594,
             "name": "Kade Landry",
             "pim": 6,
+            "pm": -5,
             "pos": "D",
             "shpct": 12.5,
             "sog": 8
@@ -155,6 +167,7 @@
             "id": 10669,
             "name": "Milo Roelens",
             "pim": 12,
+            "pm": 2,
             "pos": "F",
             "shpct": 14.81,
             "sog": 27
@@ -166,6 +179,7 @@
             "id": 10689,
             "name": "Kristóf Papp",
             "pim": 13,
+            "pm": -9,
             "pos": "F",
             "shpct": 11.9,
             "sog": 42
@@ -177,6 +191,7 @@
             "id": 10716,
             "name": "Nathan Dunkley",
             "pim": 4,
+            "pm": -5,
             "pos": "F",
             "shpct": 0.0,
             "sog": 5
@@ -188,6 +203,7 @@
             "id": 10765,
             "name": "Tony Follmer",
             "pim": 12,
+            "pm": 3,
             "pos": "D",
             "shpct": 0.0,
             "sog": 8
@@ -199,6 +215,7 @@
             "id": 10774,
             "name": "Andrew Bruder",
             "pim": 4,
+            "pm": -7,
             "pos": "F",
             "shpct": 5.26,
             "sog": 19
@@ -210,6 +227,7 @@
             "id": 10780,
             "name": "Zach Faremouth",
             "pim": 6,
+            "pm": 0,
             "pos": "F",
             "shpct": 12.5,
             "sog": 8
@@ -221,6 +239,7 @@
             "id": 10797,
             "name": "Ethan Szmagaj",
             "pim": 4,
+            "pm": 6,
             "pos": "D",
             "shpct": 4.55,
             "sog": 22
@@ -232,6 +251,7 @@
             "id": 10983,
             "name": "Daniel Laatsch",
             "pim": 0,
+            "pm": -1,
             "pos": "D",
             "shpct": 0.0,
             "sog": 6
@@ -243,6 +263,7 @@
             "id": 11047,
             "name": "Dyllan Gill",
             "pim": 2,
+            "pm": 2,
             "pos": "D",
             "shpct": 0.0,
             "sog": 18
@@ -254,6 +275,7 @@
             "id": 11078,
             "name": "Connor Kurth",
             "pim": 2,
+            "pm": -6,
             "pos": "F",
             "shpct": 6.0,
             "sog": 50
@@ -275,6 +297,7 @@
             "id": 11149,
             "name": "Cooper Flinton",
             "pim": 0,
+            "pm": 1,
             "pos": "F",
             "shpct": 0.0,
             "sog": 6
@@ -286,6 +309,7 @@
             "id": 11197,
             "name": "Lukas Sillinger",
             "pim": 4,
+            "pm": -1,
             "pos": "F",
             "shpct": 8.0,
             "sog": 25
@@ -297,6 +321,7 @@
             "id": 11265,
             "name": "Luciano Wilson",
             "pim": 6,
+            "pm": 4,
             "pos": "F",
             "shpct": 9.3,
             "sog": 43
@@ -308,6 +333,7 @@
             "id": 11309,
             "name": "Connor Eddy",
             "pim": 31,
+            "pm": 1,
             "pos": "F",
             "shpct": 9.52,
             "sog": 21
@@ -319,6 +345,7 @@
             "id": 11310,
             "name": "Massimo Lombardi",
             "pim": 0,
+            "pm": 0,
             "pos": "F",
             "shpct": 7.69,
             "sog": 13
@@ -330,6 +357,7 @@
             "id": 11344,
             "name": "Keegan McMullen",
             "pim": 0,
+            "pm": 0,
             "pos": "F",
             "shpct": 0.0,
             "sog": 3
@@ -341,6 +369,7 @@
             "id": 11411,
             "name": "Jarod Crespo",
             "pim": 6,
+            "pm": -4,
             "pos": "D",
             "shpct": 0.0,
             "sog": 20
@@ -352,6 +381,7 @@
             "id": 11416,
             "name": "Colton Kammerer",
             "pim": 6,
+            "pm": 0,
             "pos": "D",
             "shpct": 20.0,
             "sog": 5
@@ -363,6 +393,7 @@
             "id": 11627,
             "name": "Maxim Strbak",
             "pim": 2,
+            "pm": -1,
             "pos": "D",
             "shpct": 0.0,
             "sog": 17
@@ -374,12 +405,13 @@
             "id": 11631,
             "name": "Liam Valente",
             "pim": 4,
+            "pm": -1,
             "pos": "F",
             "shpct": 16.67,
             "sog": 24
           }
         ],
-        "updated": "2026-12-07T00:28:13+00:00"
+        "updated": "2026-12-07T14:47:33+00:00"
       },
       "schedule": {
         "data": [
@@ -1206,6 +1238,7 @@
             "id": 4666,
             "name": "Jarred Tinordi",
             "pim": 23,
+            "pm": 0,
             "pos": "D",
             "shpct": 0.0,
             "sog": 20
@@ -1217,6 +1250,7 @@
             "id": 6292,
             "name": "Jansen Harkins",
             "pim": 10,
+            "pm": -5,
             "pos": "C",
             "shpct": 17.65,
             "sog": 17
@@ -1228,6 +1262,7 @@
             "id": 6453,
             "name": "Clark Bishop",
             "pim": 16,
+            "pm": -5,
             "pos": "C",
             "shpct": 8.0,
             "sog": 25
@@ -1239,6 +1274,7 @@
             "id": 6522,
             "name": "Steven Santini",
             "pim": 4,
+            "pm": 1,
             "pos": "D",
             "shpct": 0.0,
             "sog": 22
@@ -1270,6 +1306,7 @@
             "id": 8744,
             "name": "Jakob Pelletier",
             "pim": 22,
+            "pm": 3,
             "pos": "LW",
             "shpct": 22.5,
             "sog": 40
@@ -1281,6 +1318,7 @@
             "id": 8837,
             "name": "Shawn Element",
             "pim": 20,
+            "pm": -2,
             "pos": "LW",
             "shpct": 0.0,
             "sog": 11
@@ -1292,6 +1330,7 @@
             "id": 8884,
             "name": "Matteo Pietroniro",
             "pim": 22,
+            "pm": 5,
             "pos": "D",
             "shpct": 4.76,
             "sog": 21
@@ -1303,6 +1342,7 @@
             "id": 8922,
             "name": "Simon Lundmark",
             "pim": 0,
+            "pm": -2,
             "pos": "D",
             "shpct": 0.0,
             "sog": 5
@@ -1314,6 +1354,7 @@
             "id": 9029,
             "name": "Zach Uens",
             "pim": 4,
+            "pm": -1,
             "pos": "D",
             "shpct": 0.0,
             "sog": 3
@@ -1325,6 +1366,7 @@
             "id": 9032,
             "name": "Michael Callahan",
             "pim": 27,
+            "pm": 2,
             "pos": "D",
             "shpct": 5.56,
             "sog": 36
@@ -1336,6 +1378,7 @@
             "id": 9079,
             "name": "Tommy Miller",
             "pim": 12,
+            "pm": 3,
             "pos": "D",
             "shpct": 0.0,
             "sog": 13
@@ -1347,6 +1390,7 @@
             "id": 9381,
             "name": "Elliot Desnoyers",
             "pim": 6,
+            "pm": -3,
             "pos": "LW",
             "shpct": 13.04,
             "sog": 23
@@ -1358,6 +1402,7 @@
             "id": 9563,
             "name": "Nick Abruzzese",
             "pim": 2,
+            "pm": 1,
             "pos": "LW",
             "shpct": 14.71,
             "sog": 34
@@ -1369,6 +1414,7 @@
             "id": 9693,
             "name": "Brendan Furry",
             "pim": 18,
+            "pm": 0,
             "pos": "LW",
             "shpct": 5.13,
             "sog": 39
@@ -1380,6 +1426,7 @@
             "id": 9754,
             "name": "Tristan Allard",
             "pim": 49,
+            "pm": -3,
             "pos": "C",
             "shpct": 10.53,
             "sog": 19
@@ -1391,6 +1438,7 @@
             "id": 9896,
             "name": "Maxim Groshev",
             "pim": 10,
+            "pm": -2,
             "pos": "D",
             "shpct": 11.76,
             "sog": 17
@@ -1402,6 +1450,7 @@
             "id": 9901,
             "name": "Gabriel Szturc",
             "pim": 18,
+            "pm": 3,
             "pos": "C",
             "shpct": 30.0,
             "sog": 10
@@ -1413,6 +1462,7 @@
             "id": 10148,
             "name": "Dylan Duke",
             "pim": 38,
+            "pm": -5,
             "pos": "C",
             "shpct": 7.32,
             "sog": 41
@@ -1424,6 +1474,7 @@
             "id": 10165,
             "name": "Milo Roelens",
             "pim": 0,
+            "pm": 0,
             "pos": "C",
             "shpct": 25.0,
             "sog": 4
@@ -1435,6 +1486,7 @@
             "id": 10393,
             "name": "Dyllan Gill",
             "pim": 0,
+            "pm": 4,
             "pos": "D",
             "shpct": 11.11,
             "sog": 9
@@ -1446,6 +1498,7 @@
             "id": 10526,
             "name": "Cooper Flinton",
             "pim": 11,
+            "pm": 1,
             "pos": "LW",
             "shpct": 7.14,
             "sog": 14
@@ -1457,6 +1510,7 @@
             "id": 10565,
             "name": "Connor Kurth",
             "pim": 0,
+            "pm": 1,
             "pos": "RW",
             "sog": 0
           },
@@ -1467,6 +1521,7 @@
             "id": 10566,
             "name": "Lucas Mercuri",
             "pim": 60,
+            "pm": 3,
             "pos": "C",
             "shpct": 16.0,
             "sog": 25
@@ -1478,6 +1533,7 @@
             "id": 10607,
             "name": "Ethan Gauthier",
             "pim": 6,
+            "pm": -5,
             "pos": "RW",
             "shpct": 10.34,
             "sog": 29
@@ -1489,6 +1545,7 @@
             "id": 10903,
             "name": "Dominic James",
             "pim": 2,
+            "pm": 1,
             "pos": "C",
             "shpct": 12.9,
             "sog": 31
@@ -1500,6 +1557,7 @@
             "id": 11025,
             "name": "Noah Steen",
             "pim": 19,
+            "pm": -3,
             "pos": "LW",
             "shpct": 27.27,
             "sog": 11
@@ -1511,6 +1569,7 @@
             "id": 11357,
             "name": "Sam O'Reilly",
             "pim": 6,
+            "pm": 0,
             "pos": "C",
             "shpct": 7.69,
             "sog": 26
@@ -1522,12 +1581,13 @@
             "id": 11358,
             "name": "Tomas Kralovic",
             "pim": 27,
+            "pm": -2,
             "pos": "D",
             "shpct": 0.0,
             "sog": 12
           }
         ],
-        "updated": "2026-12-07T00:28:03+00:00"
+        "updated": "2026-12-07T14:47:24+00:00"
       },
       "schedule": {
         "data": [
