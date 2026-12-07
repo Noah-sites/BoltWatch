@@ -20,6 +20,19 @@ try {
  await page.locator('html.js-ready').waitFor();
  await page.locator('#bw-home').waitFor({state:'visible'});
  await page.locator('#bw-home .bw-h-dashboard').waitFor({state:'visible'});
+ // Verify the homepage's two independent sticky bars, including the scrolling team identity.
+ const originalViewport=page.viewportSize();
+ await page.setViewportSize({width:1024,height:700});
+ await page.evaluate(()=>window.scrollTo(0,0));
+ const geometry=()=>page.evaluate(()=>{const rect=s=>document.querySelector(s).getBoundingClientRect();return {brandTop:rect('body>header').top,brandBottom:rect('body>header').bottom,teamBottom:rect('#bw-home-team').bottom,tabsTop:rect('body>nav.bw-sticky-tabs').top,scroll:scrollY}});
+ let g=await geometry();
+ assert.ok(Math.abs(g.brandTop)<2 && Math.abs(g.teamBottom-g.tabsTop)<2,'Tabs follow the team header before scrolling');
+ await page.evaluate(()=>window.scrollTo(0,300));
+ await page.waitForFunction(()=>scrollY>=150);
+ g=await geometry();
+ assert.ok(Math.abs(g.brandTop)<2 && Math.abs(g.brandBottom-g.tabsTop)<2 && g.teamBottom<g.brandBottom,'Brand and tabs stick together, team identity scrolls away');
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.setViewportSize(originalViewport);
  await page.locator('#bw-roster-tab').click();
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
