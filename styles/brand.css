@@ -1,0 +1,5 @@
+/* Shared Prospect Radar brand: compact, vector, no tagline. */
+header .bw-header-brand{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none}
+header .bw-header-brand img{display:block;width:166px;height:auto;max-width:100%;object-fit:contain}
+header .bw-header-brand:focus-visible{outline:2px solid #5eb2ff;outline-offset:3px;border-radius:4px}
+@media(max-width:480px){header .bw-header-brand img{width:150px}}
