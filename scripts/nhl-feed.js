@@ -29,3 +29,26 @@ window.BoltWatchFeed = (() => {
   }
   return {load,stamp,watch};
 })();
+
+/* Independent affiliate snapshot; either league may update without the other. */
+window.BoltWatchAffiliates = (() => {
+  const remote='https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/affiliates.json';
+  let pending=null;
+  async function load(){
+    if(pending)return pending;
+    pending=(async()=>{
+      for(const url of [remote,'data/affiliates.json']){
+        const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);
+        try{
+          const r=await fetch(url,{cache:'no-store',signal:ctl.signal});
+          if(!r.ok)continue;
+          const j=await r.json();
+          if(j.schema===1&&j.season===20262027&&['SYR','ORL'].some(code=>['players','standings','schedule'].some(k=>j.teams?.[code]?.[k]?.data&&Number.isFinite(Date.parse(j.teams[code][k].updated)))))return j;
+        }catch{}finally{clearTimeout(timeout)}
+      }
+      throw Error('Published affiliate data unavailable');
+    })();
+    try{return await pending}finally{pending=null}
+  }
+  return {load};
+})();
