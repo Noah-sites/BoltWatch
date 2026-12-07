@@ -48,3 +48,12 @@ html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #roster,html
 .bw-home-card>span{color:var(--blue);font-weight:650;font-size:12px}
 .bw-home-note{margin:18px 0 0}
 @media(max-width:640px){.bw-org-grid{grid-template-columns:1fr}.bw-home-grid{grid-template-columns:1fr}.bw-home-hero{padding:24px}.bw-home-section{margin-top:18px}}
+
+/* Metallic Sports Network: approved brand-bar treatment; navigation remains navy. */
+body>header{
+  background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 49%,rgba(0,0,0,.12) 50%,rgba(0,0,0,0) 100%),linear-gradient(90deg,#102239 0%,#215b92 100%);
+  border-bottom-color:#3976af;
+  box-shadow:0 2px 12px #0003;
+}
+body>header .season{color:#c7def8}
+body>header .site-nav,body>nav.bw-sticky-tabs{background:#091529}
