@@ -21,6 +21,9 @@ session.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebK
 model = None
 success, failures = 0, []
 for name, photo in photos.items():
+    if photo[3] not in ("portrait", "nhl"):
+        failures.append(name + " (not a headshot source)")
+        continue
     urls = list(dict.fromkeys(u for u in [photo[0], photo[4] if len(photo)>4 else ""] if u.startswith("https://")))
     key = hashlib.sha256((name + "|" + "|".join(urls)).encode()).hexdigest()[:20]
     path = ROOT / (key + ".png")
@@ -75,3 +78,30 @@ print(f"Transparent portraits: {success}/{len(photos)}; unavailable: {', '.join(
 if os.environ.get("GITHUB_STEP_SUMMARY"):
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
         f.write(f"## Player cutouts\nGenerated or cached: {success}/{len(photos)}\n\nUnavailable: {', '.join(failures) or 'None'}\n")
+
+# Normalize actual portraits without manufacturing facial features or using action photos.
+HEAD = Path("assets/player-headshots")
+HEAD.mkdir(parents=True, exist_ok=True)
+head_manifest = {}
+for name, photo in photos.items():
+    if photo[3] not in ("portrait", "nhl"):
+        continue
+    path_str = manifest.get(photo[0]) or (manifest.get(photo[4]) if len(photo)>4 else None)
+    if not path_str or not Path(path_str).is_file():
+        continue
+    path = Path(path_str)
+    with Image.open(path) as src:
+        im = src.convert("RGBA")
+        bounds = im.getchannel("A").point(lambda a: 255 if a >= 32 else 0).getbbox()
+        if not bounds:
+            continue
+        im = im.crop(bounds)
+        im.thumbnail((304, 304), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", (320, 320))
+        canvas.alpha_composite(im, ((320-im.width)//2, 320-im.height))
+        dest = HEAD / path.name
+        canvas.save(dest, optimize=True)
+    for url in photo[:1] + photo[4:5]:
+        head_manifest[url] = dest.as_posix()
+(HEAD / "manifest.json").write_text(json.dumps(head_manifest, indent=2, sort_keys=True) + "\n")
+print(f"Standardized headshots: {len(set(head_manifest.values()))}")

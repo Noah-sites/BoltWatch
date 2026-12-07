@@ -143,11 +143,11 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/11149.jpg"
   ],
   "Cooper Soller": [
-    "https://sfstampede.com/images/2026/9/25/Soller.png?quality=90&width=80",
+    "https://sfstampede.com/images/2026/9/25/Soller.png?quality=90&width=400",
     "https://sfstampede.com/sports/mhockey/roster?view=3",
     "Sioux Falls Stampede",
     "portrait",
-    "https://files.eliteprospects.com/layout/players/14-soller%2C-cooper-%2868%29-ep.jpg"
+    "https://sfstampede.com/images/2026/9/25/Soller.png?quality=90&width=80"
   ],
   "Daniel Laatsch": [
     "https://assets.leaguestat.com/echl/60x60/10983.jpg",
@@ -513,8 +513,7 @@ const PLAYER_PHOTOS={
     "https://chl.ca/lhjmq-wildcats/roster/",
     "QMJHL / Moncton Wildcats",
     "portrait",
-    "https://media.chl.ca/wp-content/uploads/sites/3/2026/10/05180352/vilen-webarticle-news2.jpg",
-    "https://dmo80yt5fpxz.cloudfront.net/players/medium/23-vilen-max-5-ep.webp"
+    "https://media.chl.ca/wp-content/uploads/sites/3/2026/10/05180352/vilen-webarticle-news2.jpg"
   ],
   "Maxim Groshev": [
     "https://assets.leaguestat.com/ahl/240x240/9896.jpg",
@@ -553,10 +552,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/10669.jpg"
   ],
   "Morgan Anderberg": [
-    "https://dmo80yt5fpxz.cloudfront.net/players/medium/bb250925jo077.webp",
-    "https://www.eliteprospects.com/player/855448/morgan-anderberg",
-    "Elite Prospects / Bildbyrån",
-    "action"
+    "https://photo.iihf.hockey/zenphoto/albums/2025-wm18-995/portraits/IHSWE12710200701.jpg",
+    "https://www.iihf.com/en/events/2025/wm18/teams/roster/61515",
+    "IIHF · Sweden U18 roster (2025)",
+    "portrait"
   ],
   "Nathan Dunkley": [
     "https://assets.leaguestat.com/echl/60x60/10716.jpg",

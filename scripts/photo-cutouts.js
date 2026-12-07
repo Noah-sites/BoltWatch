@@ -5,6 +5,7 @@
   const pending = new WeakMap();
   function upgrade(img) {
     if (!manifest || !img.matches('.mini-portrait img,.portrait img')) return;
+    if (img.closest('.action')) { img.hidden = true; return; }
     const entry = manifest[img.getAttribute('src')] || manifest[img.dataset.fallback];
     if (!entry || pending.get(img) === entry) return;
     pending.set(img,entry);
@@ -32,15 +33,17 @@
   });
   observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
   (async()=>{
-    for(const url of [raw+'assets/player-cutouts/manifest.json','assets/player-cutouts/manifest.json']){
+    const combined = {};
+    for(const url of ['assets/player-cutouts/manifest.json',raw+'assets/player-cutouts/manifest.json','assets/player-headshots/manifest.json',raw+'assets/player-headshots/manifest.json']){
       try {
         const r=await fetch(url,{cache:'no-cache'});
         if(!r.ok) continue;
         const data=await r.json();
         if(!data || typeof data!=='object' || Array.isArray(data)) continue;
-        manifest=Object.fromEntries(Object.entries(data).filter(([k,v])=>typeof v==='string' && /^assets\/player-cutouts\/[a-f0-9]{20}\.png$/.test(v)));
-        scan(document.body);return;
+        Object.assign(combined,Object.fromEntries(Object.entries(data).filter(([k,v])=>typeof v==='string' && /^assets\/player-(?:cutouts|headshots)\/[a-f0-9]{20}\.png$/.test(v))));
       }catch{}
     }
+    manifest=combined;
+    scan(document.body);
   })();
 })();
