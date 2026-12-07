@@ -90,8 +90,8 @@
 
 .main-tabs{padding-top:8px}.main-tabs .tab{font-size:14px;padding:13px 16px}.subtabs{padding:3px 10px 0;background:#0a1729;border-bottom:1px solid var(--line);gap:2px}.subtabs .tab{font-size:12px;padding:8px 11px}.subtabs .tab.active{background:#142842}.subtabs[hidden]{display:none}#native-nhl:checked ~ .subtabs label:not([for="native-suball"]):not([for="native-goalies"]):not([for="native-rookies"]){display:none}#native-suball:checked ~ .subtabs label[for="native-suball"]{color:#eaf4ff;border-bottom-color:var(--blue);background:#142842}.unavailable{opacity:.55;cursor:not-allowed}
 
-#native-goalies:not(:checked) ~ .scroll tr> :nth-child(n+9){display:none}
-#native-goalies:checked ~ .scroll tr> :nth-child(n+5):nth-child(-n+8){display:none}
+#native-goalies:not(:checked) ~ .scroll tr> :nth-child(n+10){display:none}
+#native-goalies:checked ~ .scroll tr> :nth-child(n+5):nth-child(-n+9){display:none}
 #native-goalies:not(:checked) ~ .scroll tr{grid-template-columns:minmax(210px,3fr) 52px 76px repeat(5,minmax(58px,1fr))}
 #native-goalies:checked ~ .scroll tr{grid-template-columns:minmax(210px,3fr) 52px 76px repeat(4,minmax(58px,1fr))}
 .native-panel .scroll table{min-width:650px}
@@ -180,9 +180,9 @@ main:not(.advanced-layout){max-width:1280px}
 #ns-a-asc:checked ~ .scroll tr> :nth-child(6),#ns-a-desc:checked ~ .scroll tr> :nth-child(6){background:#1b3d5e}
 #ns-pts-asc:checked ~ .scroll tr> :nth-child(7),#ns-pts-desc:checked ~ .scroll tr> :nth-child(7){background:#1b3d5e}
 #ns-rate-asc:checked ~ .scroll tr> :nth-child(8),#ns-rate-desc:checked ~ .scroll tr> :nth-child(8){background:#1b3d5e}
-#ns-w-asc:checked ~ .scroll tr> :nth-child(9),#ns-w-desc:checked ~ .scroll tr> :nth-child(9){background:#1b3d5e}
-#ns-gaa-asc:checked ~ .scroll tr> :nth-child(10),#ns-gaa-desc:checked ~ .scroll tr> :nth-child(10){background:#1b3d5e}
-#ns-sv-asc:checked ~ .scroll tr> :nth-child(11),#ns-sv-desc:checked ~ .scroll tr> :nth-child(11){background:#1b3d5e}
+#ns-w-asc:checked ~ .scroll tr> :nth-child(10),#ns-w-desc:checked ~ .scroll tr> :nth-child(10){background:#1b3d5e}
+#ns-gaa-asc:checked ~ .scroll tr> :nth-child(11),#ns-gaa-desc:checked ~ .scroll tr> :nth-child(11){background:#1b3d5e}
+#ns-sv-asc:checked ~ .scroll tr> :nth-child(12),#ns-sv-desc:checked ~ .scroll tr> :nth-child(12){background:#1b3d5e}
 
 /* Photos in the native, no-JavaScript roster. */
 .native-panel .native-name{display:flex;align-items:center;gap:6px;list-style:none}.native-panel .native-name::-webkit-details-marker{display:none}.native-panel .native-name>span:last-child{min-width:0;overflow-wrap:anywhere}.native-panel .native-name .mini-portrait{width:28px;height:30px}.native-panel .native-name::after{content:'▸';color:var(--muted);font-size:10px;margin-left:auto}.native-panel details[open]>.native-name::after{content:'▾'}.mini-portrait img{display:block}.mini-portrait img[hidden]{display:none!important}
@@ -191,3 +191,16 @@ main:not(.advanced-layout){max-width:1280px}
 .mini-portrait,.mini-portrait img{background:transparent;border-radius:0}
 .mini-portrait img{object-fit:contain;object-position:center bottom}
 .mini-portrait:has(img:not([hidden]))>span{visibility:hidden}
+
+/* Plus/minus in the native fallback and live skater table. */
+.native-panel .scroll table{min-width:740px}
+.native-panel .scroll tr{grid-template-columns:minmax(210px,3fr) 52px 76px repeat(6,minmax(58px,1fr))}
+#native-goalies:checked ~ .scroll tr{grid-template-columns:minmax(210px,3fr) 52px 76px repeat(4,minmax(58px,1fr))}
+.panel.js-only .scroll:not(.advanced-wide) table{min-width:740px}
+#ns-pm-asc:checked ~ .scroll .fallback-row{order:var(--pm-asc)}
+#ns-pm-asc:checked ~ .scroll .sort-default-pm{display:none} #ns-pm-asc:checked ~ .scroll .sort-current-pm-asc{display:block}
+#ns-pm-asc:focus-visible ~ .scroll th.sort-col-pm{outline:2px solid var(--blue);outline-offset:-2px}
+#ns-pm-desc:checked ~ .scroll .fallback-row{order:var(--pm-desc)}
+#ns-pm-desc:checked ~ .scroll .sort-default-pm{display:none} #ns-pm-desc:checked ~ .scroll .sort-current-pm-desc{display:block}
+#ns-pm-desc:focus-visible ~ .scroll th.sort-col-pm{outline:2px solid var(--blue);outline-offset:-2px}
+#ns-pm-asc:checked ~ .scroll tr> :nth-child(9),#ns-pm-desc:checked ~ .scroll tr> :nth-child(9){background:#1b3d5e}
