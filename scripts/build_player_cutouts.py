@@ -24,6 +24,19 @@ for name, player_id in current_nhl.items():
     photos[name] = [f"https://assets.nhle.com/mugs/nhl/20262027/TBL/{player_id}.png",
                     f"https://www.nhl.com/player/{player_id}", "NHL · Tampa Bay 2026–27", "nhl"]
 
+# Discover new affiliate players from verified HockeyTech IDs without replacing
+# curated or audited portraits. Missing/invalid images retain initials.
+affiliates = json.loads(Path("data/affiliates.json").read_text()).get("teams", {})
+for code, league in (("SYR", "ahl"), ("ORL", "echl")):
+    for player in affiliates.get(code, {}).get("players", {}).get("data", []):
+        name, pid = player.get("name"), player.get("id")
+        if not isinstance(name, str) or not name.strip() or type(pid) is not int or pid <= 0 or name in photos:
+            continue
+        primary = f"https://assets.leaguestat.com/{league}/240x240/{pid}.jpg"
+        alternate = f"https://assets.leaguestat.com/{league}/60x60/{pid}.jpg"
+        credit = f"https://theahl.com/stats/player/{pid}" if league == "ahl" else "https://echl.com/stats/players"
+        photos[name] = [primary, credit, league.upper() + " · league roster portrait", "portrait", alternate]
+
 def is_current_hockey_portrait(im):
     # Reject NHL's grayscale silhouette and images without a visible blue jersey.
     # The official TBL seasonal URL is the only accepted source.
