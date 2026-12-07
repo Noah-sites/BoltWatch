@@ -9,6 +9,7 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Request | Files |
 | --- | --- |
 | Player tracker layout / styling | styles/players.css, index.html (markup) |
+| Line combinations and NHL depth chart | lines.html (LINE SNAPSHOT markers), styles/lines.css |
 | Lightning injury report | index.html, between INJURY REPORT comment markers; styles/players.css |
 | Player tracker filters, sorting, settings, profiles, CSV | scripts/players.js |
 | Teams layout / styling | styles/teams.css, teams.html (markup) |
@@ -25,6 +26,7 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Curated international/college/junior/basic/advanced stats, transactions and saved fallback | index.html data declarations and static markup (compatibility contract below) |
 
 ## Data and compatibility
+- Line combinations use dated, sourced editorial snapshots in lines.html. Verify current transactions and projected even-strength lines, PP/PK and goalies separately; label historical units and unconfirmed starters. Use IR, O and DtD only with reporting support, and update the injury report in index.html consistently. Do not label past-game deployments as confirmed future lines. Preserve the new navigation link on all four pages.
 - Injury report is a manually sourced, dated snapshot. Verify current team/NHL injury and roster reports, distinguish official IR from expected absence and pending availability, update count/date/source links together. Never infer an IR transaction or return date. Keep native details/summary so it works without JS.
 - Keep INITIAL, SOURCES, ADVANCED_SNAPSHOT, ADVANCED_SOURCES, POSSESSION_SNAPSHOT, POSSESSION_SOURCE, ADVANCED_SUPPLEMENT and SUPPLEMENT_SOURCES in index.html as single-line classic JS const declarations. JSON declarations must remain valid JSON, exactly `const NAME=...;\n`. The daily BoltWatch task and scouting refresh parse these declarations. Do not move or duplicate them unless migrating every consumer and automation together.
 - index.html contains a large serverless CSS/HTML fallback table for browsers without JavaScript. Preserve it and update its matching rows when changing saved basic stats. The corresponding live player UI lives in scripts/players.js; styling and fallback rules are in styles/players.css.
