@@ -15,6 +15,8 @@ COLS = ("playerId", "position", "team", "situation", "season", "games_played", "
         "OnIce_F_xGoals", "OnIce_A_xGoals", "I_F_goals", "I_F_xGoals",
         "I_F_primaryAssists", "penaltiesDrawn", "penalties")
 
+MICRO_COLS = ("I_F_shotsOnGoal", "I_F_hits")
+
 def num(row, key):
     try:
         v = float(row[key])
@@ -31,7 +33,7 @@ def aggregate(rows):
     elif totals or len({r["team"] for r in rows}) != len(rows):
         return None
     return {key: sum(vals) if all(v is not None for v in vals) else None
-            for key in COLS[5:] for vals in [[num(r, key) for r in rows]]}
+            for key in COLS[5:] + MICRO_COLS for vals in [[num(r, key) for r in rows]]}
 
 def rate(r, key):
     if not r or not r["icetime"] or r["icetime"] <= 0 or r[key] is None:
@@ -79,6 +81,9 @@ def build(raw):
             "finishing": differential(all_, "I_F_goals", "I_F_xGoals"),
             "goals": rate(ev, "I_F_goals"),
             "assists": rate(ev, "I_F_primaryAssists"),
+            "microXGoals": rate(ev, "I_F_xGoals"),
+            "microShots": rate(ev, "I_F_shotsOnGoal"),
+            "microHits": rate(ev, "I_F_hits"),
             "penalties": differential(all_, "penaltiesDrawn", "penalties"),
         })
     if len(metrics) < 200:
