@@ -54,7 +54,7 @@ function paintSchedule(feed,code='TBL'){
   const details=document.querySelectorAll('.team-card.'+code.toLowerCase()+' .team-detail b'), last=recent.at(-1);
   if(last)details[0].textContent=shortDate(new Date(last.start))+' · '+(last.score>last.against?'W ':last.result_type==='OT'?'OTL ':last.result_type==='SO'?'SOL ':'L ')+last.score+'–'+last.against+' '+(last.home?'vs ':'at ')+last.opponent;
   if(next)details[1].textContent=shortDate(new Date(next.start))+' · '+(next.home?'vs ':'at ')+next.opponent+' · '+prettyTime(new Date(next.start))+' ET';
-  document.getElementById('schedule-info').textContent='Automated feeds: last three final results, live games and next 30 days; saved schedule retained for any unavailable feed. All times Eastern.';
+  document.getElementById('schedule-info').textContent='Recent results and the next 30 days. All times Eastern.';
   lastScheduleUpdate[code]=Date.parse(feed.updated);apply();return true;
 }
 async function syncNHL(){
