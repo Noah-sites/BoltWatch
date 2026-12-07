@@ -401,12 +401,10 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/9449.jpg"
   ],
   "Joona Saarelainen": [
-    "https://dmo80yt5fpxz.cloudfront.net/players/medium/12-saarelainen%2C-joona-%2871%29-ep.webp",
+    "https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/assets/portraits/joona-saarelainen.webp",
     "https://www.eliteprospects.com/player/785788/joona-saarelainen",
-    "Elite Prospects / Dan Hickling",
-    "action",
-    "https://pbs.twimg.com/media/GoVrpkdWYAAE-wy.jpg",
-    "https://www.leijonat.fi/images/FIN12_Saarelainen_Joona_010.jpg"
+    "User-supplied headshot; background removed",
+    "portrait"
   ],
   "Kade Landry": [
     "https://assets.leaguestat.com/echl/60x60/10594.jpg",
