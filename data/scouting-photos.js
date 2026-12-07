@@ -157,12 +157,11 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/10983.jpg"
   ],
   "Daniil Pylenkov": [
-    "https://www.dynamo.ru/data/players/zS50cutg2llTY6iD1SzS.png",
-    "https://www.dynamo.ru/player/45-pylenkov",
-    "Dynamo Moscow",
+    "https://img.khl.ru/teamplayers/12911/26646/320.jpg",
+    "https://www.vhlru.ru/en/players/26646/",
+    "VHL / IIHF archival roster portrait",
     "portrait",
-    "https://cms-cdn-rg-prod-bemymedia-com.s3.us-east-2.amazonaws.com/znd_ae9ec1d682.jpg",
-    "https://img.khl.ru/teamplayers/12911/26646/320.jpg"
+    "https://www.iihf.com/_next/image?q=75&url=https%3A%2F%2Fphoto.iihf.hockey%2Fzenphoto%2Falbums%2F2020-wm20-422%2Fportraits%2FIHRUS12609200001.jpg&w=2560"
   ],
   "Dennis Hildeby": [
     "https://assets.nhle.com/mugs/nhl/20252026/TBL/8483710.png",
