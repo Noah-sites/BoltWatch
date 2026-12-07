@@ -9,6 +9,7 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Request | Files |
 | --- | --- |
 | Player tracker layout / styling | styles/players.css, index.html (markup) |
+| Lightning injury report | index.html, between INJURY REPORT comment markers; styles/players.css |
 | Player tracker filters, sorting, settings, profiles, CSV | scripts/players.js |
 | Teams layout / styling | styles/teams.css, teams.html (markup) |
 | Teams schedule / standings UI | scripts/teams.js |
@@ -24,6 +25,7 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Curated international/college/junior/basic/advanced stats, transactions and saved fallback | index.html data declarations and static markup (compatibility contract below) |
 
 ## Data and compatibility
+- Injury report is a manually sourced, dated snapshot. Verify current team/NHL injury and roster reports, distinguish official IR from expected absence and pending availability, update count/date/source links together. Never infer an IR transaction or return date. Keep native details/summary so it works without JS.
 - Keep INITIAL, SOURCES, ADVANCED_SNAPSHOT, ADVANCED_SOURCES, POSSESSION_SNAPSHOT, POSSESSION_SOURCE, ADVANCED_SUPPLEMENT and SUPPLEMENT_SOURCES in index.html as single-line classic JS const declarations. JSON declarations must remain valid JSON, exactly `const NAME=...;\n`. The daily BoltWatch task and scouting refresh parse these declarations. Do not move or duplicate them unless migrating every consumer and automation together.
 - index.html contains a large serverless CSS/HTML fallback table for browsers without JavaScript. Preserve it and update its matching rows when changing saved basic stats. The corresponding live player UI lives in scripts/players.js; styling and fallback rules are in styles/players.css.
 - scouting.html has a bundled JSON fallback (script id="fallback") for network failures; scripts/scouting.js loads the newest declarations from index.html, then overlays live feeds. Keep the fallback schema compatible; refresh it when making a substantial snapshot change.
