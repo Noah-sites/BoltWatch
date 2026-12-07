@@ -4,6 +4,18 @@ on:
   push:
     branches: [main]
     paths:
+      - index.html
+      - cap.html
+      - injuries.html
+      - news.html
+      - scripts/home.js
+      - scripts/cap.js
+      - scripts/injuries.js
+      - scripts/news.js
+      - styles/home.css
+      - styles/cap.css
+      - styles/injuries.css
+      - styles/news.css
       - scripts/performance-chart.js
       - styles/performance-chart.css
       - tests/performance-webkit.mjs
@@ -21,6 +33,9 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps webkit
+      - name: Check extracted JavaScript syntax
+        run: |
+          for f in scripts/home.js scripts/cap.js scripts/injuries.js scripts/news.js; do node --check "$f" || exit 1; done
       - name: Test iPad-size WebKit rendering
         run: |
           python3 -m http.server 8765 > /tmp/boltwatch-server.log 2>&1 &

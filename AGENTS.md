@@ -25,6 +25,13 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Live affiliate data | data/affiliates.json (collector-owned) |
 | Curated international/college/junior/basic/advanced stats, transactions and saved fallback | index.html data declarations and static markup (compatibility contract below) |
 
+## Page-specific presentation files
+- Homepage dashboard logic: `scripts/home.js`; dashboard and sticky navigation styling: `styles/home.css`. Keep the small early routing script and the canonical snapshot declarations inline in `index.html` for compatibility. The no-JS fallback markup remains there too.
+- Salary cap: `cap.html` (contract snapshot), `scripts/cap.js` (interaction), `styles/cap.css` (presentation).
+- Injury report: `injuries.html` (fallback table), `scripts/injuries.js` (sorting/fetch), `styles/injuries.css` (presentation).
+- News: `news.html` (markup), `scripts/news.js` (rendering/feed), `styles/news.css` (presentation).
+- Page-specific styles load in the original cascade order; classic scripts load in their original document order. Keep paths relative to the repository site root.
+
 ## Data and compatibility
 - Line combinations use dated, sourced editorial snapshots in lines.html. Verify current transactions and projected even-strength lines, PP/PK and goalies separately; label historical units and unconfirmed starters. Use IR, O and DtD only with reporting support, and update the injury report in index.html consistently. Do not label past-game deployments as confirmed future lines. Preserve Home, Roster Stats, Standings & Schedule, Line Combos and Scouting navigation on all four HTML pages. The homepage is index.html; roster is index.html#roster (same file, preserving parser compatibility). Keep data freshness indicators at the bottom, including the line snapshot date inside the LINE SNAPSHOT markers.
 - Injury report is a manually sourced, dated snapshot. Verify current team/NHL injury and roster reports, distinguish official IR from expected absence and pending availability, update count/date/source links together. Never infer an IR transaction or return date. Keep native details/summary so it works without JS. scripts/players.js derives badges from the injury report; synchronize pre-rendered roster, native leader and sidebar badges in index.html whenever injury statuses change.
