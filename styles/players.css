@@ -183,3 +183,6 @@ main:not(.advanced-layout){max-width:1280px}
 #ns-w-asc:checked ~ .scroll tr> :nth-child(9),#ns-w-desc:checked ~ .scroll tr> :nth-child(9){background:#1b3d5e}
 #ns-gaa-asc:checked ~ .scroll tr> :nth-child(10),#ns-gaa-desc:checked ~ .scroll tr> :nth-child(10){background:#1b3d5e}
 #ns-sv-asc:checked ~ .scroll tr> :nth-child(11),#ns-sv-desc:checked ~ .scroll tr> :nth-child(11){background:#1b3d5e}
+
+/* Photos in the native, no-JavaScript roster. */
+.native-panel .native-name{display:flex;align-items:center;gap:6px;list-style:none}.native-panel .native-name::-webkit-details-marker{display:none}.native-panel .native-name>span:last-child{min-width:0;overflow-wrap:anywhere}.native-panel .native-name .mini-portrait{width:28px;height:30px}.native-panel .native-name::after{content:'▸';color:var(--muted);font-size:10px;margin-left:auto}.native-panel details[open]>.native-name::after{content:'▾'}.mini-portrait img{display:block}.mini-portrait img[hidden]{display:none!important}
