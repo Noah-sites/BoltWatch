@@ -16,7 +16,7 @@ COLS = ("playerId", "position", "team", "situation", "season", "games_played", "
         "OnIce_F_xGoals", "OnIce_A_xGoals", "I_F_goals", "I_F_xGoals",
         "I_F_primaryAssists", "penaltiesDrawn", "penalties")
 
-MICRO_COLS = ("I_F_shotsOnGoal", "I_F_hits", "I_F_unblockedShotAttempts")
+MICRO_COLS = ("I_F_shotsOnGoal", "I_F_hits", "I_F_unblockedShotAttempts", "I_F_highDangerShots", "I_F_highDangerxGoals", "I_F_rebounds", "I_F_secondaryAssists", "I_F_takeaways", "I_F_giveaways")
 
 def num(row, key):
     try:
@@ -124,6 +124,12 @@ def build(raw, shots=None):
             "microXGoals": rate(ev, "I_F_xGoals"),
             "microShots": rate(ev, "I_F_shotsOnGoal"),
             "microHits": rate(ev, "I_F_hits"),
+            "microHDShots": rate(ev, "I_F_highDangerShots"),
+            "microHDxG": rate(ev, "I_F_highDangerxGoals"),
+            "microRebounds": rate(ev, "I_F_rebounds"),
+            "microSecondary": rate(ev, "I_F_secondaryAssists"),
+            "microTakeaways": rate(ev, "I_F_takeaways"),
+            "microGiveaways": rate(ev, "I_F_giveaways"),
             "microNonRush": 3600 * pair[0] / ev["icetime"] if pair is not None else None,
             "microRush": 3600 * pair[1] / ev["icetime"] if pair is not None else None,
             "penalties": differential(all_, "penaltiesDrawn", "penalties"),
@@ -146,7 +152,7 @@ def build(raw, shots=None):
             if v is None:
                 continue
             pool = pools[(pos, k)]
-            rank = percentile(pool, v, k in ("evDef", "pk"))
+            rank = percentile(pool, v, k in ("evDef", "pk", "microGiveaways"))
             if rank is not None:
                 ranked[k] = {"rank": rank, "v": round(v, 3), "n": len(pool)}
         if ranked:
