@@ -122,7 +122,7 @@ def standings(c,sid,tid):
     need(len(matches)==1,"missing or ambiguous division standings")
     return matches[0]
 def start_time(r):
-    for k in ("game_date_utc","start_time_utc","game_time_utc","date_time_utc","game_date_iso","game_date"):
+    for k in ("game_date_utc","start_time_utc","game_time_utc","date_time_utc","game_date_iso","GameDateISO8601","game_date"):
         v=r.get(k)
         if not v: continue
         try:
@@ -142,24 +142,25 @@ def schedule(c,sid,tid):
     out={}
     payload=fetch(c,"schedule",season_id=sid,team_id=tid)
     for r in records(payload):
-        ident=integer(pick(r,"game_id","id"),1,9999999999)
-        hid=integer(pick(r,"home_team_id","home_id"),1)
-        aid=integer(pick(r,"away_team_id","visitor_team_id","visiting_team_id","away_id"),1)
+        ident=integer(pick(r,"game_id","id","ID"),1,9999999999)
+        hid=integer(pick(r,"home_team_id","home_id","HomeID"),1)
+        aid=integer(pick(r,"away_team_id","visitor_team_id","visiting_team_id","away_id","VisitorID"),1)
         if not ident or tid not in (hid,aid): continue
+        if integer(pick(r,"season_id","SeasonID"),1) not in (None,sid): continue
         home=hid==tid
-        opponent=pick(r,* (("away_team","visitor_team","visiting_team","away_team_name","visitor_team_name") if home else ("home_team","home_team_name")))
+        opponent=pick(r,* (("away_team","visitor_team","visiting_team","away_team_name","visitor_team_name","VisitorLongName") if home else ("home_team","home_team_name","HomeLongName")))
         if isinstance(opponent,dict): opponent=pick(opponent,"name","team_name")
         start=start_time(r)
         if not start or not opponent: continue
         day=start.astimezone(ZoneInfo("America/New_York")).date().isoformat()
         if not ("2026-09-01"<=day<="2027-05-01"): continue
-        status=str(pick(r,"game_status","status","status_text") or "").lower()
+        status=str(pick(r,"game_status","status","status_text","GameStatusStringLong") or "").lower()
         if "final" in status: state="FINAL"
         elif re.search(r"progress|live|intermission|period|overtime|shootout",status): state="LIVE"
         elif "postpon" in status or "cancel" in status: state="PPD"
         else: state="FUT"
-        hs=integer(pick(r,"home_score","home_goals"),0,100)
-        aws=integer(pick(r,"away_score","visitor_score","visiting_score","away_goals"),0,100)
+        hs=integer(pick(r,"home_score","home_goals","HomeGoals"),0,100)
+        aws=integer(pick(r,"away_score","visitor_score","visiting_score","away_goals","VisitorGoals"),0,100)
         if state=="FINAL" and (hs is None or aws is None): continue
         out[ident]=dict(id=ident,date=day,start=start.astimezone(timezone.utc).isoformat(),home=home,opponent=str(opponent),state=state,score=(hs if home else aws) if state in ("FINAL","LIVE") else None,against=(aws if home else hs) if state in ("FINAL","LIVE") else None)
     if len(out)<65:
