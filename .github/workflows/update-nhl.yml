@@ -1,0 +1,44 @@
+name: BoltWatch NHL data refresh
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_nhl.py'
+      - '.github/workflows/update-nhl.yml'
+permissions:
+  contents: write
+concurrency:
+  group: boltwatch-nhl-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Validate collector syntax
+        run: python3 -m py_compile scripts/update_nhl.py
+      - name: Collect official NHL data
+        run: python3 scripts/update_nhl.py
+      - name: Commit changed data only
+        run: |
+          if [ -z "$(git status --porcelain -- data/nhl.json)" ]; then
+            echo "No data changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nhl.json
+          git commit -m "Refresh official NHL data"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
