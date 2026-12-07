@@ -190,7 +190,7 @@ const BWPC_MICRO_GROUPS=[
  ['Shooting',[['goals','Goals'],['xGoals','MoneyPuck xG'],['shots','Shots on goal'],['inZoneShots','In-zone shots'],['rushShots','Rush shots'],['shotsOffHDPasses','Shots off high-danger passes']]],
  ['Playmaking',[['primaryAssists','Primary assists'],['xAssists','xAssists'],['primaryShotAssists','Primary shot assists'],['inZoneShotAssists','In-zone shot assists'],['rushShotAssists','Rush shot assists'],['highDangerPasses','High-danger passes']]],
  ['Transition',[['zoneEntries','Zone entries'],['entriesWithPossession','Entries with possession'],['zoneExits','Zone exits'],['exitsWithPossession','Exits with possession']]],
- ['Skating & puck involvement',[['skatingSpeed','Skating speed'],['forecheckInvolvement','Forecheck involvement'],['hits','Hits'],['dZonePuckTouches','D-zone puck touches']]]
+ ['Skating & puck involvement',[['skatingSpeed','Top skating speed'],['forecheckInvolvement','Forecheck involvement'],['hits','Hits'],['dZonePuckTouches','D-zone puck touches']]]
 ];
 function bwCardMicroEligible(p,l){return p.pos!=='G'&&l?.league==='NHL'&&l.gp>0}
 
@@ -206,6 +206,31 @@ function bwCardMicroMoneyPuck(p,l,doc){
  return {season:20262027,players:{[id]:{kind:'observed',metrics}}};
 }
 
+
+let bwCardEdgeCache=null,bwCardEdgePending=null;
+async function bwCardEdgeLoad(){
+ if(bwCardEdgeCache&&Date.now()-bwCardEdgeCache.loaded<300000)return bwCardEdgeCache.doc;
+ if(bwCardEdgePending)return bwCardEdgePending;
+ bwCardEdgePending=(async()=>{
+  for(const url of ['data/card-edge.json','https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/card-edge.json']){
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
+   try{const r=await fetch(url,{cache:'no-store',signal:ctrl.signal});if(!r.ok)continue;const j=await r.json();if(j.schema===1&&j.season===20262027&&j.source==='NHL EDGE'&&j.players&&Number.isFinite(Date.parse(j.fetched))){bwCardEdgeCache={doc:j,loaded:Date.now()};return j}}catch{}finally{clearTimeout(timer)}
+  }
+  return bwCardEdgeCache?.doc||null;
+ })().finally(()=>{bwCardEdgePending=null});
+ return bwCardEdgePending;
+}
+function bwCardMicroCombined(p,l,mp,edge){
+ if(!bwCardMicroEligible(p,l))return null;
+ const id=Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0);
+ const doc=bwCardMicroMoneyPuck(p,l,mp)||{season:20262027,players:{[id]:{kind:'observed',metrics:{}}}};
+ const m=edge?.season===20262027&&edge?.source==='NHL EDGE'?edge.players?.[id]:null;
+ if(Number.isInteger(m?.rank)&&m.rank>=0&&m.rank<=100&&Number.isFinite(m.mph)&&m.mph>0&&m.mph<40){
+  doc.players[id].metrics.skatingSpeed={rank:m.rank,source:'NHL EDGE',basis:'Maximum skating speed · '+m.mph.toFixed(2)+' mph · NHL EDGE qualifying skaters · all situations · updated '+String(edge.fetched).slice(0,10)};
+ }
+ return doc;
+}
+
 function bwCardMicroMarkup(p,l,doc=null){
  if(!bwCardMicroEligible(p,l))return '';
  const id=Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0);
@@ -216,7 +241,7 @@ function bwCardMicroMarkup(p,l,doc=null){
    const m=rankFor(k);const tone=m?bwCardTone(m.rank):'pending';
    return '<div class="bwpc-micro-row" title="'+esc(m?m.source+' · '+m.basis:'Data not connected')+'"><dt>'+esc(label)+'</dt><dd class="'+tone+'" aria-label="'+esc(m?m.rank+' percentile; '+m.source+'; '+m.basis:'Not available')+'">'+(m?m.rank+'%':'—')+'</dd></div>';
  }).join('')+'</dl></div>').join('');
- return '<section class="bwpc-micro" id="bwpc-micro"><div class="bwpc-micro-header"><div><h3>Microstats</h3><p>'+(valid?'MoneyPuck.com · 5v5 per 60 · positional peers':'No qualifying current-season data available')+'</p></div><span>2026–27 · '+esc(player?.kind==='projected'?'Projected':'Current season')+'</span></div><div class="bwpc-micro-grid">'+groups+'</div><div class="bwpc-micro-foot"><span>'+(valid?'Percentiles · '+valid+' of 20 metrics available':'No qualifying percentiles loaded')+'</span><div class="bwpc-micro-legend"><i></i><span>Low</span><i></i><span>Average</span><i></i><span>High</span></div></div></section>';
+ return '<section class="bwpc-micro" id="bwpc-micro"><div class="bwpc-micro-header"><div><h3>Microstats</h3><p>'+(valid?'MoneyPuck · 5v5 per 60; NHL EDGE · top speed (all situations)':'No qualifying current-season data available')+'</p></div><span>2026–27 · '+esc(player?.kind==='projected'?'Projected':'Current season')+'</span></div><div class="bwpc-micro-grid">'+groups+'</div><div class="bwpc-micro-foot"><span>'+(valid?'Percentiles · '+valid+' of 20 metrics available':'No qualifying percentiles loaded')+'</span><div class="bwpc-micro-legend"><i></i><span>Low</span><i></i><span>Average</span><i></i><span>High</span></div></div></section>';
 }
 
 function bwCardMarkup(p,l){
@@ -229,7 +254,7 @@ function bwCardMarkup(p,l){
   return '<div class="bwpc-tile '+bwCardTone(pr?.rank)+'" title="'+esc((sample?sample.gp+' GP · ':'')+(pr?pr.n+' comparable tracked players':'Insufficient data'))+'"><small>'+esc(label)+'</small><strong>'+(pr?pr.rank+'%':'—')+'</strong><span>'+esc(bwCardNumber(k,v))+' · '+(pr?pr.n+' peers':'Unranked')+'</span></div>';
  }).join('');
  const photo=playerPhoto(p);
- return '<article class="bwpc"><div class="bwpc-head">'+miniPortrait(p)+'<div class="bwpc-identity"><small>'+esc(l?.team||'Tampa Bay organization')+'</small><h2>'+esc(p.name)+rosterInjury(p.name)+'</h2><p>'+esc([p.pos,p.age?'Age '+p.age:null,l?.league].filter(Boolean).join(' · '))+'</p></div>'+(l?.league==='NHL'&&score?'<div class="bwpc-rating '+bwCardTone(score?.rank)+'"><small>'+(goalie?'SV% PERCENTILE':'P/GP PERCENTILE')+'</small><strong>'+(score?score.rank+'%':'—')+'</strong><span>'+esc(bwCardNumber(headline,raw))+' · '+(score?score.n+' peers':'Unranked')+'</span></div>':'<div class="bwpc-no-rating"></div>')+'<div class="bwpc-actions"><button type="button" class="bwpc-star '+(stars.has(p.name)?'on':'')+'" aria-label="'+(stars.has(p.name)?'Remove from':'Add to')+' watchlist" aria-pressed="'+stars.has(p.name)+'">'+(stars.has(p.name)?'★':'☆')+'</button><button type="button" class="btn close bwpc-close" id="close" aria-label="Close player profile" title="Close player profile">×</button></div></div><div class="bwpc-strip" style="--bwpc-count:'+basics.length+'">'+basics.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(fmt(v))+'</strong></div>').join('')+'</div><div class="bwpc-body"'+(useful?'':' hidden')+'><section id="bwpc-profile"><h3>Performance profile</h3><p class="bwpc-caption bwpc-hockey-context">'+(goalie?'Tracked '+esc(l?.league||'league')+' goalies · min. 5 GP and 5 comparable players.':bwCardHockeyCaption(p,l,bwCardLeagueData?.doc,bwCardDeploymentData?.doc))+'</p><div class="bwpc-grid '+(goalie?'':'bwpc-hockey-grid')+'">'+boxes+'</div><p class="bwpc-caption">'+(goalie?'Blue = higher percentile; red = lower percentile.':bwCardHockeyNote())+'</p></section><section id="bwpc-history"><h3>Season trends</h3><p class="bwpc-caption">Loading career statistics…</p></section></div>'+bwCardMicroMarkup(p,l,bwCardMicroMoneyPuck(p,l,bwCardLeagueData?.doc))+'<footer class="bwpc-foot"><strong>BOLT<span>WATCH</span></strong><small>2026–27 regular season'+(photo?' · <a href="'+esc(photo[1])+'" target="_blank" rel="noopener">Photo source</a>':'')+'</small></footer></article>';
+ return '<article class="bwpc"><div class="bwpc-head">'+miniPortrait(p)+'<div class="bwpc-identity"><small>'+esc(l?.team||'Tampa Bay organization')+'</small><h2>'+esc(p.name)+rosterInjury(p.name)+'</h2><p>'+esc([p.pos,p.age?'Age '+p.age:null,l?.league].filter(Boolean).join(' · '))+'</p></div>'+(l?.league==='NHL'&&score?'<div class="bwpc-rating '+bwCardTone(score?.rank)+'"><small>'+(goalie?'SV% PERCENTILE':'P/GP PERCENTILE')+'</small><strong>'+(score?score.rank+'%':'—')+'</strong><span>'+esc(bwCardNumber(headline,raw))+' · '+(score?score.n+' peers':'Unranked')+'</span></div>':'<div class="bwpc-no-rating"></div>')+'<div class="bwpc-actions"><button type="button" class="bwpc-star '+(stars.has(p.name)?'on':'')+'" aria-label="'+(stars.has(p.name)?'Remove from':'Add to')+' watchlist" aria-pressed="'+stars.has(p.name)+'">'+(stars.has(p.name)?'★':'☆')+'</button><button type="button" class="btn close bwpc-close" id="close" aria-label="Close player profile" title="Close player profile">×</button></div></div><div class="bwpc-strip" style="--bwpc-count:'+basics.length+'">'+basics.map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(fmt(v))+'</strong></div>').join('')+'</div><div class="bwpc-body"'+(useful?'':' hidden')+'><section id="bwpc-profile"><h3>Performance profile</h3><p class="bwpc-caption bwpc-hockey-context">'+(goalie?'Tracked '+esc(l?.league||'league')+' goalies · min. 5 GP and 5 comparable players.':bwCardHockeyCaption(p,l,bwCardLeagueData?.doc,bwCardDeploymentData?.doc))+'</p><div class="bwpc-grid '+(goalie?'':'bwpc-hockey-grid')+'">'+boxes+'</div><p class="bwpc-caption">'+(goalie?'Blue = higher percentile; red = lower percentile.':bwCardHockeyNote())+'</p></section><section id="bwpc-history"><h3>Season trends</h3><p class="bwpc-caption">Loading career statistics…</p></section></div>'+bwCardMicroMarkup(p,l,bwCardMicroCombined(p,l,bwCardLeagueData?.doc,bwCardEdgeCache?.doc))+'<footer class="bwpc-foot"><strong>BOLT<span>WATCH</span></strong><small>2026–27 regular season'+(photo?' · <a href="'+esc(photo[1])+'" target="_blank" rel="noopener">Photo source</a>':'')+'</small></footer></article>';
 }
 function advValueSafe(p,l,k){return l?advFormat(k,advValue(p,l,k)):'—'}
 function bwCardStyles(){
@@ -389,7 +414,8 @@ function bwCardTabs(d,p,l){
  const fallback=document.createElement('p');fallback.className='bwpc-overview-fallback';fallback.textContent=l?.league==='NHL'?'Performance percentiles are shown when a sufficient sample is available.':'See Stats for season totals and available advanced metrics.';panels.overview.append(fallback);
  if(panels.micro&&micro){
   panels.micro.append(micro);
-  bwCardLeagueLoad().then(doc=>{if(!panels.micro.isConnected||!doc)return;panels.micro.innerHTML=bwCardMicroMarkup(p,l,bwCardMicroMoneyPuck(p,l,doc))}).catch(()=>{});
+  const paint=()=>{if(panels.micro.isConnected)panels.micro.innerHTML=bwCardMicroMarkup(p,l,bwCardMicroCombined(p,l,bwCardLeagueData?.doc,bwCardEdgeCache?.doc))};
+  bwCardLeagueLoad().then(paint).catch(()=>{});bwCardEdgeLoad().then(paint).catch(()=>{});
  }
  if(panels.trends){if(chart)panels.trends.append(chart);if(history)panels.trends.append(history)}else{chart?.remove();history?.remove()}
  for(const node of [...d.children])if(node!==card)panels.stats.append(node);
