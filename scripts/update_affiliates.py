@@ -201,17 +201,28 @@ def main():
             sid=season(c);tid=team_info(c,sid)
             print(code,"season",sid,"team",tid)
         except Exception as e:
+            for key in ("players","standings","schedule"):
+                feed=db["teams"].get(code,{}).get(key)
+                if feed:
+                    feed.update(attempted=datetime.now(timezone.utc).isoformat(timespec="seconds"),check_status="error")
+                    changed=True
             print(f"::warning::{code} lookup failed: {e}");continue
         team=db["teams"].setdefault(code,{"league":c["league"],"team":c["team"]})
         for key,fn in (("players",roster),("standings",standings),("schedule",schedule)):
             try:
                 result=fn(c,sid,tid); prior=team.get(key,{}).get("data")
                 guard(key,prior,result);successes+=1
+                now=datetime.now(timezone.utc).isoformat(timespec="seconds")
                 if result!=prior:
-                    team[key]={"updated":datetime.now(timezone.utc).isoformat(timespec="seconds"),"data":result}
-                    changed=True
+                    team[key]={"updated":now,"data":result}
+                team[key].update(checked=now,attempted=now,check_status="ok")
+                changed=True
                 print(code,key,"OK",len(result) if isinstance(result,list) else result)
-            except Exception as e:print(f"::warning::{code} {key} retained previous data: {e}")
+            except Exception as e:
+                if key in team:
+                    team[key].update(attempted=datetime.now(timezone.utc).isoformat(timespec="seconds"),check_status="error")
+                    changed=True
+                print(f"::warning::{code} {key} retained previous data: {e}")
     if changed:
         DEST.parent.mkdir(exist_ok=True);tmp=DEST.with_suffix(".tmp");tmp.write_text(json.dumps(db,ensure_ascii=False,sort_keys=True,indent=2)+"\n");tmp.replace(DEST)
     return 0 if successes else 1
