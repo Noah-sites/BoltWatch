@@ -162,6 +162,9 @@ def schedule(c,sid,tid):
         aws=integer(pick(r,"away_score","visitor_score","visiting_score","away_goals"),0,100)
         if state=="FINAL" and (hs is None or aws is None): continue
         out[ident]=dict(id=ident,date=day,start=start.astimezone(timezone.utc).isoformat(),home=home,opponent=str(opponent),state=state,score=(hs if home else aws) if state in ("FINAL","LIVE") else None,against=(aws if home else hs) if state in ("FINAL","LIVE") else None)
+    if len(out)<65:
+        samples=[r for r in records(payload) if pick(r,"game_id","id") and (pick(r,"home_team_id","home_id") or pick(r,"away_team_id","visitor_team_id","visiting_team_id","away_id"))]
+        print("Schedule schema",c["league"],json.dumps(samples[:2],ensure_ascii=False)[:5000])
     need(65<=len(out)<=85,f"incomplete schedule: {len(out)} usable games; timezone/status must be explicit")
     return sorted(out.values(),key=lambda g:g["start"])
 def guard(key,prior,new):
