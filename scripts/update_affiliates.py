@@ -140,7 +140,7 @@ def start_time(r):
     return None
 def schedule(c,sid,tid):
     out={}
-    payload=fetch(c,"scorebar",season_id=sid,numberofdaysback=10000,numberofdaysahead=10000,limit=10000)
+    payload=fetch(c,"scorebar",season_id=sid,league_id=4 if c["league"]=="AHL" else 1,numberofdaysback=10000,numberofdaysahead=10000,limit=10000)
     for r in records(payload):
         ident=integer(pick(r,"game_id","id","ID"),1,9999999999)
         hid=integer(pick(r,"home_team_id","home_id","HomeID"),1)
