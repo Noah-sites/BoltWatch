@@ -38,10 +38,12 @@ const PLAYER_PHOTOS={
     "https://assets.nhle.com/mugs/nhl/20262027/TBL/8478519.png"
   ],
   "Benjamin Rautiainen": [
+    "https://liiga-backend-prod.s3.eu-north-1.amazonaws.com/2027/362185137%3Atappara/33490124.png",
+    "https://www.tappara.fi/fi-fi/article/pelaaja/78-benjamin-rautiainen/5611/",
+    "Tappara / Liiga",
+    "portrait",
     "https://www.sjry.fi/media/filer_public_thumbnails/filer_public/e2/e6/e2e6ce41-6d1f-4c9c-8bba-b4b150982ccf/sjry-saitti_rautiainen.jpg__1000x1000_q85_crop_subsampling-2_upscale.jpg",
-    "https://www.sjry.fi/pelaajayhdistys/palkinnot/",
-    "Finnish Ice Hockey Players' Association",
-    "portrait"
+    "https://www.sjry.fi/media/filer_public_thumbnails/filer_public/e2/e6/e2e6ce41-6d1f-4c9c-8bba-b4b150982ccf/sjry-saitti_rautiainen.jpg__1000x1000_q85_crop_subsampling-2_upscale.jpg"
   ],
   "Brandon Hagel": [
     "https://assets.nhle.com/mugs/nhl/20252026/TBL/8479542.png",
@@ -155,10 +157,12 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/10983.jpg"
   ],
   "Daniil Pylenkov": [
-    "https://img.khl.ru/teamplayers/12911/26646/320.jpg",
-    "https://www.vhlru.ru/en/players/26646/",
-    "VHL (archival portrait)",
-    "portrait"
+    "https://www.dynamo.ru/data/players/zS50cutg2llTY6iD1SzS.png",
+    "https://www.dynamo.ru/player/45-pylenkov",
+    "Dynamo Moscow",
+    "portrait",
+    "https://cms-cdn-rg-prod-bemymedia-com.s3.us-east-2.amazonaws.com/znd_ae9ec1d682.jpg",
+    "https://img.khl.ru/teamplayers/12911/26646/320.jpg"
   ],
   "Dennis Hildeby": [
     "https://assets.nhle.com/mugs/nhl/20252026/TBL/8483710.png",
@@ -397,10 +401,12 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/echl/60x60/9449.jpg"
   ],
   "Joona Saarelainen": [
-    "https://www.leijonat.fi/images/FIN12_Saarelainen_Joona_010.jpg",
-    "https://www.leijonat.fi/maajoukkueet/pelip%C3%A4iv%C3%A4-torstaina-pelataan-kuusi-maaottelua-%E2%80%93-l%C3%A4hetykset%2C-tulospalvelu%2C-kokoonpanot",
-    "Finnish Ice Hockey Association",
-    "action"
+    "https://dmo80yt5fpxz.cloudfront.net/players/medium/12-saarelainen%2C-joona-%2871%29-ep.webp",
+    "https://www.eliteprospects.com/player/785788/joona-saarelainen",
+    "Elite Prospects / Dan Hickling",
+    "action",
+    "https://pbs.twimg.com/media/GoVrpkdWYAAE-wy.jpg",
+    "https://www.leijonat.fi/images/FIN12_Saarelainen_Joona_010.jpg"
   ],
   "Kade Landry": [
     "https://assets.leaguestat.com/echl/60x60/10594.jpg",
@@ -505,10 +511,12 @@ const PLAYER_PHOTOS={
     "https://assets.nhle.com/mugs/nhl/20262027/TBL/8481719.png"
   ],
   "Max Vilén": [
-    "https://dmo80yt5fpxz.cloudfront.net/players/medium/23-vilen-max-5-ep.webp",
-    "https://www.eliteprospects.com/player/796654/max-vilen",
-    "Elite Prospects / Dan Hickling",
-    "action"
+    "https://assets.leaguestat.com/lhjmq/240x240/23761.jpg",
+    "https://chl.ca/lhjmq-wildcats/roster/",
+    "QMJHL / Moncton Wildcats",
+    "portrait",
+    "https://media.chl.ca/wp-content/uploads/sites/3/2026/10/05180352/vilen-webarticle-news2.jpg",
+    "https://dmo80yt5fpxz.cloudfront.net/players/medium/23-vilen-max-5-ep.webp"
   ],
   "Maxim Groshev": [
     "https://assets.leaguestat.com/ahl/240x240/9896.jpg",
@@ -532,10 +540,12 @@ const PLAYER_PHOTOS={
     "https://assets.leaguestat.com/ahl/60x60/9032.jpg"
   ],
   "Mikhail Shalagin": [
+    "https://files.eliteprospects.com/layout/players/5733b1b65f30033a0c9d190e2666ff38-cropped.jpeg",
+    "https://www.eliteprospects.com/player/340214/mikhail-shalagin",
+    "Elite Prospects (archival portrait)",
+    "portrait",
     "https://img.khl.ru/teamplayers/15535/24806/320.jpg",
-    "https://vhlru.ru/en/players/24806/games/",
-    "VHL",
-    "portrait"
+    "https://img.khl.ru/teamplayers/15535/24806/320.jpg"
   ],
   "Milo Roelens": [
     "https://assets.leaguestat.com/ahl/240x240/10165.jpg",
@@ -601,9 +611,11 @@ const PLAYER_PHOTOS={
   ],
   "Roman Luttsev": [
     "https://img.khl.ru/teamplayers/15522/42067/320.jpg",
-    "https://vhlru.ru/en/players/42067/",
+    "https://www.vhlru.ru/en/players/42067/games/",
     "VHL",
-    "portrait"
+    "portrait",
+    "https://img.khl.ru/teamplayers/15522/42067/320.jpg?portrait=1",
+    "https://img.khl.ru/teamplayers/15522/42067/320.jpg"
   ],
   "Ryan Bednard": [
     "https://assets.leaguestat.com/echl/60x60/8222.jpg",

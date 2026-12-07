@@ -17,7 +17,7 @@ manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else 
 source = Path("data/scouting-photos.js").read_text()
 photos = json.loads(re.search(r"const PLAYER_PHOTOS=(\{[\s\S]*?\});", source).group(1))
 session = requests.Session()
-session.headers.update({"User-Agent": "BoltWatch portrait cache/1.0"})
+session.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36", "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"})
 model = None
 success, failures = 0, []
 for name, photo in photos.items():
@@ -28,9 +28,9 @@ for name, photo in photos.items():
         result = None
         for url in urls:
             try:
-                with session.get(url, timeout=(8, 18), stream=True) as response:
+                with session.get(url, timeout=(8, 25), stream=True, headers={"Referer": photo[1]}) as response:
                     response.raise_for_status()
-                    if not response.headers.get("Content-Type","").lower().startswith("image/"):
+                    if "text/html" in response.headers.get("Content-Type","").lower():
                         continue
                     data = bytearray()
                     for chunk in response.iter_content(65536):
@@ -39,6 +39,8 @@ for name, photo in photos.items():
                             raise ValueError("Oversized source")
                 with Image.open(io.BytesIO(data)) as im:
                     im = ImageOps.exif_transpose(im).convert("RGBA")
+                    if name == "Max Vilén" and "vilen-webarticle-news2" in url:
+                        im = im.crop((int(im.width*0.56), 0, im.width, int(im.height*0.92)))
                     im.thumbnail((480,480))
                     lo, hi = im.getchannel("A").getextrema()
                     if hi == 0:
@@ -62,7 +64,7 @@ for name, photo in photos.items():
             failures.append(name)
             continue
         result.save(path, optimize=True)
-    for url in urls:
+    for url in list(dict.fromkeys(urls + photo[5:])):
         manifest[url] = path.as_posix()
     success += 1
 
