@@ -139,36 +139,47 @@ def start_time(r):
             except ValueError: pass
     return None
 def schedule(c,sid,tid):
-    out={}
+    # Full season schedule endpoint, scoped server-side by season_id.
     payload=fetch(c,"schedule",season_id=sid)
-    # The schedule view is season-scoped; team selection is performed locally.
-    for r in records(payload):
-        ident=integer(pick(r,"game_id","id","ID"),1,9999999999)
-        hid=integer(pick(r,"home_team_id","home_id","HomeID"),1)
-        aid=integer(pick(r,"away_team_id","visitor_team_id","visiting_team_id","away_id","VisitorID"),1)
-        if not ident or tid not in (hid,aid): continue
-        if integer(pick(r,"season_id","SeasonID"),1) not in (None,sid): continue
+    games=payload.get("SiteKit",{}).get("Schedule",[]) if isinstance(payload,dict) else []
+    need(isinstance(games,list) and len(games)>0,"season schedule missing")
+    out={}
+    matched=0
+    for r in games:
+        if not isinstance(r,dict): continue
+        ident=integer(pick(r,"game_id","id"),1,9999999999)
+        hid=integer(r.get("home_team"),1)
+        aid=integer(r.get("visiting_team"),1)
+        if tid not in (hid,aid): continue
+        need(integer(r.get("season_id"),1)==sid,"wrong season in schedule")
+        matched+=1
+        need(ident is not None and ident not in out and hid!=aid,"invalid or duplicate game")
         home=hid==tid
-        opponent=pick(r,* (("away_team","visitor_team","visiting_team","away_team_name","visitor_team_name","VisitorLongName") if home else ("home_team","home_team_name","HomeLongName")))
-        if isinstance(opponent,dict): opponent=pick(opponent,"name","team_name")
-        start=start_time(r)
-        if not start or not opponent: continue
+        opponent=r.get("visiting_team_name" if home else "home_team_name")
+        need(isinstance(opponent,str) and opponent.strip() and not opponent.strip().isdigit(),"opponent name missing")
+        # GameDateISO8601 contains the venue's actual UTC offset. date_time_played
+        # may contain a misleading Z suffix on a venue-local clock, so do not use it.
+        start_raw=r.get("GameDateISO8601")
+        need(isinstance(start_raw,str),"offset-aware start time missing")
+        start=datetime.fromisoformat(start_raw.replace("Z","+00:00"))
+        need(start.tzinfo is not None,"start time lacks timezone")
         day=start.astimezone(ZoneInfo("America/New_York")).date().isoformat()
-        if not ("2026-09-01"<=day<="2027-05-01"): continue
-        status=str(pick(r,"game_status","status","status_text","GameStatusStringLong") or "").lower()
-        if "final" in status: state="FINAL"
-        elif re.search(r"progress|live|intermission|period|overtime|shootout",status): state="LIVE"
-        elif "postpon" in status or "cancel" in status: state="PPD"
-        else: state="FUT"
-        hs=integer(pick(r,"home_score","home_goals","HomeGoals"),0,100)
-        aws=integer(pick(r,"away_score","visitor_score","visiting_score","away_goals","VisitorGoals"),0,100)
-        if state=="FINAL" and (hs is None or aws is None): continue
-        out[ident]=dict(id=ident,date=day,start=start.astimezone(timezone.utc).isoformat(),home=home,opponent=str(opponent),state=state,score=(hs if home else aws) if state in ("FINAL","LIVE") else None,against=(aws if home else hs) if state in ("FINAL","LIVE") else None)
-    if len(out)<65:
-        samples=[r for r in records(payload) if pick(r,"game_id","id") and (pick(r,"home_team_id","home_id") or pick(r,"away_team_id","visitor_team_id","visiting_team_id","away_id"))]
-        print("Schedule schema",c["league"],json.dumps(samples[:2],ensure_ascii=False)[:5000])
-        print("Schedule payload prefix",c["league"],json.dumps(payload,ensure_ascii=False)[:6500])
-    need(65<=len(out)<=85,f"incomplete schedule: {len(out)} usable games; timezone/status must be explicit")
+        need("2026-09-01"<=day<="2027-05-01","game outside season")
+        status=str(r.get("game_status") or "").strip().lower()
+        flag=str(r.get("final","0"))
+        if flag=="1" or "final" in status: state="FINAL"
+        elif re.search(r"postpon|cancel|suspend",status): state="PPD"
+        elif str(r.get("started","0"))=="1" or re.search(r"in progress|live|intermission|period",status): state="LIVE"
+        elif status: state="FUT"
+        else: raise ValueError("missing game status")
+        hs=integer(r.get("home_goal_count"),0,100)
+        aws=integer(r.get("visiting_goal_count"),0,100)
+        if state=="FINAL": need(hs is not None and aws is not None and hs!=aws,"invalid final score")
+        if state not in ("FINAL","LIVE"): hs=aws=None
+        result_type="SO" if str(r.get("shootout","0"))=="1" else "OT" if str(r.get("overtime","0"))=="1" else "REG"
+        out[ident]=dict(id=ident,date=day,start=start.astimezone(timezone.utc).isoformat(),home=home,opponent=opponent,state=state,score=hs if home else aws,against=aws if home else hs,result_type=result_type)
+    need(matched==len(out) and len(out)==72,f"incomplete season schedule: {len(out)} of 72 games")
+    need(sum(g["home"] for g in out.values())==36,"unexpected home/away schedule count")
     return sorted(out.values(),key=lambda g:g["start"])
 def guard(key,prior,new):
     if not prior:return
