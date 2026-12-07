@@ -23,16 +23,26 @@ jobs:
           python-version: '3.11'
       - name: Install image processing dependencies
         run: pip install 'rembg[cpu]==2.0.67' pillow requests
-      - name: Produce transparent portraits
-        run: python scripts/build_player_cutouts.py
-      - name: Publish generated assets
+      - name: Generate and publish portraits from latest main
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/player-cutouts assets/player-headshots
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Generate transparent player portraits"
-          for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+            # Only discard untracked generated assets in this disposable CI checkout.
+            git clean -fd -- assets/player-cutouts assets/player-headshots
+            python scripts/build_player_cutouts.py
+            git add assets/player-cutouts assets/player-headshots
+            if git diff --cached --quiet; then
+              echo "Portrait assets already current."
+              exit 0
+            fi
+            git commit -m "Generate transparent player portraits"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Branch changed or push failed; regenerate using the latest sources (attempt $attempt)."
+            sleep 3
           done
+          echo "::error::Could not publish portrait assets after three attempts."
           exit 1
