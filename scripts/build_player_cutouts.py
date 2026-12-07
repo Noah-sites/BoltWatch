@@ -96,10 +96,27 @@ for name, photo in photos.items():
         if not bounds:
             continue
         im = im.crop(bounds)
-        im.thumbnail((304, 304), Image.Resampling.LANCZOS)
+        # Use visual-review overrides for waist-up poses, preserving the head and
+        # upper jersey rather than squeezing the entire torso into a tiny tile.
+        torso_crop = {"Benjamin Rautiainen": 0.60, "Caleb Heil": 0.62,
+                      "Aiden Foster": 0.72, "Holden Wale": 0.70}
+        if name in torso_crop:
+            im = im.crop((0, 0, im.width, max(1, round(im.height * torso_crop[name]))))
+        # Pillow.thumbnail never enlarges a small image; resize explicitly.
+        # Tight face-only source images cannot acquire shoulders by resizing.
+        tight = {"Max Vilén", "Oleg Kulebiakin", "Jack Pridham",
+                 "Hagen Burrows", "Everett Baldwin", "Ethan Hay"}
+        low_res = min(im.size) < 100
+        target_h = 220 if low_res or name in tight else 272
+        if name == "Joona Saarelainen":
+            target_h = 272
+        scale = min(304 / im.width, target_h / im.height)
+        im = im.resize((max(1, round(im.width * scale)),
+                        max(1, round(im.height * scale))), Image.Resampling.LANCZOS)
         canvas = Image.new("RGBA", (320, 320))
         canvas.alpha_composite(im, ((320-im.width)//2, 320-im.height))
-        dest = HEAD / path.name
+        # Version the rendered asset, so browsers cannot keep the old tiny image.
+        dest = HEAD / (hashlib.sha256((path.stem + "|framing-v2").encode()).hexdigest()[:20] + ".png")
         canvas.save(dest, optimize=True)
     for url in photo[:1] + photo[4:5]:
         head_manifest[url] = dest.as_posix()
