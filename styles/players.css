@@ -223,3 +223,6 @@ main:not(.advanced-layout){max-width:1280px}
 
 /* Compact, accessible watchlist star toggle. */
 .scroll .player-identity .star{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;padding:0;margin:0;font-size:20px;line-height:1;border:0;background:transparent;color:#9aacc5;touch-action:manipulation}.scroll .player-identity .star.on{color:#ffc96b}.scroll .player-identity .star:hover{color:#ffc96b}.scroll .player-identity .star:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-radius:4px}
+
+/* Reported injury status beside player names in both roster modes and leaders. */
+.roster-injury,.leader .roster-injury,.leader-identity .roster-injury,.profile-heading .roster-injury{display:inline-block;vertical-align:baseline;white-space:nowrap;font:700 9px/1.25 system-ui,sans-serif;color:#ffb7aa;background:#44262c;border:1px solid #713e45;border-radius:3px;padding:1px 3px;margin-left:2px;letter-spacing:0}.roster-injury.dtd,.leader .roster-injury.dtd,.leader-identity .roster-injury.dtd,.profile-heading .roster-injury.dtd{color:#f4d18c;background:#3a3120;border-color:#68552d}.scroll .player-identity .name{white-space:normal;overflow-wrap:normal}.profile-heading .roster-injury{font-size:12px}
