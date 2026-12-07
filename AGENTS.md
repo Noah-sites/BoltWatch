@@ -1,0 +1,45 @@
+# BoltWatch — quick editing map
+
+Repository: Noah-sites/BoltWatch, branch main. Public site: https://noah-sites.github.io/BoltWatch/
+Plain HTML/CSS/classic JavaScript; no build step. Use relative paths so GitHub Pages works under /BoltWatch/.
+
+## Start here
+Read only the relevant file(s) for the user's request, not all HTML pages. Fetch the latest revision first. Edit narrowly, preserve unrelated changes, and use the latest blob SHA when updating. Never overwrite the automatic JSON feeds with speculative values.
+
+| Request | Files |
+| --- | --- |
+| Player tracker layout / styling | styles/players.css, index.html (markup) |
+| Player tracker filters, sorting, settings, profiles, CSV | scripts/players.js |
+| Teams layout / styling | styles/teams.css, teams.html (markup) |
+| Teams schedule / standings UI | scripts/teams.js |
+| Scouting layout / styling | styles/scouting.css, scouting.html (markup) |
+| Scouting filters, profile and live-data integration | scripts/scouting.js |
+| Prospect rankings, tiers, projections, sources | data/scouting-rankings.js |
+| Prospect photos and attribution | data/scouting-photos.js |
+| NHL player / standings / schedule collector | scripts/update_nhl.py, .github/workflows/update-nhl.yml |
+| AHL and ECHL collectors | scripts/update_affiliates.py, .github/workflows/update-affiliates.yml |
+| Shared browser feed loader, polling | scripts/nhl-feed.js |
+| Live NHL data | data/nhl.json (collector-owned) |
+| Live affiliate data | data/affiliates.json (collector-owned) |
+| Curated international/college/junior/basic/advanced stats, transactions and saved fallback | index.html data declarations and static markup (compatibility contract below) |
+
+## Data and compatibility
+- Keep INITIAL, SOURCES, ADVANCED_SNAPSHOT, ADVANCED_SOURCES, POSSESSION_SNAPSHOT, POSSESSION_SOURCE, ADVANCED_SUPPLEMENT and SUPPLEMENT_SOURCES in index.html as single-line classic JS const declarations. JSON declarations must remain valid JSON, exactly `const NAME=...;\n`. The daily BoltWatch task and scouting refresh parse these declarations. Do not move or duplicate them unless migrating every consumer and automation together.
+- index.html contains a large serverless CSS/HTML fallback table for browsers without JavaScript. Preserve it and update its matching rows when changing saved basic stats. The corresponding live player UI lives in scripts/players.js; styling and fallback rules are in styles/players.css.
+- scouting.html has a bundled JSON fallback (script id="fallback") for network failures; scripts/scouting.js loads the newest declarations from index.html, then overlays live feeds. Keep the fallback schema compatible; refresh it when making a substantial snapshot change.
+- Do not auto-rank all affiliates. Scouting is an editorial shortlist; data/scouting-rankings.js is the source of truth. Keep the rank/photo names matched to INITIAL. Rank/tier changes are deliberate, not driven by raw points.
+- data/scouting-photos.js maps exact player names to [image URL, credit URL, credit label, crop mode]. Use real verified player photos, with attribution and initial fallback; no guessed URLs.
+- Missing is null, not zero. Preserve per-metric sample/source/date and five-on-five scope. Do not use unrelated league stats or silently mix samples.
+- Watchlist storage key: boltwatch-stars. Advanced mode: boltwatch-advanced.
+- NHL refresh runs every 10 minutes; affiliates every 20 minutes, subject to GitHub scheduling. The browser polls published snapshots every 5 minutes while visible.
+- Preserve the sticky header, compact iPad/mobile layout, accessible controls, and JS-free player/teams fallback.
+
+## Validation checklist
+1. Check syntax of affected JS files (node --check path); if editing Python run python3 -m py_compile.
+2. Check links and load order: players data declarations before scripts/players.js; scouting fallback, feed loader, rankings, photos, then scripts/scouting.js.
+3. Validate JSON data and missing-value semantics. Confirm ranks are unique and photos match names.
+4. For feed edits inspect published JSON and per-feed logs, not merely a green Actions run.
+5. Verify the actual page where possible; explicitly report if live browser testing or deployment remains unverified.
+6. Add/update files without rewriting whole unrelated pages; when creating an external dependency, commit it before the HTML that loads it. Never force-push.
+
+This is a navigation guide, not instructions to run unrelated edits.
