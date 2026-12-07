@@ -13,11 +13,15 @@ try {
  // Keep public data requests deterministic by using the checked-out snapshots.
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
-   if(['nhl.json','affiliates.json','game-logs.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8')});
+   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8')});
    return route.continue();
  });
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
  await page.locator('html.js-ready').waitFor();
+ await page.locator('#bw-home').waitFor({state:'visible'});
+ await page.locator('#bw-home .bw-h-dashboard').waitFor({state:'visible'});
+ await page.locator('#bw-roster-tab').click();
+ await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
  const panel=page.locator('#player-performance');
