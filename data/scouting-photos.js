@@ -164,11 +164,11 @@ const PLAYER_PHOTOS={
     "https://www.iihf.com/_next/image?q=75&url=https%3A%2F%2Fphoto.iihf.hockey%2Fzenphoto%2Falbums%2F2020-wm20-422%2Fportraits%2FIHRUS12609200001.jpg&w=2560"
   ],
   "Dennis Hildeby": [
-    "https://assets.nhle.com/mugs/nhl/20252026/TBL/8483710.png",
+    "https://assets.nhle.com/mugs/nhl/20252026/TOR/8483710.png",
     "https://www.nhl.com/player/8483710",
-    "NHL (seasonal portrait)",
+    "NHL · Toronto-era roster portrait",
     "nhl",
-    "https://assets.nhle.com/mugs/nhl/20262027/TBL/8483710.png"
+    "https://assets.leaguestat.com/ahl/240x240/9679.jpg"
   ],
   "Dominic James": [
     "https://assets.nhle.com/mugs/nhl/20252026/TBL/8483752.png",
