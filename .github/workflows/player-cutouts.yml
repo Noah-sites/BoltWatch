@@ -1,0 +1,38 @@
+name: Player portrait cutouts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/scouting-photos.js
+      - scripts/build_player_cutouts.py
+      - .github/workflows/player-cutouts.yml
+permissions:
+  contents: write
+concurrency:
+  group: player-cutouts
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image processing dependencies
+        run: pip install 'rembg[cpu]==2.0.67' pillow requests
+      - name: Produce transparent portraits
+        run: python scripts/build_player_cutouts.py
+      - name: Publish generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/player-cutouts
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Generate transparent player portraits"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+          done
+          exit 1

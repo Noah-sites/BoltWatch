@@ -1,0 +1,75 @@
+"""Generate transparent PNGs from BoltWatch's existing attributed portrait URLs."""
+import hashlib
+import io
+import json
+import os
+import re
+from pathlib import Path
+
+import requests
+from PIL import Image, ImageOps
+from rembg import new_session, remove
+
+ROOT = Path("assets/player-cutouts")
+ROOT.mkdir(parents=True, exist_ok=True)
+manifest_path = ROOT / "manifest.json"
+manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+source = Path("data/scouting-photos.js").read_text()
+photos = json.loads(re.search(r"const PLAYER_PHOTOS=(\{[\s\S]*?\});", source).group(1))
+session = requests.Session()
+session.headers.update({"User-Agent": "BoltWatch portrait cache/1.0"})
+model = None
+success, failures = 0, []
+for name, photo in photos.items():
+    urls = list(dict.fromkeys(u for u in [photo[0], photo[4] if len(photo)>4 else ""] if u.startswith("https://")))
+    key = hashlib.sha256((name + "|" + "|".join(urls)).encode()).hexdigest()[:20]
+    path = ROOT / (key + ".png")
+    if not path.exists():
+        result = None
+        for url in urls:
+            try:
+                with session.get(url, timeout=(8, 18), stream=True) as response:
+                    response.raise_for_status()
+                    if not response.headers.get("Content-Type","").lower().startswith("image/"):
+                        continue
+                    data = bytearray()
+                    for chunk in response.iter_content(65536):
+                        data.extend(chunk)
+                        if len(data)>12*1024*1024:
+                            raise ValueError("Oversized source")
+                with Image.open(io.BytesIO(data)) as im:
+                    im = ImageOps.exif_transpose(im).convert("RGBA")
+                    im.thumbnail((480,480))
+                    lo, hi = im.getchannel("A").getextrema()
+                    if hi == 0:
+                        continue
+                    if lo < 32 and hi > 230:
+                        out = im
+                    else:
+                        if model is None:
+                            model = new_session("u2net")
+                        out = remove(im, session=model).convert("RGBA")
+                    alpha = out.getchannel("A")
+                    solid = sum(alpha.histogram()[128:]) / (out.width * out.height)
+                    if not 0.06 < solid < 0.99:
+                        continue
+                    out.thumbnail((320,320))
+                    result = out
+                    break
+            except Exception as exc:
+                print(f"{name}: source unavailable ({type(exc).__name__})", flush=True)
+        if result is None:
+            failures.append(name)
+            continue
+        result.save(path, optimize=True)
+    for url in urls:
+        manifest[url] = path.as_posix()
+    success += 1
+
+# Retain earlier usable files when a new source is temporarily unavailable.
+manifest = {url: path for url,path in manifest.items() if Path(path).is_file()}
+manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+print(f"Transparent portraits: {success}/{len(photos)}; unavailable: {', '.join(failures)}")
+if os.environ.get("GITHUB_STEP_SUMMARY"):
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+        f.write(f"## Player cutouts\nGenerated or cached: {success}/{len(photos)}\n\nUnavailable: {', '.join(failures) or 'None'}\n")
