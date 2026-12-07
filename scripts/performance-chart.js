@@ -45,9 +45,9 @@ window.BoltWatchPerformance = (() => {
   const format=(v,key)=>!finite(v)?'—':key==='toi'?Math.floor(v+1e-8)+':'+String(Math.round((v-Math.floor(v+1e-8))*60)).padStart(2,'0'):key==='savePctg'?v.toFixed(1)+'%':Number.isInteger(v)?String(v):v.toFixed(1);
   function mount(root,player,id){
     if(!root)return;
-    root.innerHTML='<div class="perf-heading"><h3>Recent performance</h3><span>2026–27 · Regular season</span></div><p class="perf-status" role="status">Loading official game logs…</p>';
+    root.innerHTML='<div class="perf-heading"><h3>Recent performance</h3><span>2026–27 · Regular season</span></div><p class="perf-status" role="status">Loading game logs…</p>';
     if(!Number.isInteger(id)||id<8000000||!player.lines?.some(l=>l.league==='NHL')){
-      root.querySelector('.perf-status').textContent='Game-by-game data is not available for this league yet.';return;
+      root.querySelector('.perf-status').textContent='Game logs unavailable.';return;
     }
     const metrics=player.pos==='G'?goalies:skaters;
     let selected=metrics[0][0],range=10,all=[],stamp='',chosen=null;
@@ -96,7 +96,7 @@ window.BoltWatchPerformance = (() => {
       if(!all.length){root.querySelector('.perf-status').textContent='No NHL regular-season games recorded yet.';return}
       const date=new Date(entry.updated);stamp=Number.isFinite(+date)?date.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET':'';
       paint();
-    }).catch(()=>{if(root.isConnected)root.querySelector('.perf-status').textContent='Official game logs are temporarily unavailable. No estimated data is displayed.'});
+    }).catch(()=>{if(root.isConnected)root.querySelector('.perf-status').textContent='Game logs unavailable.'});
   }
   // Use only a complete, matching Tampa Bay season stint; never estimate missing fields.
   function seasonMetrics(entry,line,goalie=false){
