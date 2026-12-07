@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageDraw, ImageChops
 from rembg import new_session, remove
 
 ROOT = Path("assets/player-cutouts")
@@ -48,7 +48,7 @@ for name, photo in photos.items():
         failures.append(name + " (not a headshot source)")
         continue
     urls = list(dict.fromkeys(u for u in [photo[0], photo[4] if len(photo)>4 else ""] if u.startswith("https://")))
-    key = hashlib.sha256((name + "|" + "|".join(urls) + ("|strict-tbl-v1" if name in current_nhl else "")).encode()).hexdigest()[:20]
+    key = hashlib.sha256((name + "|" + "|".join(urls) + ("|strict-tbl-v1" if name in current_nhl else "") + ("|harvey-mask-v1" if name == "Jack Harvey" else "")).encode()).hexdigest()[:20]
     path = ROOT / (key + ".png")
     if not path.exists():
         result = None
@@ -77,6 +77,24 @@ for name, photo in photos.items():
                         if model is None:
                             model = new_session("u2net")
                         out = remove(im, session=model).convert("RGBA")
+                    if name == "Jack Harvey":
+                        # The BU studio portrait has white clothing against a white
+                        # backdrop. Preserve the actual jersey below the neckline.
+                        # Coordinates traced conservatively on the 180x270 roster crop.
+                        # Supersampling keeps the manually restored edge antialiased.
+                        w, h = im.size
+                        mask = Image.new("L", (w*4, h*4), 0)
+                        points = [(0,181),(24,170),(42,160),(53,158),(66,175),
+                                  (89,181),(110,175),(129,158),(141,159),
+                                  (160,170),(180,180),(180,270),(0,270)]
+                        ImageDraw.Draw(mask).polygon(
+                            [(round(x*w*4/180),round(y*h*4/270)) for x,y in points],
+                            fill=255)
+                        mask = mask.resize(im.size, Image.Resampling.LANCZOS)
+                        # Recover original RGB rather than the partly erased output.
+                        restored_alpha = ImageChops.lighter(out.getchannel("A"), mask)
+                        out = im.copy()
+                        out.putalpha(restored_alpha)
                     alpha = out.getchannel("A")
                     solid = sum(alpha.histogram()[128:]) / (out.width * out.height)
                     if not 0.06 < solid < 0.99:
