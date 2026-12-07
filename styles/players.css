@@ -226,3 +226,95 @@ main:not(.advanced-layout){max-width:1280px}
 
 /* Reported injury status beside player names in both roster modes and leaders. */
 .roster-injury,.leader .roster-injury,.leader-identity .roster-injury,.profile-heading .roster-injury{display:inline-block;vertical-align:baseline;white-space:nowrap;font:700 9px/1.25 system-ui,sans-serif;color:#ffb7aa;background:#44262c;border:1px solid #713e45;border-radius:3px;padding:1px 3px;margin-left:2px;letter-spacing:0}.roster-injury.dtd,.leader .roster-injury.dtd,.leader-identity .roster-injury.dtd,.profile-heading .roster-injury.dtd{color:#f4d18c;background:#3a3120;border-color:#68552d}.scroll .player-identity .name{white-space:normal;overflow-wrap:normal}.profile-heading .roster-injury{font-size:12px}
+
+/* Player card Stats tab: light card, readable values, responsive metric grid. */
+#detail #bwpc-panel-stats {
+  color: #152d49;
+  color-scheme: light;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+#detail #bwpc-panel-stats > .sub {
+  color: #41566e;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+#detail #bwpc-panel-stats .linecard {
+  border: 1px solid #cbd8e6;
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  margin: 0 0 10px;
+  min-width: 0;
+}
+#detail #bwpc-panel-stats .linecard > b {
+  display: block;
+  color: #173a58;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#detail #bwpc-panel-stats .linecard .linecard {
+  border: 0;
+  border-top: 1px solid #dce4ed;
+  border-radius: 0;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+}
+#detail #bwpc-panel-stats .detailgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 78px), 1fr));
+  gap: 6px;
+  margin: 9px 0;
+}
+#detail #bwpc-panel-stats .detailgrid > div {
+  min-width: 0;
+  background: #e9f0f7;
+  border: 1px solid #d7e2ed;
+  border-radius: 5px;
+  padding: 8px 4px;
+  text-align: center;
+}
+#detail #bwpc-panel-stats .detailgrid small {
+  color: #41566e;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#detail #bwpc-panel-stats .detailgrid b {
+  display: block;
+  color: #102d50;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+#detail #bwpc-panel-stats .notice {
+  display: block;
+  color: #41566e;
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 4px 0;
+}
+#detail #bwpc-panel-stats .notice a {
+  color: #155a99;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#detail #bwpc-panel-stats .topline {
+  margin-top: 12px;
+  gap: 8px;
+}
+#detail #bwpc-panel-stats .btn {
+  background: #e9f0f7;
+  border-color: #bdcfe1;
+  color: #124f8e;
+}
+@media (max-width: 600px) {
+  #detail #bwpc-panel-stats .linecard { padding: 9px; }
+  #detail #bwpc-panel-stats .linecard .linecard { padding: 10px 0 0; }
+  #detail #bwpc-panel-stats .detailgrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 68px), 1fr));
+    gap: 5px;
+  }
+  #detail #bwpc-panel-stats .detailgrid b { font-size: 17px; }
+}

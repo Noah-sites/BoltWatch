@@ -37,6 +37,25 @@ try {
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
+ await page.locator('[data-card-tab="stats"]').click();
+ const stats=page.locator('#bwpc-panel-stats');
+ await stats.waitFor({state:'visible'});
+ const firstMetric=stats.locator('.detailgrid > div').first();
+ assert.ok(await firstMetric.locator('b').isVisible(),'Season metric visible');
+ const statsGeometry=()=>stats.evaluate(el=>{
+   const tile=el.querySelector('.detailgrid > div'), value=tile.querySelector('b'), label=tile.querySelector('small');
+   const luminance=c=>{const rgb=c.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(v=>{const s=v/255;return s<=.04045?s/12.92:((s+.055)/1.055)**2.4});return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};
+   const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+   const bg=getComputedStyle(tile).backgroundColor;
+   return {valueContrast:contrast(getComputedStyle(value).color,bg),labelContrast:contrast(getComputedStyle(label).color,bg),overflow:el.scrollWidth-el.clientWidth};
+ });
+ for(const width of [1024,390]){
+   await page.setViewportSize({width,height:900});
+   const m=await statsGeometry();
+   assert.ok(m.valueContrast>=4.5&&m.labelContrast>=4.5,'Stats label/value contrast at '+width+'px');
+   assert.ok(m.overflow<=2,'Stats panel fits at '+width+'px');
+ }
+ await page.setViewportSize(originalViewport);
  await page.locator('[data-card-tab="trends"]').click();
  const panel=page.locator('#player-performance');
  await panel.locator('.perf-game').first().waitFor({timeout:30000});

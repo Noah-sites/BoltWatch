@@ -17,6 +17,7 @@ on:
       - scripts/cap.js
       - scripts/injuries.js
       - scripts/news.js
+      - styles/players.css
       - styles/home.css
       - styles/cap.css
       - styles/injuries.css
