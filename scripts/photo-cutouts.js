@@ -1,49 +1,65 @@
-/* Replace original portraits only when a verified generated cutout loads. */
+/* Load validated portraits and recover from cached failures without using old-team photos. */
 (() => {
   const raw = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/';
+  const published = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/b06a62237e4703cb7c97e64139a439925cbd226b/';
+  const rev = 'b06a62237e47';
   let manifest = null;
   const pending = new WeakMap();
+  const valid = /^assets\/player-(?:cutouts|headshots)\/[a-f0-9]{20}\.png$|^assets\/player-headshots\/nhl-20262027-\d+\.png$/;
   function upgrade(img) {
     if (!manifest || !img.matches('.mini-portrait img,.portrait img')) return;
     if (img.closest('.action')) { img.hidden = true; return; }
-    const entry = manifest[img.getAttribute('src')] || manifest[img.dataset.fallback];
-    if (!entry || pending.get(img) === entry) return;
-    pending.set(img,entry);
-    const test = new Image();
-    test.onload = () => {
-      if (!img.isConnected) return;
-      img.removeAttribute('onerror');
-      img.removeAttribute('hidden');
-      img.style.removeProperty('display');
-      img.src = test.src;
-    };
-    test.onerror = () => { /* Keep the original photo. */ };
-    test.src = raw + entry;
+    const original = img.getAttribute('src') || '';
+    const nhlId = original.match(/\/nhl-20262027-(\d+)\.png(?:\?|$)/)?.[1];
+    const official = nhlId ? 'https://assets.nhle.com/mugs/nhl/20262027/TBL/'+nhlId+'.png' : null;
+    const entry = official ? manifest[official] : manifest[original] || manifest[img.dataset.fallback];
+    if (!entry || !valid.test(entry) || pending.get(img) === entry) return;
+    pending.set(img, entry);
+    const urls = [raw+entry+'?v='+rev, published+entry, entry+'?v='+rev];
+    function attempt(i) {
+      if (i >= urls.length || !img.isConnected) return;
+      const url = urls[i];
+      if (img.src === url && img.complete && img.naturalWidth && !img.hidden) return;
+      const test = new Image();
+      test.onload = () => {
+        if (!img.isConnected || pending.get(img) !== entry) return;
+        img.removeAttribute('onerror');
+        img.onload = () => { img.hidden = false; img.style.removeProperty('display'); };
+        img.onerror = () => { img.hidden = true; attempt(i+1); };
+        img.src = test.src;
+        if (img.complete && img.naturalWidth) img.onload();
+      };
+      test.onerror = () => attempt(i+1);
+      test.src = url;
+    }
+    attempt(0);
   }
   function scan(node) {
     if (node.nodeType !== 1) return;
-    if(node.matches('img')) upgrade(node);
+    if (node.matches('img')) upgrade(node);
     node.querySelectorAll('img').forEach(upgrade);
   }
   const observer = new MutationObserver(records => {
     for (const record of records) {
-      if(record.type === 'attributes') upgrade(record.target);
+      if (record.type === 'attributes') upgrade(record.target);
       else record.addedNodes.forEach(scan);
     }
   });
   observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
   (async()=>{
     const combined = {};
-    for(const url of ['assets/player-cutouts/manifest.json',raw+'assets/player-cutouts/manifest.json','assets/player-headshots/manifest.json',raw+'assets/player-headshots/manifest.json']){
-      try {
-        const r=await fetch(url,{cache:'no-cache'});
-        if(!r.ok) continue;
-        const data=await r.json();
-        if(!data || typeof data!=='object' || Array.isArray(data)) continue;
-        Object.assign(combined,Object.fromEntries(Object.entries(data).filter(([k,v])=>typeof v==='string' && /^assets\/player-(?:cutouts|headshots)\/[a-f0-9]{20}\.png$/.test(v))));
-      }catch{}
+    for (const folder of ['player-cutouts','player-headshots']) {
+      for (const base of ['',published,raw]) {
+        try {
+          const r = await fetch(base+'assets/'+folder+'/manifest.json?v='+rev,{cache:'no-cache'});
+          if (!r.ok) continue;
+          const data = await r.json();
+          if (data && typeof data==='object' && !Array.isArray(data))
+            Object.assign(combined,Object.fromEntries(Object.entries(data).filter(([k,v])=>typeof v==='string' && valid.test(v))));
+        } catch {}
+      }
     }
-    manifest=combined;
+    manifest = combined;
     scan(document.body);
   })();
 })();
