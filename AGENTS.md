@@ -11,7 +11,11 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Home / roster layout and shared update footer | index.html, styles/brand.css (home routing, shared styles); styles/players.css (roster) |
 | Line combinations and NHL depth chart | lines.html (LINE SNAPSHOT markers), styles/lines.css |
 | Lightning injury report | index.html, between INJURY REPORT comment markers; styles/players.css |
-| Player tracker filters, sorting, settings, profiles, CSV | scripts/players.js |
+| Player tracker filters, sorting, roster rendering, portraits and shared state | scripts/players.js |
+| Player card analytics, percentiles, rating, microstats and card styling | scripts/player-analytics.js |
+| Career stats, history charts and season summaries | scripts/player-career.js |
+| Player profile dialog, tabs and opening cards | scripts/player-profile.js |
+| Roster events, settings, CSV and live feed refresh | scripts/player-runtime.js |
 | Teams layout / styling | styles/teams.css, teams.html (markup) |
 | Teams schedule / standings UI | scripts/teams.js |
 | Scouting layout / styling | styles/scouting.css, scouting.html (markup) |
@@ -24,6 +28,9 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Live NHL data | data/nhl.json (collector-owned) |
 | Live affiliate data | data/affiliates.json (collector-owned) |
 | Curated international/college/junior/basic/advanced stats, transactions and saved fallback | index.html data declarations and static markup (compatibility contract below) |
+
+## Player script load order
+Classic scripts intentionally share the browser global lexical environment. Load `players.js`, `player-analytics.js`, `player-career.js`, `player-profile.js`, then `player-runtime.js`, in order after the inline snapshots and performance library. Only runtime initializes the roster and polling. `bwFetchPlayerData` is local-first with raw GitHub fallback; feeds retain independent validation, cache and stale-data behavior.
 
 ## Page-specific presentation files
 - Homepage dashboard logic: `scripts/home.js`; dashboard and sticky navigation styling: `styles/home.css`. Keep the small early routing script and the canonical snapshot declarations inline in `index.html` for compatibility. The no-JS fallback markup remains there too.

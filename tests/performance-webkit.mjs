@@ -37,6 +37,7 @@ try {
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
+ await page.locator('[data-card-tab="trends"]').click();
  const panel=page.locator('#player-performance');
  await panel.locator('.perf-game').first().waitFor({timeout:30000});
  assert.equal(await panel.locator('.perf-game').count(),10);
@@ -61,6 +62,7 @@ try {
  const goalieTab=page.locator('[data-sub="Goalies"]');
  if(await goalieTab.count())await goalieTab.click();
  await page.locator('button[data-player="Andrei Vasilevskiy"]').first().click();
+ await page.locator('[data-card-tab="trends"]').click();
  await panel.locator('.perf-game').first().waitFor({timeout:30000});
  await panel.locator('[data-perf-metric="savePctg"]').click();
  assert.match(await panel.locator('.perf-game-detail').textContent(),/SV%/);
