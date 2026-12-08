@@ -13,7 +13,7 @@ try {
  // Keep public data requests deterministic by using the checked-out snapshots.
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
-   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
+   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
    return route.continue();
  });
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/index.html',route=>route.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8'),headers:{'access-control-allow-origin':'*'}}));
