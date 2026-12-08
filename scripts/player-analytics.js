@@ -146,7 +146,7 @@ function bwCardHydrateHockey(root,p,l){
 
 /* Microstats layout: a source-aware registry, with no synthetic data. */
 const BWPC_MICRO_GROUPS=[
- ['Shooting',[['goals','Goals'],['xGoals','MoneyPuck xG'],['shots','Shots on goal'],['inZoneShots','Non-rush unblocked attempts'],['rushShots','Rush unblocked attempts'],['shotsOffHDPasses','Shots off high-danger passes'],['hdShots','High-danger attempts'],['hdXG','High-danger xG'],['rebounds','Rebounds created'],['maxShotSpeed','Top shot speed']]],
+ ['Shooting',[['goals','Goals'],['xGoals','MoneyPuck xG'],['shots','Shots on goal'],['shotsOffHDPasses','Shots off high-danger passes'],['hdShots','High-danger attempts'],['hdXG','High-danger xG'],['rebounds','Rebounds created'],['maxShotSpeed','Top shot speed']]],
  ['Playmaking',[['primaryAssists','Primary assists'],['secondaryAssists','Secondary assists'],['xAssists','xAssists'],['primaryShotAssists','Primary shot assists'],['inZoneShotAssists','In-zone shot assists'],['rushShotAssists','Rush shot assists'],['highDangerPasses','High-danger passes']]],
  ['Transition',[['zoneEntries','Zone entries'],['entriesWithPossession','Entries with possession'],['zoneExits','Zone exits'],['exitsWithPossession','Exits with possession'],['offZoneTime','Offensive-zone puck time'],['neutralZoneTime','Neutral-zone puck time'],['defZoneTime','Defensive-zone puck time']]],
  ['Skating & puck involvement',[['skatingSpeed','Top skating speed'],['forecheckInvolvement','Forecheck involvement'],['hits','Hits'],['dZonePuckTouches','D-zone puck touches'],['takeaways','Takeaways'],['giveaways','Giveaway avoidance'],['speedBursts','Speed bursts over 20 mph'],['distanceSkated','Total distance skated']]]
@@ -158,9 +158,9 @@ function bwCardMicroMoneyPuck(p,l,doc){
  const id=Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0),row=doc.players?.[id];
  if(!row)return null;
  const metrics={};
- for(const [key,sourceKey] of Object.entries({goals:'goals',xGoals:'microXGoals',shots:'microShots',inZoneShots:'microNonRush',rushShots:'microRush',primaryAssists:'assists',hits:'microHits',hdShots:'microHDShots',hdXG:'microHDxG',rebounds:'microRebounds',secondaryAssists:'microSecondary',takeaways:'microTakeaways',giveaways:'microGiveaways'})){
+ for(const [key,sourceKey] of Object.entries({goals:'goals',xGoals:'microXGoals',shots:'microShots',primaryAssists:'assists',hits:'microHits',hdShots:'microHDShots',hdXG:'microHDxG',rebounds:'microRebounds',secondaryAssists:'microSecondary',takeaways:'microTakeaways',giveaways:'microGiveaways'})){
   const m=row[sourceKey];if(!bwCardValidRank(m))continue;
-  metrics[key]={rank:m.rank,source:'MoneyPuck.com',basis:((key==='inZoneShots'||key==='rushShots')?'Event-inferred rush classification; matched shot samples only · ':'')+'5v5 per 60 · '+m.v.toFixed(2)+' per 60 · '+m.n+' NHL positional peers · min. 200 min · updated '+String(doc.fetched).slice(0,10)};
+  metrics[key]={rank:m.rank,source:'MoneyPuck.com',basis:'5v5 per 60 · '+m.v.toFixed(2)+' per 60 · '+m.n+' NHL positional peers · min. 200 min · updated '+String(doc.fetched).slice(0,10)};
  }
  return {season:20262027,players:{[id]:{kind:'observed',metrics}}};
 }
