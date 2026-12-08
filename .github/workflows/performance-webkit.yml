@@ -4,28 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - index.html
-      - cap.html
-      - injuries.html
-      - news.html
-      - scripts/players.js
-      - scripts/player-analytics.js
-      - scripts/player-career.js
-      - scripts/player-profile.js
-      - scripts/player-runtime.js
-      - scripts/home.js
-      - scripts/cap.js
-      - scripts/injuries.js
-      - scripts/news.js
-      - styles/players.css
-      - styles/home.css
-      - styles/cap.css
-      - styles/injuries.css
-      - styles/news.css
-      - scripts/performance-chart.js
-      - styles/performance-chart.css
-      - tests/performance-webkit.mjs
-      - .github/workflows/performance-webkit.yml
+      - '*.html'
+      - 'scripts/*.js'
+      - 'styles/*.css'
+      - 'data/*.js'
+      - 'tests/*.mjs'
+      - '.github/workflows/performance-webkit.yml'
 permissions:
   contents: read
 jobs:
@@ -41,7 +25,7 @@ jobs:
       - run: npx playwright install --with-deps webkit
       - name: Check extracted JavaScript syntax
         run: |
-          for f in scripts/players.js scripts/player-analytics.js scripts/player-career.js scripts/player-profile.js scripts/player-runtime.js scripts/home.js scripts/cap.js scripts/injuries.js scripts/news.js; do node --check "$f" || exit 1; done
+          for f in scripts/*.js data/*.js tests/*.mjs; do node --check "$f" || exit 1; done
       - name: Test iPad-size WebKit rendering
         run: |
           python3 -m http.server 8765 > /tmp/boltwatch-server.log 2>&1 &
