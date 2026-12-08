@@ -197,27 +197,22 @@ function bwCardMicroMarkup(p,l,doc=null){
 }
 
 
-/* BoltWatch OVR: current-season performance model, not an EA rating or percentile. */
+/* BoltWatch OVR: manually calibrated 2026–27 season-performance snapshot, Dec 7, 2026. */
+const BWPC_SEASON_RATINGS=Object.freeze({"Brandon Hagel":93,"Nikita Kucherov":93,"Jake Guentzel":91,"Anthony Cirelli":88,"John Carlson":88,"Erik Cernak":86,"Brayden Point":88,"Charle-Edouard D'Astous":83,"Andrei Vasilevskiy":85,"Ryan McDonagh":85,"J.J. Moser":84,"Victor Hedman":83,"Pontus Holmberg":81,"Ilya Mikheyev":82,"Gage Goncalves":78,"Max Crozier":81,"Zemgus Girgensons":79,"Conor Geekie":79,"Yanni Gourde":79,"Sam O'Reilly":78,"Dominic James":77,"Emil Lilleberg":76,"Jeffrey Viel":75,"Scott Sabourin":74,"Dennis Hildeby":73});
+const BWPC_PROVISIONAL_RATINGS=new Set(["Yanni Gourde","Sam O'Reilly","Dominic James","Emil Lilleberg","Scott Sabourin"]);
 function bwCardOverall(p,l,doc){
- if(l?.league!=='NHL'||p.pos==='G'||doc?.source!=='MoneyPuck'||doc.season!==20262027)return null;
- const row=doc.players?.[Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0)];
- if(!bwCardValidRank(row?.evOff)||!bwCardValidRank(row?.evDef))return null;
- const weights=p.pos==='D'?{evOff:20,evDef:40,goals:8,assists:17,finishing:5,microXGoals:5,penalties:5}:{evOff:25,evDef:20,goals:18,assists:25,finishing:7,microXGoals:5};
- let sum=0,total=0;for(const [k,w] of Object.entries(weights)){if(!bwCardValidRank(row?.[k]))continue;sum+=w*row[k].rank;total+=w}
- if(total<80)return null;
- return Math.round(60+39*Math.pow(sum/total/100,.7));
+ if(l?.league!=='NHL')return null;
+ return Object.prototype.hasOwnProperty.call(BWPC_SEASON_RATINGS,p.name)?BWPC_SEASON_RATINGS[p.name]:null;
 }
 function bwCardOverallMarkup(p,l,doc){
+ if(l?.league!=='NHL')return '<div class="bwpc-no-rating"></div>';
  const ovr=bwCardOverall(p,l,doc);
- if(l?.league!=='NHL'||p.pos==='G')return '<div class="bwpc-no-rating"></div>';
- const tip=ovr===null?'Overall rating requires qualifying five-on-five offense and defense and at least 80% of model weight.':'BoltWatch OVR: 60–99 current-season model, weighted positional MoneyPuck percentiles; missing optional metrics excluded; not an official EA rating. On-ice rates include teammate effects.';
- return '<div class="bwpc-rating bwpc-ovr '+(ovr===null?'neutral':ovr>=90?'elite':ovr>=80?'high':'middle')+'" title="'+esc(tip)+'"><small>OVR</small><strong>'+(ovr===null?'—':ovr)+'</strong><span>BOLT RATING</span></div>';
+ const provisional=BWPC_PROVISIONAL_RATINGS.has(p.name);
+ const tip=ovr===null?'Not rated: insufficient NHL playing time or not yet assessed.':'BoltWatch OVR: manually calibrated current-season performance, Dec 7, 2026; not an official EA rating.'+(provisional?' Provisional: limited sample.':'');
+ return '<div class="bwpc-rating bwpc-ovr '+(ovr===null?'neutral':ovr>=90?'elite':ovr>=80?'high':'middle')+'" title="'+esc(tip)+'"><small>OVR</small><strong>'+(ovr===null?'—':ovr)+'</strong><span>'+(provisional?'PROVISIONAL':'BOLT RATING')+'</span></div>';
 }
-function bwCardHydrateOverall(d,p,l){
- if(l?.league!=='NHL'||p.pos==='G')return;
- const root=d.querySelector('.bwpc-ovr');if(!root)return;
- bwCardLeagueLoad().then(doc=>{if(root.isConnected&&doc)root.outerHTML=bwCardOverallMarkup(p,l,doc)}).catch(()=>{});
-}
+// The reviewed ratings are a dated snapshot; automatic percentile refreshes do not overwrite them.
+function bwCardHydrateOverall(d,p,l){}
 
 function bwCardMarkup(p,l){
  const goalie=p.pos==='G', useful=bwCardHasAnalytics(p,l,bwCardLeagueData?.doc,bwCardDeploymentData?.doc);
