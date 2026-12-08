@@ -1,0 +1,36 @@
+/* Compare page — isolated from roster and existing player cards. */
+.cmp-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cmp-modes{display:flex;gap:5px;padding:4px;background:#0e1c30;border:1px solid var(--line);border-radius:9px}
+.cmp-modes button,.cmp-swap,.cmp-range{font:inherit;font-size:13px;color:var(--text);border:1px solid transparent;background:transparent;padding:8px 12px;border-radius:6px;cursor:pointer}
+.cmp-modes button[aria-pressed=true],.cmp-swap,.cmp-range{background:#17385d;border-color:#3c6e9f}
+.cmp-swap:hover{background:#214d79}
+.cmp-picks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.cmp-player{min-width:0;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:12px 16px 0;background:linear-gradient(155deg,#142c47,var(--panel) 60%);overflow:hidden}
+.cmp-player.a{--accent:#70b9ff}.cmp-player.b{--accent:#efb45d}
+.cmp-player label{display:block;font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.cmp-player select{width:100%;min-width:0;background:#0b192b;color:var(--text);font:inherit;font-size:14px;padding:10px;border:1px solid #39516c;border-radius:7px}
+.cmp-identity{display:grid;grid-template-columns:minmax(68px,1fr) minmax(0,1.2fr);align-items:center;gap:8px;min-height:126px}
+.cmp-portrait{position:relative;align-self:end;height:140px;display:grid;place-items:center;overflow:hidden}
+.cmp-portrait span{font-size:32px;color:var(--muted);font-weight:750}
+.cmp-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;background:var(--panel)}
+.cmp-info{min-width:0;padding:10px 0}.cmp-info h2{font-size:clamp(15px,2.5vw,23px);margin:0 0 5px;overflow-wrap:anywhere}.cmp-info small{color:var(--muted);font-size:11px}
+.cmp-ovr{font-size:clamp(32px,5vw,49px);line-height:1;font-weight:800;color:var(--accent);letter-spacing:-1px;margin:10px 0 3px;font-variant-numeric:tabular-nums}
+.cmp-ovr span{font-size:12px;font-weight:700;letter-spacing:0}.cmp-rating-note{display:block;line-height:1.4}
+.cmp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.cmp-panel{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px;min-width:0;margin-bottom:14px}
+.cmp-panel h2{font-size:17px;margin:0 0 6px}.cmp-panel p{font-size:12px;line-height:1.5;color:var(--muted);margin:6px 0 12px}
+.cmp-radar svg{display:block;width:100%;height:auto;max-width:520px;margin:auto;overflow:visible}
+.cmp-legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.cmp-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--accent);margin-right:6px}
+.cmp-table{width:100%;table-layout:fixed}.cmp-table th,.cmp-table td{padding:10px 5px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.cmp-table th:first-child,.cmp-table td:first-child{width:34%;text-align:left}.cmp-table td{font-variant-numeric:tabular-nums}
+.cmp-table td strong{font-size:15px}.cmp-table td small{font-size:10px;color:var(--muted)}
+.cmp-table .lead-a{color:#83c5ff;background:#132d47}.cmp-table .lead-b{color:#f5c67f;background:#342b20}
+.cmp-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cmp-section-head h2{margin:0}.cmp-range{max-width:100%}
+.cmp-status{min-height:18px;color:var(--muted);font-size:12px;margin:4px 0 10px;line-height:1.5}
+.cmp-status.error{color:#f2c38a}
+.cmp-source{line-height:1.7;color:var(--muted);font-size:12px;padding:8px 0 26px}
+.cmp-source a{margin-right:9px}
+@media(max-width:760px){.cmp-grid{grid-template-columns:1fr}.cmp-player{padding:10px 10px 0}.cmp-panel{padding:12px}.cmp-portrait{height:104px}}
+@media(max-width:480px){.cmp-picks{gap:8px}.cmp-identity{grid-template-columns:1fr;gap:0}.cmp-portrait{height:92px}.cmp-info{text-align:center;padding:6px 0 12px}.cmp-info h2{font-size:15px}.cmp-player select{font-size:12px;padding:8px}.cmp-table th,.cmp-table td{padding:9px 4px;font-size:12px}.cmp-table td strong{font-size:14px}.cmp-controls{gap:6px}.cmp-modes button,.cmp-swap{padding:7px 9px}}
