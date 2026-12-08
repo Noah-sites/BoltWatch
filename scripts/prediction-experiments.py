@@ -8,14 +8,17 @@ from collections import defaultdict
 from pathlib import Path
 spec=importlib.util.spec_from_file_location("bwbase",Path(__file__).with_name("build-predictions.py"))
 base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
-GOALIE_URL="https://moneypuck.com/moneypuck/playerData/shots/shots_{}.zip"
+HISTORICAL_URL="https://peter-tanner.com/moneypuck/downloads/shots_{}.zip"
+CURRENT_URL="https://moneypuck.com/moneypuck/playerData/shots/shots_{}.zip"
 OUT=Path("data/prediction-experiments.json")
 VERSION="elo-goalie-shot-v1"
 
 def goalie_data(years=(2023,2024,2025,2026)):
     rows=defaultdict(list)
     for y in years:
-        req=urllib.request.Request(GOALIE_URL.format(y),headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
+        url=(HISTORICAL_URL if y<2026 else CURRENT_URL).format(y)
+        print("Downloading official MoneyPuck shot archive",y,url,flush=True)
+        req=urllib.request.Request(url,headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
         with urllib.request.urlopen(req,timeout=120) as response:
             archive=response.read(100_000_000)
         agg={}
