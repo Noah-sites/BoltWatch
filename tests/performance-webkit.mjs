@@ -13,9 +13,10 @@ try {
  // Keep public data requests deterministic by using the checked-out snapshots.
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
-   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8')});
+   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
    return route.continue();
  });
+ await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/index.html',route=>route.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8'),headers:{'access-control-allow-origin':'*'}}));
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
  await page.locator('html.js-ready').waitFor();
  await page.locator('#bw-home').waitFor({state:'visible'});
@@ -37,6 +38,11 @@ try {
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
+ assert.match(await page.locator('#detail .bwpc-ovr strong').textContent(),/^\d{2}$/,'Skater overall present');
+ await page.locator('[data-card-tab="career"]').click();
+ await page.locator('#detail .bwcareer-table').waitFor();
+ await page.locator('[data-career-type="3"]').click();
+ assert.equal(await page.locator('[data-career-type="3"]').getAttribute('aria-pressed'),'true');
  await page.locator('[data-card-tab="stats"]').click();
  const stats=page.locator('#bwpc-panel-stats');
  await stats.waitFor({state:'visible'});
@@ -81,10 +87,39 @@ try {
  const goalieTab=page.locator('[data-sub="Goalies"]');
  if(await goalieTab.count())await goalieTab.click();
  await page.locator('button[data-player="Andrei Vasilevskiy"]').first().click();
+ assert.match(await page.locator('#detail .bwpc-ovr strong').textContent(),/^\d{2}$/,'Goalie overall present');
  await page.locator('[data-card-tab="trends"]').click();
  await panel.locator('.perf-game').first().waitFor({timeout:30000});
  await panel.locator('[data-perf-metric="savePctg"]').click();
  assert.match(await panel.locator('.perf-game-detail').textContent(),/SV%/);
+ // Smoke-test all major secondary pages using deterministic published snapshots.
+ const go=async file=>{const response=await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});assert.ok(response?.ok(),file+' loads');assert.ok(await page.locator('nav.site-nav a').count()>=8,file+' navigation');};
+ await go('teams.html');
+ await page.locator('#schedule-body tr').first().waitFor();
+ await page.locator('[data-filter="TBL"]').click();
+ assert.ok(await page.locator('#schedule-body tr[data-team="TBL"]:visible').count()>0,'NHL schedule exists');
+ assert.equal(await page.locator('#schedule-body tr:not([data-team="TBL"]):visible').count(),0,'Schedule team filter');
+ await go('lines.html');
+ assert.ok(await page.locator('.line-player').count()>0,'Line combinations exist');
+ await go('injuries.html');
+ await page.locator('#ir-filter').selectOption('IR');
+ assert.equal(await page.locator('#ir-body tr:not([data-status="IR"]):visible').count(),0,'Injury filter');
+ await page.locator('#ir-sort').selectOption('latest');
+ await go('cap.html');
+ await page.locator('#cap-search').fill('Kucherov');
+ assert.equal(await page.locator('#cap-rows tr:visible').count(),1,'Contract search');
+ await page.locator('.cap-table th[data-sort="hit"] button').click();
+ await go('scouting.html');
+ await page.locator('#players [data-player]').first().waitFor();
+ await page.locator('#search').fill('unlikely-no-match-12345');
+ assert.equal(await page.locator('#players [data-player]').count(),0,'Scouting search');
+ await page.locator('#search').fill('');
+ await page.locator('#players [data-player]').first().click();
+ await page.locator('#detail h2').waitFor();
+ await go('news.html');
+ await page.locator('#news-list .news-story').first().waitFor();
+ await page.locator('[data-filter="official"]').click();
+ assert.equal(await page.locator('#news-list .news-story:not(:has(.news-tag.official))').count(),0,'News category filter');
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
 } finally {await browser.close()}
