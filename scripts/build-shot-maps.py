@@ -27,6 +27,37 @@ def integer(r, key):
     v = number(r, key)
     return int(v) if v is not None and v.is_integer() else None
 
+def reconcile_score(g, gf, ga, shootout_check):
+    """Allow only the official shootout winning goal, not arbitrary one-goal gaps."""
+    official = (g.get("score"), g.get("against"))
+    if (gf, ga) == official:
+        return "exact"
+    if gf == ga and official in ((gf+1, ga), (gf, ga+1)) and shootout_check(g):
+        return "shootout"
+    return None
+
+def verified_shootout(g):
+    gid = g["id"]
+    url = f"https://api-web.nhle.com/v1/gamecenter/{gid}/landing"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent":"BoltWatch personal hockey analytics"})
+        with urllib.request.urlopen(req, timeout=25) as response:
+            j = json.loads(response.read(5_000_000))
+        h, a = j.get("homeTeam",{}), j.get("awayTeam",{})
+        tbl, opp = (h,a) if g["home"] else (a,h)
+        last = j.get("gameOutcome",{}).get("lastPeriodType")
+        if not last:
+            last = j.get("periodDescriptor",{}).get("periodType")
+        confirmed = (j.get("id")==gid and j.get("gameState") in ("OFF","FINAL")
+                     and tbl.get("abbrev")=="TBL" and opp.get("abbrev") not in (None,"TBL")
+                     and (tbl.get("score"),opp.get("score"))==(g["score"],g["against"])
+                     and last=="SO")
+        print("NHL shootout verification",gid,"last period",last,"confirmed",confirmed)
+        return confirmed
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print("::warning::Unable to confirm shootout",gid,str(exc))
+        return False
+
 def main():
     nhl = json.loads(Path("data/nhl.json").read_text())
     games = {g["id"]:g for g in nhl["schedule"]["data"] if g["state"] in ("OFF","FINAL")}
@@ -117,12 +148,15 @@ def main():
         subset=[r for r in rows if r[0]==gid]
         gf=sum(r[1] and r[7]=="GOAL" for r in subset)
         ga=sum(not r[1] and r[7]=="GOAL" for r in subset)
-        if (gf,ga)!=(g.get("score"),g.get("against")):
-            # An official shootout winner can have one additional team goal; mark discrepancy.
+        result = reconcile_score(g, gf, ga, verified_shootout)
+        if result is None:
             dropped["goal_reconciliation_games"]+=1
             print("Excluded score mismatch",gid,(gf,ga),(g.get("score"),g.get("against")))
             continue
-        valid_games[str(gid)]={"date":g["date"],"opponent":g["opponent"],"home":g["home"],"attempts":count}
+        if result=="shootout":
+            print("Accepted verified shootout game",gid,"on-ice goals",(gf,ga),"official final",(g["score"],g["against"]))
+        valid_games[str(gid)]={"date":g["date"],"opponent":g["opponent"],"home":g["home"],"attempts":count,
+                              "scoreReconciliation":result}
     rows=[r for r in rows if str(r[0]) in valid_games]
     if len(valid_games)<max(1,int(.75*len(games))) or not rows:
         raise ValueError("Too few score-reconciled games")
@@ -144,4 +178,9 @@ def main():
     print("Coverage",Counter(r[7] for r in rows),"goalies",len({r[3] for r in rows if r[3]}))
     print("Coordinate ranges",min(r[4] for r in rows),max(r[4] for r in rows),min(r[5] for r in rows),max(r[5] for r in rows))
 if __name__=="__main__":
+    assert reconcile_score({"score":4,"against":5},4,4,lambda g:True)=="shootout"
+    assert reconcile_score({"score":5,"against":4},4,4,lambda g:True)=="shootout"
+    assert reconcile_score({"score":4,"against":5},4,4,lambda g:False) is None
+    assert reconcile_score({"score":4,"against":5},3,4,lambda g:True) is None
+    assert reconcile_score({"score":4,"against":5},4,5,lambda g:False)=="exact"
     main()
