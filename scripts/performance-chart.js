@@ -1,8 +1,7 @@
 /* BoltWatch player performance — no simulated game statistics. */
 window.BoltWatchPerformance = (() => {
   const SEASON = 20262027;
-  const remote = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/game-logs.json';
-  let cached = null, pending = null, fetchedAt = 0;
+  let cached = null;
   const escape = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const finite = x => typeof x === 'number' && Number.isFinite(x);
   const minute = s => typeof s === 'string' && /^\d+:\d{2}$/.test(s) ? Number(s.split(':')[0])+Number(s.split(':')[1])/60 : null;
@@ -23,15 +22,9 @@ window.BoltWatchPerformance = (() => {
     finally{clearTimeout(timer)}
   }
   async function snapshot(){
-    if(cached&&Date.now()-fetchedAt<300000)return cached;
-    if(pending)return pending;
-    pending=(async()=>{
-      for(const url of [remote,'data/game-logs.json']){
-        try{const j=await fetchJSON(url);if(j.schema===1&&j.season===SEASON&&j.players&&typeof j.players==='object'){cached=j;fetchedAt=Date.now();return j}}catch{}
-      }
-      return cached;
-    })();
-    try{return await pending}finally{pending=null}
+    const j=await BoltWatchData.load('game-logs.json',j=>j?.schema===1&&j.season===SEASON&&j.players&&typeof j.players==='object',{timeout:9000});
+    if(j)cached=j;
+    return cached;
   }
   async function playerLog(id){
     const s=await snapshot(), entry=s?.players?.[id];

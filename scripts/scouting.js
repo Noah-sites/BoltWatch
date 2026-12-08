@@ -40,9 +40,8 @@ function merge(feed,lg,team,code){if(!Array.isArray(feed?.data)||feed.data.lengt
 async function refresh(){
  if(loading)return;loading=true;$('refresh').disabled=true;
  // Prefer the compact generated snapshot; legacy HTML remains a recovery path.
- const urls=['https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/roster-snapshot.json','data/roster-snapshot.json'];
- let loaded=false;
- for(const url of urls){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{cache:'no-cache',signal:c.signal});if(!r.ok)continue;const j=await r.json();if(j.schema===1&&j.season===20262027&&Array.isArray(j.players)&&j.players.length>=50&&j.advanced&&j.sources&&j.possession&&j.supplement&&j.supplementSources){base=j;loaded=true;break}}finally{clearTimeout(t)}}catch{}}
+ const snapshot=await BoltWatchData.load('roster-snapshot.json',j=>j?.schema===1&&j.season===20262027&&Array.isArray(j.players)&&j.players.length>=50&&j.advanced&&j.sources&&j.possession&&j.supplement&&j.supplementSources,{timeout:8000});
+ const loaded=!!snapshot;if(loaded)base=snapshot;
  if(!loaded){try{const r=await fetch('index.html',{cache:'no-store'});if(r.ok){const txt=await r.text(),get=k=>JSON.parse(txt.match(new RegExp('const '+k+'=(.*?);\\n','s'))[1]);base={players:get('INITIAL'),advanced:get('ADVANCED_SNAPSHOT'),sources:get('ADVANCED_SOURCES'),possession:get('POSSESSION_SNAPSHOT'),supplement:get('ADVANCED_SUPPLEMENT'),supplementSources:get('SUPPLEMENT_SOURCES')};}}catch{}}
  data=JSON.parse(JSON.stringify(base.players));const stamps=[];
  const results=await Promise.allSettled([window.BoltWatchFeed?BoltWatchFeed.load():Promise.reject(),window.BoltWatchAffiliates?BoltWatchAffiliates.load():Promise.reject()]);

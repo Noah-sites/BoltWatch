@@ -16,11 +16,11 @@ window.BoltWatchTrends=(()=>{
  const fmt=(v,key)=>finite(v)?v.toFixed(key==='sv'?1:2)+(key==='sv'?'%':''):'—', signed=v=>(v>0?'+':'')+v.toFixed(2);
  const dateLabel=d=>{const t=new Date(d+'T12:00:00Z');return finite(+t)?t.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):d};
  const valid=j=>j?.schema===1&&j.season===20262027;
- let historyCache=null,historyPending=null,historyAt=0;
+ let historyCache=null;
  async function loadHistory(){
-  if(historyCache&&Date.now()-historyAt<300000)return historyCache;if(historyPending)return historyPending;
-  historyPending=(async()=>{for(const url of ['https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/ovr-history.json','data/ovr-history.json']){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)continue;const j=await r.json();if(valid(j)&&j.model==='season-performance-v1'&&Array.isArray(j.days)){historyCache=j;historyAt=Date.now();return j}}catch{}finally{clearTimeout(t)}}return historyCache})();
-  try{return await historyPending}finally{historyPending=null}
+  const j=await BoltWatchData.load('ovr-history.json',j=>valid(j)&&j.model==='season-performance-v1'&&Array.isArray(j.days),{timeout:9000});
+  if(j)historyCache=j;
+  return historyCache;
  }
  // Use actual date coordinates for rating history, equal game spacing for rolling averages.
  function chart(values,{labels=[],bars=null,baseline=null,history=false,unit='',lower=null,upper=null}={}){

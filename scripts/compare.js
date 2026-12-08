@@ -5,8 +5,7 @@ const finite=v=>typeof v==='number'&&Number.isFinite(v), div=(a,b)=>finite(a)&&f
 const fmt=(v,d=0,s='')=>finite(v)?v.toFixed(d)+s:'—';
 const axes={skaters:[['EV offense','evOff',2],['EV defense','evDef',2],['Goal scoring','goals',2],['Primary assists','assists',2],['Finishing','finishing',2],['Expected goals','microXGoals',2]],goalies:[['Save %','sv',2,'%'],['Goals saved / 60','gsax60',2],['GAA','gaa',2],['High-danger GSAx','hdgsax60',2],['5v5 save %','evsv',2,'%'],['Total GSAx','gsax',2]]};
 const colors=['#70b9ff','#efb45d'];let roster=[],mp=null,logs=null,careers=null,nhl=null,mode='skaters',busy=false;
-const raw='https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/';
-async function feed(file,validate){for(const base of [raw,'data/']){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(base+file,{cache:'no-store',signal:c.signal});if(r.ok){const j=await r.json();if(validate(j))return j}}finally{clearTimeout(t)}}catch{}}return null}
+function feed(file,validate){return BoltWatchData.load(file,validate,{timeout:9000})}
 const valid=j=>j?.schema===1&&j.season===20262027&&j.players;
 const list=()=>roster.filter(p=>mode==='goalies'?p.pos==='G':p.pos!=='G');
 const a=$('cmp-a'),b=$('cmp-b');

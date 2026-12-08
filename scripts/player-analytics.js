@@ -1,18 +1,6 @@
 // Shared local-first snapshot reader. Each feed keeps independent validation and caching.
-async function bwFetchPlayerData(file, valid) {
-  for (const url of ['data/' + file, 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/' + file]) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    try {
-      const response = await fetch(url, {cache: 'no-store', signal: controller.signal});
-      if (!response.ok) continue;
-      const doc = await response.json();
-      if (valid(doc)) return doc;
-    } catch {} finally {
-      clearTimeout(timer);
-    }
-  }
-  return null;
+function bwFetchPlayerData(file, valid) {
+  return BoltWatchData.load(file,valid,{timeout:5000});
 }
 
 /* Hybrid player profile: only measured statistics; percentiles compare tracked peers, never WAR. */
