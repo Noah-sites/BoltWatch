@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-07T19:00:00Z",
-  "updated": "2026-12-07T19:00:00Z",
+  "updated": "2026-12-08T12:32:42Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-08",
+      "source": "NHL.com",
+      "title": "Mikheyev scores twice as Lightning fall in shootout",
+      "summary": "Tampa Bay rallied from two goals down in the third period but lost 3–2 to Columbus on Dec. 7. Victor Hedman returned and Tristan Allard made his NHL debut.",
+      "url": "https://www.nhl.com/bluejackets/news/columbus-blue-jackets-tampa-bay-lightning-game-recap-december-7-2026-x4237"
+    },
     {
       "kind": "official",
       "date": "2026-12-07",
