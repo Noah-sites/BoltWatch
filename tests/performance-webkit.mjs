@@ -38,6 +38,20 @@ try {
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
+ const mp=JSON.parse(fs.readFileSync('data/card-percentiles.json','utf8'));
+ const edge=JSON.parse(fs.readFileSync('data/card-edge.json','utf8'));
+ await page.locator('[data-card-tab="micro"]').click();
+ if(edge.players['8476453']?.metrics?.speedBursts){
+  const burst=page.locator('#bwpc-panel-micro .bwpc-micro-row').filter({hasText:'Speed bursts over 20 mph'});
+  await burst.waitFor();
+  assert.equal(await burst.locator('dd').textContent(),edge.players['8476453'].metrics.speedBursts.rank+'%','EDGE speed-burst percentile');
+ }
+ if(mp.players['8476453']?.microRush){
+  const rush=page.locator('#bwpc-panel-micro .bwpc-micro-row').filter({has:page.getByText('Rush unblocked attempts',{exact:true})});
+  await rush.waitFor();
+  assert.equal(await rush.locator('dd').textContent(),mp.players['8476453'].microRush.rank+'%','Matched rush percentile');
+ }
+
  assert.match(await page.locator('#detail .bwpc-ovr strong').textContent(),/^\d{2}$/,'Skater overall present');
  await page.locator('[data-card-tab="career"]').click();
  await page.locator('#detail .bwcareer-table').waitFor();
@@ -87,6 +101,12 @@ try {
  const goalieTab=page.locator('[data-sub="Goalies"]');
  if(await goalieTab.count())await goalieTab.click();
  await page.locator('button[data-player="Andrei Vasilevskiy"]').first().click();
+ if(mp.goalies?.['8476883']?.gsax60){
+  const metric=page.locator('#bwpc-panel-overview .bwpc-tile').filter({has:page.getByText('GSAx / 60',{exact:true})});
+  await metric.waitFor();
+  assert.equal(await metric.locator('strong').textContent(),mp.goalies['8476883'].gsax60.rank+'%','League-wide goalie GSAx/60 percentile');
+ }
+
  assert.match(await page.locator('#detail .bwpc-ovr strong').textContent(),/^\d{2}$/,'Goalie overall present');
  await page.locator('[data-card-tab="trends"]').click();
  await panel.locator('.perf-game').first().waitFor({timeout:30000});
