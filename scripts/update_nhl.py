@@ -105,7 +105,8 @@ def schedule(j):
         state = g.get("gameState","")
         hs, aws = h.get("score"), a.get("score")
         require((hs is None or integer(hs,0,100)) and (aws is None or integer(aws,0,100)), "bad score")
-        out.append(dict(id=ident,date=date,start=start,home=home,opponent=opponent,state=state,score=hs if home else aws,against=aws if home else hs))
+        result_type = g.get("gameOutcome", {}).get("lastPeriodType")
+        out.append(dict(id=ident,date=date,start=start,home=home,opponent=opponent,state=state,score=hs if home else aws,against=aws if home else hs, result_type=result_type if result_type in ("REG","OT","SO") else None))
     require(len(out) >= 70, "incomplete regular season schedule")
     return sorted(out, key=lambda g:(g["date"],g["start"],g["id"]))
 

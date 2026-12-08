@@ -67,10 +67,16 @@ function bwCareerLoad(){
 function bwCareerRows(p,entry,type){
  const rows=(entry?.rows||[]).filter(r=>r.type===type&&Number.isInteger(r.season)&&Number.isInteger(r.gamesPlayed)&&r.league).map(r=>({...r}));
  if(type===2){
-  const leagues=new Set(rows.filter(r=>r.season===20262027).map(r=>r.league.toUpperCase()));
+  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
   for(const l of p.lines||[]){
-   if(leagues.has(String(l.league).toUpperCase())||!Number.isInteger(l.gp))continue;
-   rows.push({season:20262027,type:2,league:l.league,team:l.team,gamesPlayed:l.gp,goals:l.g,assists:l.a,points:Number.isFinite(l.g)&&Number.isFinite(l.a)?l.g+l.a:null,plusMinus:l.pm,wins:l.w,goalsAgainstAvg:l.gaa,savePctg:l.sv,source:'BoltWatch'});
+   if(!Number.isInteger(l.gp))continue;
+   const same=rows.filter(r=>r.season===20262027&&norm(r.league)===norm(l.league));
+   const match=same.find(r=>norm(r.team)===norm(l.team));
+   const live={season:20262027,type:2,league:l.league,team:l.team,gamesPlayed:l.gp,goals:l.g,assists:l.a,points:Number.isFinite(l.g)&&Number.isFinite(l.a)?l.g+l.a:null,plusMinus:l.pm,wins:l.w,goalsAgainstAvg:l.gaa,savePctg:l.sv,source:'BoltWatch'};
+   if(match&&l.gp>match.gamesPlayed){
+    // Do not retain shot/TOI totals from an older sample alongside newer GP.
+    Object.assign(match,live,{pim:null,powerPlayGoals:null,powerPlayPoints:null,shorthandedGoals:null,shorthandedPoints:null,gameWinningGoals:null,otGoals:null,shots:null,shootingPctg:null,avgToi:null,faceoffWinningPctg:null,shutouts:null});
+   }else if(!same.length)rows.push(live);
   }
  }
  return rows.sort((a,b)=>b.season-a.season||String(a.league).localeCompare(String(b.league))||String(a.team).localeCompare(String(b.team)));
