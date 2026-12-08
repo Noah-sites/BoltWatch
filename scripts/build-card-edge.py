@@ -27,7 +27,9 @@ def parse(data, pid):
         block = data.get(field) or {}
         add(key, block.get("imperial"), block.get("percentile"), limit)
     burst = data.get("skatingSpeed", {}).get("burstsOver20") or {}
-    add("speedBursts", burst.get("count"), burst.get("percentile"), 10000)
+    burst_count = burst.get("value", burst.get("count"))
+    if type(burst_count) is int:
+        add("speedBursts", burst_count, burst.get("percentile"), 10000)
     zone = data.get("zoneTimeDetails") or {}
     for key, field in (("offZoneTime","offensiveZone"),("defZoneTime","defensiveZone"),("neutralZoneTime","neutralZone")):
         add(key, zone.get(field+"Pctg"), zone.get(field+"Percentile"), 1, 100)
@@ -66,4 +68,5 @@ if __name__ == "__main__":
     assert parse({"player":{"id":123}, "skatingSpeed":{"speedMax":{"imperial":22.5,"percentile":0.0}}}, 123) == {"rank":0,"mph":22.5}
     assert parse({"player":{"id":123}, "skatingSpeed":{"speedMax":{"imperial":22.5,"percentile":90}}}, 123) is None
     assert parse({"player":{"id":123},"skatingSpeed":{"speedMax":{"imperial":22.5,"percentile":0.0}},"zoneTimeDetails":{"offensiveZonePctg":.4,"offensiveZonePercentile":.9}},123)["metrics"]["offZoneTime"] == {"rank":90,"v":40.0}
+    assert parse({"player":{"id":123},"skatingSpeed":{"speedMax":{"imperial":22.5,"percentile":0.0},"burstsOver20":{"value":12,"percentile":.8}}},123)["metrics"]["speedBursts"] == {"rank":80,"v":12}
     main()
