@@ -2,11 +2,11 @@
 (() => {
   const raw = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/';
   const published = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/b06a62237e4703cb7c97e64139a439925cbd226b/';
-  const rev = 'audit3';
+  const rev = 'cleanup3';
   const manifestRev = Date.now().toString(36);
   let manifest = null;
   const pending = new WeakMap();
-  const valid = /^assets\/player-(?:cutouts|headshots)\/[a-f0-9]{20}\.png$|^assets\/player-headshots\/nhl-20262027-\d+\.png$/;
+  const valid = /^assets\/player-(?:cutouts|headshots)\/[a-f0-9]{20}\.(?:png|webp)$|^assets\/player-headshots\/nhl-20262027-\d+\.png$/;
   function upgrade(img) {
     if (!manifest || !img.matches('.mini-portrait img,.portrait img')) return;
     if (img.closest('.action')) { img.hidden = true; return; }

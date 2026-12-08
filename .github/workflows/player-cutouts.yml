@@ -36,6 +36,7 @@ jobs:
             # Only discard untracked generated assets in this disposable CI checkout.
             git clean -fd -- assets/player-cutouts assets/player-headshots
             python scripts/build_player_cutouts.py
+            python scripts/optimize-portraits.py
             git add assets/player-cutouts assets/player-headshots
             if git diff --cached --quiet; then
               echo "Portrait assets already current."
