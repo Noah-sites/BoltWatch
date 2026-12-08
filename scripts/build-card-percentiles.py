@@ -136,10 +136,15 @@ def build(raw, shots=None):
         })
     if len(metrics) < 200:
         raise ValueError("Insufficient eligible NHL skaters")
-    if matched < .95 * len(metrics):
-        print("Shot snapshot coverage insufficient:", matched, "/", len(metrics), "; skipping rush rates")
-        for _, vals in metrics.values():
-            vals["microNonRush"] = vals["microRush"] = None
+    # Rank only matched records, and require broad coverage within each position.
+    for pos in ("F", "D"):
+        group = [vals for p, vals in metrics.values() if p == pos]
+        qualified = sum(v["microRush"] is not None for v in group)
+        print("Matched shot samples", pos, qualified, "/", len(group))
+        if qualified < .85 * len(group):
+            print("Insufficient positional shot coverage; skipping", pos, "rush rates")
+            for vals in group:
+                vals["microNonRush"] = vals["microRush"] = None
     pools = defaultdict(list)
     for pos, vals in metrics.values():
         for k, v in vals.items():
@@ -159,6 +164,53 @@ def build(raw, shots=None):
             result[pid] = ranked
     return result
 
+GOALIE_URL = URL.replace("skaters.csv", "goalies.csv")
+GOALIE_COLS = ("icetime", "ongoal", "goals", "xGoals", "highDangerxGoals", "highDangerGoals")
+
+def build_goalies(raw):
+    reader = csv.DictReader(io.StringIO(raw))
+    if not set(("playerId", "season", "team", "situation") + GOALIE_COLS[:4]).issubset(reader.fieldnames or []):
+        raise ValueError("Goalie schema changed")
+    groups = defaultdict(list)
+    for row in reader:
+        if row["season"] == "2026" and row["playerId"].isdigit():
+            groups[row["playerId"]].append(row)
+    def combine(rows):
+        if not rows:
+            return None
+        totals = [r for r in rows if r["team"].upper() in ("TOT","ALL","TOTAL","2TM","3TM","4TM")]
+        if len(totals) == 1:
+            rows = totals
+        elif totals or len({r["team"] for r in rows}) != len(rows):
+            return None
+        return {k: sum(v) if all(x is not None and x >= 0 for x in v) else None
+                for k in GOALIE_COLS for v in [[num(r,k) for r in rows]]}
+    def save(r):
+        if r and r["ongoal"] and r["goals"] is not None and r["goals"] <= r["ongoal"]:
+            return 100 * (1-r["goals"]/r["ongoal"])
+        return None
+    values = {}
+    for pid, rows in groups.items():
+        all_ = combine([r for r in rows if r["situation"] == "all"])
+        ev = combine([r for r in rows if r["situation"] == "5on5"])
+        if not all_ or (all_["icetime"] or 0) < 18000 or save(all_) is None or all_["xGoals"] is None:
+            continue
+        t, g, x = all_["icetime"], all_["goals"], all_["xGoals"]
+        hx, hg = all_["highDangerxGoals"], all_["highDangerGoals"]
+        values[pid] = {"sv": save(all_), "gaa": 3600*g/t, "gsax": x-g,
+                       "gsax60": 3600*(x-g)/t, "xga60": 3600*x/t,
+                       "hdgsax60": 3600*(hx-hg)/t if hx is not None and hg is not None else None,
+                       "evsv": save(ev) if ev and (ev["icetime"] or 0) >= 12000 else None}
+    if len(values) < 25:
+        raise ValueError("Insufficient qualifying NHL goalies")
+    pools = defaultdict(list)
+    for vals in values.values():
+        for k,v in vals.items():
+            if v is not None:
+                pools[k].append(v)
+    return {pid:{k:{"rank":percentile(pools[k],v,k in ("gaa","xga60")),"v":round(v,3),"n":len(pools[k])}
+                 for k,v in vals.items() if v is not None and len(pools[k]) >= 5} for pid,vals in values.items()}
+
 def main():
     req = urllib.request.Request(URL, headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
     with urllib.request.urlopen(req, timeout=45) as response:
@@ -171,6 +223,15 @@ def main():
     players = build(raw, shots)
     doc = {"schema": 1, "season": 20262027, "source": "MoneyPuck", "sourceUrl": URL,
            "fetched": datetime.now(timezone.utc).isoformat(), "players": players}
+    try:
+        req = urllib.request.Request(GOALIE_URL, headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
+        with urllib.request.urlopen(req, timeout=45) as response:
+            goalies = build_goalies(response.read(2_000_000).decode("utf-8-sig"))
+        doc["goalies"] = goalies
+        doc["goalieSourceUrl"] = GOALIE_URL
+        print("Published goalie percentiles for", len(goalies), "NHL goalies")
+    except (OSError, ValueError, UnicodeError) as exc:
+        print("::warning::Goalie data unavailable:", exc)
     path = Path("data/card-percentiles.json")
     path.parent.mkdir(exist_ok=True)
     tmp = path.with_suffix(".tmp")
