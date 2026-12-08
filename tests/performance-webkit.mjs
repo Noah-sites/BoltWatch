@@ -13,7 +13,7 @@ try {
  // Keep public data requests deterministic by using the checked-out snapshots.
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
-   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
+   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
    return route.continue();
  });
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/index.html',route=>route.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8'),headers:{'access-control-allow-origin':'*'}}));
@@ -21,6 +21,11 @@ try {
  await page.locator('html.js-ready').waitFor();
  await page.locator('#bw-home').waitFor({state:'visible'});
  await page.locator('#bw-home .bw-h-dashboard').waitFor({state:'visible'});
+ await page.locator('#bw-trending .bwt-home-row').first().waitFor({timeout:30000});
+ assert.match(await page.locator('#bw-trending').textContent(),/Points per game/);
+ await page.locator('#bwt-home-win').selectOption('10');
+ assert.match(await page.locator('#bw-trending').textContent(),/minimum 20 games/);
+ await page.locator('#bwt-home-win').selectOption('5');
  // Verify the homepage's two independent sticky bars, including the scrolling team identity.
  const originalViewport=page.viewportSize();
  await page.setViewportSize({width:1024,height:700});
@@ -82,6 +87,15 @@ try {
  const panel=page.locator('#player-performance');
  await panel.locator('.perf-game').first().waitFor({timeout:30000});
  assert.equal(await panel.locator('.perf-game').count(),10);
+ await page.locator('#bw-rolling .bwt-window').waitFor();
+ const tblGames=k.games.filter(g=>g.teamAbbrev==='TBL').sort((a,b)=>a.gameDate.localeCompare(b.gameDate));
+ assert.equal(await page.locator('#bw-rolling .bwt-kpis strong').first().textContent(),(tblGames.slice(-5).reduce((s,g)=>s+g.goals+g.assists,0)/5).toFixed(2),'Rolling five-game points rate');
+ await page.locator('#bw-rolling .bwt-window').selectOption('10');
+ assert.equal(await page.locator('#bw-rolling .bwt-kpis strong').first().textContent(),(tblGames.slice(-10).reduce((s,g)=>s+g.goals+g.assists,0)/10).toFixed(2),'Rolling ten-game points rate');
+ const historyDoc=JSON.parse(fs.readFileSync('data/ovr-history.json','utf8'));
+ await page.locator('#bw-rating-history .bwt-history-window').waitFor();
+ const latest=historyDoc.days.filter(d=>Number.isInteger(d.ratings['8476453'])).at(-1);
+ if(latest)assert.equal(await page.locator('#bw-rating-history .bwt-kpis strong').first().textContent(),String(latest.ratings['8476453']),'Recorded rating history');
  const points=k.games.slice(-10).reduce((s,g)=>s+g.goals+g.assists,0);
  assert.equal(await panel.locator('.perf-kpis strong').first().textContent(),String(points));
  await panel.locator('.perf-range').selectOption('5');
@@ -119,6 +133,10 @@ try {
  await panel.locator('.perf-game').first().waitFor({timeout:30000});
  await panel.locator('[data-perf-metric="savePctg"]').click();
  assert.match(await panel.locator('.perf-game-detail').textContent(),/SV%/);
+ await page.locator('#bw-rolling .bwt-window').waitFor();
+ const goalieGames=logs.players['8476883'].games.filter(g=>g.teamAbbrev==='TBL').sort((a,b)=>a.gameDate.localeCompare(b.gameDate)).slice(-5);
+ const shots=goalieGames.reduce((s,g)=>s+g.shotsAgainst,0),ga=goalieGames.reduce((s,g)=>s+g.goalsAgainst,0);
+ assert.equal(await page.locator('#bw-rolling .bwt-kpis strong').first().textContent(),(100*(shots-ga)/shots).toFixed(1)+'%','Weighted goalie rolling save percentage');
  // Smoke-test all major secondary pages using deterministic published snapshots.
  const go=async file=>{const response=await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});assert.ok(response?.ok(),file+' loads');assert.ok(await page.locator('nav.site-nav a').count()>=8,file+' navigation');};
  await go('teams.html');
