@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Build NHL EDGE snapshot
         run: python3 scripts/build-card-edge.py
       - name: Publish snapshot
@@ -27,5 +30,9 @@ jobs:
           git add data/card-edge.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh NHL EDGE skating speed snapshot"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
