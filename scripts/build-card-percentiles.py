@@ -59,7 +59,7 @@ OVR_WEIGHTS = {
           "roleTOI":18,"penalties":8,"microGiveaways":5},
     "G": {"gsax60":60,"sv":25,"hdgsax60":10,"evsv":5},
 }
-OVR_SCALE = ((0,68),(10,74),(25,78),(50,81),(75,85),(90,89),(95,91),(99,94),(100,96))
+OVR_SCALE = ((0,70),(10,75),(25,78),(50,81),(75,85),(90,88),(95,90),(99,93),(100,95))
 
 def ovr_value(pct):
     for (a,b),(c,d) in zip(OVR_SCALE, OVR_SCALE[1:]):
@@ -242,5 +242,5 @@ if __name__ == "__main__":
     assert percentile([1, 2, 3, 4, 5], 1, True) == 100
     assert percentile([1, 2, 3, 4, 5], 3) == 50
     assert all(sum(w.values())==100 for w in OVR_WEIGHTS.values())
-    assert ovr_value(0)==68 and ovr_value(50)==81 and ovr_value(100)==96
+    assert ovr_value(0)==70 and ovr_value(50)==81 and ovr_value(100)==95
     main()
