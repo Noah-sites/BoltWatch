@@ -66,8 +66,9 @@ window.BoltWatchAffiliates = (() => {
     const failed=keys.filter(k=>feeds?.[k]?.check_status==='error');
     const times=keys.map(k=>Date.parse(feeds?.[k]?.checked)).filter(Number.isFinite);
     const old=times.length&&Date.now()-Math.min(...times)>cadence*3*60000;
+    const stale=keys.filter(k=>valid(feeds?.[k]?.checked)&&Date.now()-Date.parse(feeds[k].checked)>cadence*3*60000);
     const last=times.length?BoltWatchFeed.stamp(new Date(Math.min(...times)).toISOString()):'not yet recorded';
-    el.textContent=label+' last checked: '+last+(failed.length?' · issue: '+failed.join(', '):missing.length?' · incomplete heartbeat':old?' · overdue':'');
+    el.textContent=label+' last checked: '+last+(failed.length?' · issue: '+failed.join(', '):missing.length?' · incomplete heartbeat':old?' · overdue: '+stale.join(', '):'');
     el.title=keys.map(k=>k+': checked '+(valid(feeds?.[k]?.checked)?BoltWatchFeed.stamp(feeds[k].checked):'not recorded')+'; changed '+(valid(feeds?.[k]?.updated)?BoltWatchFeed.stamp(feeds[k].updated):'not recorded')).join(' | ');
   }
   async function refresh(){
