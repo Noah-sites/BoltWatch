@@ -1,13 +1,13 @@
 {
   "players": {
-    "attempted": "2026-12-08T02:53:30+00:00",
+    "attempted": "2026-12-08T03:50:13+00:00",
     "check_status": "ok",
-    "checked": "2026-12-08T02:53:30+00:00",
+    "checked": "2026-12-08T03:50:13+00:00",
     "data": [
       {
         "a": 4,
         "g": 2,
-        "gp": 28,
+        "gp": 29,
         "id": 8474151,
         "name": "Ryan McDonagh",
         "pm": 8,
@@ -16,16 +16,16 @@
       {
         "a": 15,
         "g": 7,
-        "gp": 28,
+        "gp": 29,
         "id": 8474590,
         "name": "John Carlson",
-        "pm": -1,
+        "pm": -2,
         "pos": "D"
       },
       {
         "a": 2,
         "g": 4,
-        "gp": 23,
+        "gp": 24,
         "id": 8475167,
         "name": "Victor Hedman",
         "pm": 3,
@@ -43,52 +43,52 @@
       {
         "a": 1,
         "g": 1,
-        "gp": 11,
+        "gp": 12,
         "id": 8476826,
         "name": "Yanni Gourde",
-        "pm": -4,
+        "pm": -5,
         "pos": "C"
       },
       {
         "a": 3,
         "g": 1,
-        "gp": 23,
+        "gp": 24,
         "id": 8476878,
         "name": "Zemgus Girgensons",
-        "pm": 0,
+        "pm": 1,
         "pos": "C"
       },
       {
-        "gaa": 2.436597,
-        "gp": 21,
+        "gaa": 2.407541,
+        "gp": 22,
         "id": 8476883,
         "name": "Andrei Vasilevskiy",
         "pos": "G",
-        "sv": 0.898406,
+        "sv": 0.898662,
         "w": 13
       },
       {
         "a": 2,
         "g": 1,
-        "gp": 12,
+        "gp": 13,
         "id": 8477149,
         "name": "Scott Sabourin",
         "pm": 4,
         "pos": "RW"
       },
       {
-        "a": 18,
+        "a": 19,
         "g": 15,
-        "gp": 28,
+        "gp": 29,
         "id": 8477404,
         "name": "Jake Guentzel",
-        "pm": 9,
+        "pm": 11,
         "pos": "C"
       },
       {
         "a": 15,
         "g": 5,
-        "gp": 25,
+        "gp": 26,
         "id": 8478010,
         "name": "Brayden Point",
         "pm": 3,
@@ -133,16 +133,16 @@
       {
         "a": 3,
         "g": 0,
-        "gp": 25,
+        "gp": 26,
         "id": 8479705,
         "name": "Jeffrey Viel",
         "pm": -4,
         "pos": "LW"
       },
       {
-        "a": 10,
+        "a": 11,
         "g": 4,
-        "gp": 27,
+        "gp": 28,
         "id": 8480426,
         "name": "Charle-Edouard D'Astous",
         "pm": 3,
@@ -160,28 +160,28 @@
       {
         "a": 0,
         "g": 0,
-        "gp": 1,
+        "gp": 2,
         "id": 8481592,
         "name": "Jakob Pelletier",
-        "pm": 0,
+        "pm": -1,
         "pos": "LW"
       },
       {
         "a": 3,
-        "g": 5,
-        "gp": 28,
+        "g": 7,
+        "gp": 29,
         "id": 8481624,
         "name": "Ilya Mikheyev",
-        "pm": -2,
+        "pm": 0,
         "pos": "RW"
       },
       {
         "a": 4,
         "g": 0,
-        "gp": 17,
+        "gp": 18,
         "id": 8481719,
         "name": "Max Crozier",
-        "pm": 0,
+        "pm": 2,
         "pos": "D"
       },
       {
@@ -196,16 +196,16 @@
       {
         "a": 3,
         "g": 2,
-        "gp": 25,
+        "gp": 26,
         "id": 8482201,
         "name": "Gage Goncalves",
-        "pm": -5,
+        "pm": -6,
         "pos": "C"
       },
       {
         "a": 0,
         "g": 1,
-        "gp": 3,
+        "gp": 4,
         "id": 8482518,
         "name": "Lucas Mercuri",
         "pm": 1,
@@ -214,10 +214,10 @@
       {
         "a": 1,
         "g": 0,
-        "gp": 28,
+        "gp": 29,
         "id": 8482655,
         "name": "J.J. Moser",
-        "pm": 1,
+        "pm": 0,
         "pos": "D"
       },
       {
@@ -259,11 +259,20 @@
       {
         "a": 2,
         "g": 0,
-        "gp": 8,
+        "gp": 9,
         "id": 8483752,
         "name": "Dominic James",
-        "pm": 1,
+        "pm": 0,
         "pos": "C"
+      },
+      {
+        "a": 0,
+        "g": 0,
+        "gp": 1,
+        "id": 8484310,
+        "name": "Tristan Allard",
+        "pm": -1,
+        "pos": "LW"
       },
       {
         "a": 1,
@@ -275,12 +284,12 @@
         "pos": "RW"
       }
     ],
-    "updated": "2026-12-07T00:12:38+00:00"
+    "updated": "2026-12-08T03:50:13+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-08T02:53:30+00:00",
+    "attempted": "2026-12-08T03:50:13+00:00",
     "check_status": "ok",
-    "checked": "2026-12-08T02:53:30+00:00",
+    "checked": "2026-12-08T03:50:13+00:00",
     "data": [
       {
         "against": 5,
@@ -288,6 +297,7 @@
         "home": false,
         "id": 2026020010,
         "opponent": "New York Rangers",
+        "result_type": "REG",
         "score": 1,
         "start": "2026-10-01T23:00:00Z",
         "state": "OFF"
@@ -298,6 +308,7 @@
         "home": true,
         "id": 2026020024,
         "opponent": "Washington Capitals",
+        "result_type": "REG",
         "score": 3,
         "start": "2026-10-03T23:00:00Z",
         "state": "OFF"
@@ -308,6 +319,7 @@
         "home": true,
         "id": 2026020040,
         "opponent": "Philadelphia Flyers",
+        "result_type": "REG",
         "score": 4,
         "start": "2026-10-05T23:00:00Z",
         "state": "OFF"
@@ -318,6 +330,7 @@
         "home": true,
         "id": 2026020060,
         "opponent": "Minnesota Wild",
+        "result_type": "REG",
         "score": 3,
         "start": "2026-10-08T23:00:00Z",
         "state": "OFF"
@@ -328,6 +341,7 @@
         "home": false,
         "id": 2026020081,
         "opponent": "New York Islanders",
+        "result_type": "REG",
         "score": 5,
         "start": "2026-10-10T23:30:00Z",
         "state": "OFF"
@@ -338,6 +352,7 @@
         "home": false,
         "id": 2026020095,
         "opponent": "New York Rangers",
+        "result_type": "REG",
         "score": 1,
         "start": "2026-10-13T23:15:00Z",
         "state": "OFF"
@@ -348,6 +363,7 @@
         "home": true,
         "id": 2026020111,
         "opponent": "Seattle Kraken",
+        "result_type": "OT",
         "score": 4,
         "start": "2026-10-15T23:00:00Z",
         "state": "OFF"
@@ -358,6 +374,7 @@
         "home": true,
         "id": 2026020123,
         "opponent": "Vancouver Canucks",
+        "result_type": "REG",
         "score": 4,
         "start": "2026-10-17T20:00:00Z",
         "state": "OFF"
@@ -368,6 +385,7 @@
         "home": false,
         "id": 2026020151,
         "opponent": "Vegas Golden Knights",
+        "result_type": "REG",
         "score": 6,
         "start": "2026-10-21T02:30:00Z",
         "state": "OFF"
@@ -378,6 +396,7 @@
         "home": false,
         "id": 2026020167,
         "opponent": "Colorado Avalanche",
+        "result_type": "REG",
         "score": 3,
         "start": "2026-10-24T01:00:00Z",
         "state": "OFF"
@@ -388,6 +407,7 @@
         "home": false,
         "id": 2026020177,
         "opponent": "Utah Mammoth",
+        "result_type": "OT",
         "score": 4,
         "start": "2026-10-25T01:00:00Z",
         "state": "OFF"
@@ -398,6 +418,7 @@
         "home": true,
         "id": 2026020204,
         "opponent": "Winnipeg Jets",
+        "result_type": "REG",
         "score": 6,
         "start": "2026-10-29T23:00:00Z",
         "state": "OFF"
@@ -408,6 +429,7 @@
         "home": false,
         "id": 2026020219,
         "opponent": "Nashville Predators",
+        "result_type": "SO",
         "score": 4,
         "start": "2026-10-31T18:00:00Z",
         "state": "OFF"
@@ -418,6 +440,7 @@
         "home": true,
         "id": 2026020238,
         "opponent": "Detroit Red Wings",
+        "result_type": "REG",
         "score": 4,
         "start": "2026-11-04T00:00:00Z",
         "state": "OFF"
@@ -428,6 +451,7 @@
         "home": true,
         "id": 2026020253,
         "opponent": "Chicago Blackhawks",
+        "result_type": "REG",
         "score": 4,
         "start": "2026-11-06T00:00:00Z",
         "state": "OFF"
@@ -438,6 +462,7 @@
         "home": false,
         "id": 2026020273,
         "opponent": "Minnesota Wild",
+        "result_type": "OT",
         "score": 4,
         "start": "2026-11-08T01:00:00Z",
         "state": "OFF"
@@ -448,6 +473,7 @@
         "home": false,
         "id": 2026020280,
         "opponent": "Winnipeg Jets",
+        "result_type": "REG",
         "score": 3,
         "start": "2026-11-08T23:00:00Z",
         "state": "OFF"
@@ -458,6 +484,7 @@
         "home": false,
         "id": 2026020293,
         "opponent": "Buffalo Sabres",
+        "result_type": "REG",
         "score": 8,
         "start": "2026-11-12T00:00:00Z",
         "state": "OFF"
@@ -468,6 +495,7 @@
         "home": false,
         "id": 2026020304,
         "opponent": "Columbus Blue Jackets",
+        "result_type": "REG",
         "score": 3,
         "start": "2026-11-13T00:00:00Z",
         "state": "OFF"
@@ -478,6 +506,7 @@
         "home": true,
         "id": 2026020316,
         "opponent": "Detroit Red Wings",
+        "result_type": "REG",
         "score": 0,
         "start": "2026-11-15T00:00:00Z",
         "state": "OFF"
@@ -488,6 +517,7 @@
         "home": true,
         "id": 2026020334,
         "opponent": "Washington Capitals",
+        "result_type": "REG",
         "score": 5,
         "start": "2026-11-18T00:30:00Z",
         "state": "OFF"
@@ -498,6 +528,7 @@
         "home": true,
         "id": 2026020349,
         "opponent": "Edmonton Oilers",
+        "result_type": "REG",
         "score": 3,
         "start": "2026-11-20T00:30:00Z",
         "state": "OFF"
@@ -508,6 +539,7 @@
         "home": true,
         "id": 2026020374,
         "opponent": "Buffalo Sabres",
+        "result_type": "REG",
         "score": 2,
         "start": "2026-11-22T22:00:00Z",
         "state": "OFF"
@@ -518,6 +550,7 @@
         "home": true,
         "id": 2026020388,
         "opponent": "Carolina Hurricanes",
+        "result_type": "REG",
         "score": 1,
         "start": "2026-11-26T00:00:00Z",
         "state": "OFF"
@@ -528,6 +561,7 @@
         "home": true,
         "id": 2026020404,
         "opponent": "Ottawa Senators",
+        "result_type": "REG",
         "score": 2,
         "start": "2026-11-27T20:00:00Z",
         "state": "OFF"
@@ -538,6 +572,7 @@
         "home": false,
         "id": 2026020416,
         "opponent": "Florida Panthers",
+        "result_type": "REG",
         "score": 2,
         "start": "2026-11-28T23:00:00Z",
         "state": "OFF"
@@ -548,6 +583,7 @@
         "home": false,
         "id": 2026020445,
         "opponent": "Montréal Canadiens",
+        "result_type": "REG",
         "score": 2,
         "start": "2026-12-03T00:30:00Z",
         "state": "OFF"
@@ -558,19 +594,21 @@
         "home": false,
         "id": 2026020469,
         "opponent": "Ottawa Senators",
+        "result_type": "REG",
         "score": 0,
         "start": "2026-12-06T00:00:00Z",
         "state": "OFF"
       },
       {
-        "against": 2,
+        "against": 3,
         "date": "2026-12-07",
         "home": true,
         "id": 2026020483,
         "opponent": "Columbus Blue Jackets",
+        "result_type": "SO",
         "score": 2,
         "start": "2026-12-08T00:00:00Z",
-        "state": "CRIT"
+        "state": "OFF"
       },
       {
         "against": null,
@@ -578,6 +616,7 @@
         "home": true,
         "id": 2026020502,
         "opponent": "Boston Bruins",
+        "result_type": null,
         "score": null,
         "start": "2026-12-11T00:00:00Z",
         "state": "FUT"
@@ -588,6 +627,7 @@
         "home": true,
         "id": 2026020516,
         "opponent": "Pittsburgh Penguins",
+        "result_type": null,
         "score": null,
         "start": "2026-12-12T20:30:00Z",
         "state": "FUT"
@@ -598,6 +638,7 @@
         "home": false,
         "id": 2026020530,
         "opponent": "St. Louis Blues",
+        "result_type": null,
         "score": null,
         "start": "2026-12-14T01:00:00Z",
         "state": "FUT"
@@ -608,6 +649,7 @@
         "home": false,
         "id": 2026020540,
         "opponent": "Pittsburgh Penguins",
+        "result_type": null,
         "score": null,
         "start": "2026-12-16T00:00:00Z",
         "state": "FUT"
@@ -618,6 +660,7 @@
         "home": true,
         "id": 2026020552,
         "opponent": "Calgary Flames",
+        "result_type": null,
         "score": null,
         "start": "2026-12-18T00:00:00Z",
         "state": "FUT"
@@ -628,6 +671,7 @@
         "home": false,
         "id": 2026020570,
         "opponent": "Toronto Maple Leafs",
+        "result_type": null,
         "score": null,
         "start": "2026-12-20T00:00:00Z",
         "state": "FUT"
@@ -638,6 +682,7 @@
         "home": false,
         "id": 2026020578,
         "opponent": "Detroit Red Wings",
+        "result_type": null,
         "score": null,
         "start": "2026-12-20T22:00:00Z",
         "state": "FUT"
@@ -648,6 +693,7 @@
         "home": true,
         "id": 2026020590,
         "opponent": "St. Louis Blues",
+        "result_type": null,
         "score": null,
         "start": "2026-12-23T00:00:00Z",
         "state": "FUT"
@@ -658,6 +704,7 @@
         "home": false,
         "id": 2026020601,
         "opponent": "Florida Panthers",
+        "result_type": null,
         "score": null,
         "start": "2026-12-26T23:00:00Z",
         "state": "FUT"
@@ -668,6 +715,7 @@
         "home": false,
         "id": 2026020623,
         "opponent": "Carolina Hurricanes",
+        "result_type": null,
         "score": null,
         "start": "2026-12-29T00:00:00Z",
         "state": "FUT"
@@ -678,6 +726,7 @@
         "home": true,
         "id": 2026020628,
         "opponent": "Nashville Predators",
+        "result_type": null,
         "score": null,
         "start": "2026-12-30T00:00:00Z",
         "state": "FUT"
@@ -688,6 +737,7 @@
         "home": true,
         "id": 2026020644,
         "opponent": "Montréal Canadiens",
+        "result_type": null,
         "score": null,
         "start": "2026-12-31T19:00:00Z",
         "state": "FUT"
@@ -698,6 +748,7 @@
         "home": true,
         "id": 2026020657,
         "opponent": "Buffalo Sabres",
+        "result_type": null,
         "score": null,
         "start": "2027-01-03T00:00:00Z",
         "state": "FUT"
@@ -708,6 +759,7 @@
         "home": false,
         "id": 2026020688,
         "opponent": "Seattle Kraken",
+        "result_type": null,
         "score": null,
         "start": "2027-01-06T02:40:00Z",
         "state": "FUT"
@@ -718,6 +770,7 @@
         "home": false,
         "id": 2026020702,
         "opponent": "Vancouver Canucks",
+        "result_type": null,
         "score": null,
         "start": "2027-01-08T02:00:00Z",
         "state": "FUT"
@@ -728,6 +781,7 @@
         "home": false,
         "id": 2026020710,
         "opponent": "Calgary Flames",
+        "result_type": null,
         "score": null,
         "start": "2027-01-09T20:30:00Z",
         "state": "FUT"
@@ -738,6 +792,7 @@
         "home": false,
         "id": 2026020726,
         "opponent": "Edmonton Oilers",
+        "result_type": null,
         "score": null,
         "start": "2027-01-12T01:30:00Z",
         "state": "FUT"
@@ -748,6 +803,7 @@
         "home": true,
         "id": 2026020747,
         "opponent": "Vegas Golden Knights",
+        "result_type": null,
         "score": null,
         "start": "2027-01-15T00:00:00Z",
         "state": "FUT"
@@ -758,6 +814,7 @@
         "home": true,
         "id": 2026020759,
         "opponent": "Ottawa Senators",
+        "result_type": null,
         "score": null,
         "start": "2027-01-16T20:30:00Z",
         "state": "FUT"
@@ -768,6 +825,7 @@
         "home": false,
         "id": 2026020777,
         "opponent": "Boston Bruins",
+        "result_type": null,
         "score": null,
         "start": "2027-01-18T18:30:00Z",
         "state": "FUT"
@@ -778,6 +836,7 @@
         "home": false,
         "id": 2026020801,
         "opponent": "New Jersey Devils",
+        "result_type": null,
         "score": null,
         "start": "2027-01-22T00:00:00Z",
         "state": "FUT"
@@ -788,6 +847,7 @@
         "home": false,
         "id": 2026020812,
         "opponent": "Detroit Red Wings",
+        "result_type": null,
         "score": null,
         "start": "2027-01-23T17:30:00Z",
         "state": "FUT"
@@ -798,6 +858,7 @@
         "home": true,
         "id": 2026020837,
         "opponent": "Los Angeles Kings",
+        "result_type": null,
         "score": null,
         "start": "2027-01-27T00:00:00Z",
         "state": "FUT"
@@ -808,6 +869,7 @@
         "home": true,
         "id": 2026020871,
         "opponent": "New York Islanders",
+        "result_type": null,
         "score": null,
         "start": "2027-01-31T00:00:00Z",
         "state": "FUT"
@@ -818,6 +880,7 @@
         "home": false,
         "id": 2026020885,
         "opponent": "Pittsburgh Penguins",
+        "result_type": null,
         "score": null,
         "start": "2027-02-03T00:00:00Z",
         "state": "FUT"
@@ -828,6 +891,7 @@
         "home": false,
         "id": 2026020890,
         "opponent": "Philadelphia Flyers",
+        "result_type": null,
         "score": null,
         "start": "2027-02-04T00:30:00Z",
         "state": "FUT"
@@ -838,6 +902,7 @@
         "home": true,
         "id": 2026020907,
         "opponent": "Dallas Stars",
+        "result_type": null,
         "score": null,
         "start": "2027-02-13T00:00:00Z",
         "state": "FUT"
@@ -848,6 +913,7 @@
         "home": true,
         "id": 2026020919,
         "opponent": "Colorado Avalanche",
+        "result_type": null,
         "score": null,
         "start": "2027-02-14T00:00:00Z",
         "state": "FUT"
@@ -858,6 +924,7 @@
         "home": true,
         "id": 2026020940,
         "opponent": "Florida Panthers",
+        "result_type": null,
         "score": null,
         "start": "2027-02-17T00:30:00Z",
         "state": "FUT"
@@ -868,6 +935,7 @@
         "home": true,
         "id": 2026020953,
         "opponent": "Anaheim Ducks",
+        "result_type": null,
         "score": null,
         "start": "2027-02-19T00:00:00Z",
         "state": "FUT"
@@ -878,6 +946,7 @@
         "home": true,
         "id": 2026020973,
         "opponent": "Toronto Maple Leafs",
+        "result_type": null,
         "score": null,
         "start": "2027-02-21T00:00:00Z",
         "state": "FUT"
@@ -888,6 +957,7 @@
         "home": true,
         "id": 2026020992,
         "opponent": "San Jose Sharks",
+        "result_type": null,
         "score": null,
         "start": "2027-02-24T00:00:00Z",
         "state": "FUT"
@@ -898,6 +968,7 @@
         "home": false,
         "id": 2026021010,
         "opponent": "Dallas Stars",
+        "result_type": null,
         "score": null,
         "start": "2027-02-26T01:00:00Z",
         "state": "FUT"
@@ -908,6 +979,7 @@
         "home": false,
         "id": 2026021024,
         "opponent": "Carolina Hurricanes",
+        "result_type": null,
         "score": null,
         "start": "2027-02-28T00:00:00Z",
         "state": "FUT"
@@ -918,6 +990,7 @@
         "home": true,
         "id": 2026021034,
         "opponent": "Utah Mammoth",
+        "result_type": null,
         "score": null,
         "start": "2027-03-01T00:00:00Z",
         "state": "FUT"
@@ -928,6 +1001,7 @@
         "home": false,
         "id": 2026021054,
         "opponent": "Los Angeles Kings",
+        "result_type": null,
         "score": null,
         "start": "2027-03-04T03:00:00Z",
         "state": "FUT"
@@ -938,6 +1012,7 @@
         "home": false,
         "id": 2026021068,
         "opponent": "Anaheim Ducks",
+        "result_type": null,
         "score": null,
         "start": "2027-03-06T03:00:00Z",
         "state": "FUT"
@@ -948,6 +1023,7 @@
         "home": false,
         "id": 2026021079,
         "opponent": "San Jose Sharks",
+        "result_type": null,
         "score": null,
         "start": "2027-03-07T03:00:00Z",
         "state": "FUT"
@@ -958,6 +1034,7 @@
         "home": false,
         "id": 2026021091,
         "opponent": "Chicago Blackhawks",
+        "result_type": null,
         "score": null,
         "start": "2027-03-09T01:00:00Z",
         "state": "FUT"
@@ -968,6 +1045,7 @@
         "home": true,
         "id": 2026021108,
         "opponent": "New Jersey Devils",
+        "result_type": null,
         "score": null,
         "start": "2027-03-12T00:00:00Z",
         "state": "FUT"
@@ -978,6 +1056,7 @@
         "home": true,
         "id": 2026021127,
         "opponent": "New York Islanders",
+        "result_type": null,
         "score": null,
         "start": "2027-03-14T00:00:00Z",
         "state": "FUT"
@@ -988,6 +1067,7 @@
         "home": false,
         "id": 2026021138,
         "opponent": "Washington Capitals",
+        "result_type": null,
         "score": null,
         "start": "2027-03-15T19:00:00Z",
         "state": "FUT"
@@ -998,6 +1078,7 @@
         "home": false,
         "id": 2026021155,
         "opponent": "Toronto Maple Leafs",
+        "result_type": null,
         "score": null,
         "start": "2027-03-17T23:30:00Z",
         "state": "FUT"
@@ -1008,6 +1089,7 @@
         "home": false,
         "id": 2026021161,
         "opponent": "Montréal Canadiens",
+        "result_type": null,
         "score": null,
         "start": "2027-03-18T23:00:00Z",
         "state": "FUT"
@@ -1018,6 +1100,7 @@
         "home": false,
         "id": 2026021179,
         "opponent": "Ottawa Senators",
+        "result_type": null,
         "score": null,
         "start": "2027-03-20T23:00:00Z",
         "state": "FUT"
@@ -1028,6 +1111,7 @@
         "home": true,
         "id": 2026021197,
         "opponent": "Florida Panthers",
+        "result_type": null,
         "score": null,
         "start": "2027-03-23T23:00:00Z",
         "state": "FUT"
@@ -1038,6 +1122,7 @@
         "home": true,
         "id": 2026021213,
         "opponent": "Philadelphia Flyers",
+        "result_type": null,
         "score": null,
         "start": "2027-03-25T22:30:00Z",
         "state": "FUT"
@@ -1048,6 +1133,7 @@
         "home": true,
         "id": 2026021233,
         "opponent": "New York Rangers",
+        "result_type": null,
         "score": null,
         "start": "2027-03-27T23:00:00Z",
         "state": "FUT"
@@ -1058,6 +1144,7 @@
         "home": true,
         "id": 2026021250,
         "opponent": "Toronto Maple Leafs",
+        "result_type": null,
         "score": null,
         "start": "2027-03-30T23:00:00Z",
         "state": "FUT"
@@ -1068,6 +1155,7 @@
         "home": true,
         "id": 2026021264,
         "opponent": "Columbus Blue Jackets",
+        "result_type": null,
         "score": null,
         "start": "2027-04-01T23:00:00Z",
         "state": "FUT"
@@ -1078,6 +1166,7 @@
         "home": false,
         "id": 2026021278,
         "opponent": "Boston Bruins",
+        "result_type": null,
         "score": null,
         "start": "2027-04-03T19:00:00Z",
         "state": "FUT"
@@ -1088,6 +1177,7 @@
         "home": false,
         "id": 2026021297,
         "opponent": "Buffalo Sabres",
+        "result_type": null,
         "score": null,
         "start": "2027-04-05T23:00:00Z",
         "state": "FUT"
@@ -1098,6 +1188,7 @@
         "home": false,
         "id": 2026021303,
         "opponent": "New Jersey Devils",
+        "result_type": null,
         "score": null,
         "start": "2027-04-06T23:30:00Z",
         "state": "FUT"
@@ -1108,6 +1199,7 @@
         "home": true,
         "id": 2026021317,
         "opponent": "Montréal Canadiens",
+        "result_type": null,
         "score": null,
         "start": "2027-04-08T23:00:00Z",
         "state": "FUT"
@@ -1118,30 +1210,31 @@
         "home": true,
         "id": 2026021341,
         "opponent": "Boston Bruins",
+        "result_type": null,
         "score": null,
         "start": "2027-04-11T00:00:00Z",
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-08T02:53:30+00:00"
+    "updated": "2026-12-08T03:50:13+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-08T02:53:30+00:00",
+    "attempted": "2026-12-08T03:50:13+00:00",
     "check_status": "ok",
-    "checked": "2026-12-08T02:53:30+00:00",
+    "checked": "2026-12-08T03:50:13+00:00",
     "data": {
       "division": "Atlantic",
-      "ga": 83,
-      "gf": 91,
-      "gp": 28,
+      "ga": 86,
+      "gf": 93,
+      "gp": 29,
       "l": 9,
-      "otl": 2,
-      "pts": 36,
-      "rank": 3,
+      "otl": 3,
+      "pts": 37,
+      "rank": 2,
       "w": 17
     },
-    "updated": "2026-12-07T00:12:39+00:00"
+    "updated": "2026-12-08T03:50:13+00:00"
   }
 }
