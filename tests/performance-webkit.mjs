@@ -193,7 +193,10 @@ try {
  assert.equal(await page.locator('#sm-count').textContent(),String(playerShots.length),'Player shot filter');
  await page.locator('#sm-outcome').selectOption('GOAL');
  assert.equal(await page.locator('#sm-count').textContent(),String(playerShots.filter(r=>r[7]==='GOAL').length),'Goal filter');
+ await page.locator('#sm-rink circle[data-shot]').first().evaluate(el=>{window.__bwShotNode=el});
  await page.locator('#sm-rows [data-select-shot]').first().click();
+ assert.ok(await page.evaluate(()=>window.__bwShotNode.isConnected),'Selecting a shot preserves rink DOM');
+ assert.equal(await page.locator('#sm-rink [data-shot][stroke="#111827"]').count(),1,'Selected marker highlighted');
  assert.match(await page.locator('#sm-detail').textContent(),/Expected goal probability/,'Event detail');
  await page.locator('[data-sm-view="heat"]').click();
  assert.ok(await page.locator('#sm-rink rect').count()>2,'Density map');

@@ -12,6 +12,9 @@ on:
       - '.github/workflows/performance-webkit.yml'
 permissions:
   contents: read
+concurrency:
+  group: safari-webkit-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   webkit:
     runs-on: ubuntu-latest

@@ -82,7 +82,7 @@ def main():
     if not required <= fields:
         raise ValueError("Missing shot source fields: "+str(sorted(required-fields)))
     rows, seen = [], set()
-    coverage, dropped = Counter(), Counter()
+    coverage, dropped, goals_for, goals_against = Counter(), Counter(), Counter(), Counter()
     players, goalies = {}, {}
     for r in reader:
         if integer(r,"isPlayoffGame")!=0:
@@ -137,6 +137,8 @@ def main():
             goalies[str(goalie)]=gn
         rows.append([gid,team=="TBL",sid,goalie,round(x,2),round(y,2),round(xg,4) if xg is not None else None,event,period,strength,(r.get("shotType") or "").strip(),empty==1])
         coverage[gid]+=1
+        if event=="GOAL":
+            (goals_for if team=="TBL" else goals_against)[gid]+=1
     if len(rows)<max(100,40*len(games)) or len(coverage)<max(1,int(.80*len(games))):
         raise ValueError(f"Insufficient shot coverage: {len(rows)} attempts, {len(coverage)}/{len(games)} games, dropped {dict(dropped)}")
     if sum(r[6] is not None for r in rows)<.95*len(rows):
@@ -145,9 +147,7 @@ def main():
     valid_games={}
     for gid,count in coverage.items():
         g=games[gid]
-        subset=[r for r in rows if r[0]==gid]
-        gf=sum(r[1] and r[7]=="GOAL" for r in subset)
-        ga=sum(not r[1] and r[7]=="GOAL" for r in subset)
+        gf,ga=goals_for[gid],goals_against[gid]
         result = reconcile_score(g, gf, ga, verified_shootout)
         if result is None:
             dropped["goal_reconciliation_games"]+=1

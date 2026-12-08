@@ -168,7 +168,7 @@ def simulate(games,hist,w,divisions,ot_rate,n=4000):
             if g["end"] not in ("REG","OT","SO"):raise ValueError("Missing final period type "+str(g["id"]))
             record(base,g["home"],g["away"],g["h"]>g["a"],g["end"]!="REG",g["end"]=="SO",abs(g["h"]-g["a"]))
     remaining=[g for g in games if not g["final"] and g["state"] not in ("CNCL",)]
-    probs=[predict(w,features(hist,g)) for g in remaining]
+    fixtures=[(g["home"],g["away"],predict(w,features(hist,g))) for g in remaining]
     nowdate=max((g["date"] for g in games if g["final"]),default=date.today().isoformat())
     # Neutral rest for future playoff series. Constant team strengths; no injury model.
     matchup={(h,a):predict(w,features(hist,{"home":h,"away":a,"date":nowdate})) for h in teams for a in teams if h!=a}
@@ -179,9 +179,9 @@ def simulate(games,hist,w,divisions,ot_rate,n=4000):
     hits=Counter();points=[]
     for _ in range(n):
         st={t:v[:] for t,v in base.items()}
-        for g,p in zip(remaining,probs):
+        for h,a,p in fixtures:
             ot=rng.random()<ot_rate
-            record(st,g["home"],g["away"],rng.random()<p,ot,ot and rng.random()<.4)
+            record(st,h,a,rng.random()<p,ot,ot and rng.random()<.4)
         order=lambda xs:sorted(xs,key=lambda t:(*st[t],rng.random()),reverse=True)
         points.append(st["TBL"][0]);brackets=[]
         def series(a,b):
