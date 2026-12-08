@@ -56,6 +56,11 @@ def main():
     tmp.write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False) + "\n")
     tmp.replace(PATH)
     print(f"Published EDGE skating speed for {len(results)}/{len(ids)} skaters")
+    for key in ("maxShotSpeed", "distanceSkated", "speedBursts", "offZoneTime", "neutralZoneTime", "defZoneTime"):
+        count = sum(key in item.get("metrics", {}) for item in results.values())
+        print(f"EDGE {key}: {count}/{len(ids)} skaters")
+        if not count:
+            print(f"::warning::EDGE {key} unavailable in validated provider responses")
 
 if __name__ == "__main__":
     assert parse({"player":{"id":123}, "skatingSpeed":{"speedMax":{"imperial":22.5,"percentile":0.0}}}, 123) == {"rank":0,"mph":22.5}
