@@ -59,6 +59,7 @@ try{
   if(path==='scouting.html'){const p=page.locator('#players [data-player]').first();await p.waitFor();await p.click();await scan('Scouting profile')}
   if(path==='compare.html'){await page.locator('[data-cmp-mode="goalies"]').click();await scan('Compare goalies');await page.setViewportSize({width:390,height:844});await scan('Compare mobile');await page.setViewportSize({width:1024,height:1366})}
  }
+ await go('shot-maps.html');await page.locator('#sm-results').waitFor({state:'visible'});await scan('Shot maps');await page.locator('[data-sm-mode="goalie"]').click();await scan('Goalie shot maps');await page.setViewportSize({width:390,height:844});await scan('Shot maps mobile');await page.setViewportSize({width:1024,height:1366});
  fs.writeFileSync('contrast-report.json',JSON.stringify(reports,null,2));
  console.log('CONTRAST SUMMARY '+JSON.stringify({states:reports.length,findings:reports.reduce((n,r)=>n+r.findings.length,0)}));
 }finally{await browser.close()}
