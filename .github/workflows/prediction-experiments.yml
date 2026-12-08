@@ -1,0 +1,38 @@
+name: Prediction model experiments
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/prediction-experiments.py'
+      - '.github/workflows/prediction-experiments.yml'
+permissions:
+  contents: write
+concurrency:
+  group: prediction-experiments
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Run chronological goalie and Elo comparisons
+        run: |
+          python3 -m py_compile scripts/prediction-experiments.py
+          python3 scripts/prediction-experiments.py
+      - name: Publish experiment results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prediction-experiments.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish Elo and goalie model comparisons"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
