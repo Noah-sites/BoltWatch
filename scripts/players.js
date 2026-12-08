@@ -33,7 +33,18 @@ const LOG_SUPPLEMENT={};
 SUPPLEMENT_SOURCES.officialLogs=['Official NHL game logs','https://www.nhl.com/stats/'];
 function supplemental(p,l,k){const id=[p.name,l.league,l.team].join('|');return LOG_SUPPLEMENT[id]?.[k]??LIVE_SUPPLEMENT[id]?.[k]??ADVANCED_SUPPLEMENT[id]?.[k]??null}
 function supplementalNote(p,l,k){const r=supplemental(p,l,k);return r?(SUPPLEMENT_SOURCES[r.source]?.[0]||r.source)+' · '+r.gp+' GP · '+r.date:''}
-function advancedTitle(p,l,k){if(l.stints)return 'Combined team totals; incomplete statistics are omitted.';return supplementalNote(p,l,k)||((k==='sat'||k==='usat')&&possessionRecord(p,l)?(possessionRecord(p,l).provider||'onice')+' · five-on-five · '+possessionRecord(p,l).gp+' GP':advSource(p,l)?.join(' · ')||'Not available')}
+function advancedTitle(p,l,k){
+ if(l.stints)return 'Combined team totals; incomplete statistics are omitted.';
+ const key=[p.name,l.league,l.team].join('|'),rec=advRecord(p,l),pos=possessionRecord(p,l),log=LOG_SUPPLEMENT[key]?.[k];
+ const note=(v,gp)=>v+(Number.isFinite(gp)?' · sample '+gp+' GP'+(gp!==l.gp?' (basic totals: '+l.gp+' GP)':''):'');
+ if(k==='sat'||k==='usat'){
+  if(Number.isFinite(pos?.[k]))return note((pos.provider||POSSESSION_SOURCE.name)+' · five-on-five · '+POSSESSION_SOURCE.date,pos.gp);
+  return supplementalNote(p,l,k)||'Not available';
+ }
+ if(Number.isFinite(log?.v))return note((SUPPLEMENT_SOURCES[log.source]?.[0]||log.source)+' · '+log.date,log.gp);
+ if(Number.isFinite(rec?.[k]))return note(advSource(p,l)?.join(' · ')||'Saved advanced sample',rec.agp);
+ return supplementalNote(p,l,k)||'Not available';
+}
 const ADVANCED_SKATER_COLS=[['agp','ADV GP'],['toi','TOI/GP'],['ixg','ixG'],['gax','G−xG'],['sat','SAT%'],['usat','USAT%'],['sog','SOG'],['shpct','SH%'],['hits','HIT'],['blk','BLK'],['pim','PIM']];
 const ADVANCED_GOALIE_COLS=[['agp','ADV GP'],['gs','GS'],['so','SO'],['xga','xGA'],['gsax','GSAx'],['hdsv','HD SV%']];
 const advancedCols=goalie=>goalie?ADVANCED_GOALIE_COLS:ADVANCED_SKATER_COLS;
