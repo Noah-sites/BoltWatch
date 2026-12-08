@@ -6,7 +6,6 @@ import io
 import json
 import math
 import urllib.request
-import zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +15,7 @@ COLS = ("playerId", "position", "team", "situation", "season", "games_played", "
         "OnIce_F_xGoals", "OnIce_A_xGoals", "I_F_goals", "I_F_xGoals",
         "I_F_primaryAssists", "penaltiesDrawn", "penalties")
 
-MICRO_COLS = ("I_F_shotsOnGoal", "I_F_hits", "I_F_unblockedShotAttempts", "I_F_highDangerShots", "I_F_highDangerxGoals", "I_F_rebounds", "I_F_secondaryAssists", "I_F_takeaways", "I_F_giveaways")
+MICRO_COLS = ("I_F_shotsOnGoal", "I_F_hits", "I_F_highDangerShots", "I_F_highDangerxGoals", "I_F_rebounds", "I_F_secondaryAssists", "I_F_takeaways", "I_F_giveaways")
 
 def num(row, key):
     try:
@@ -52,39 +51,7 @@ def percentile(values, v, lower=False):
     tied = sum(x == v for x in values)
     return int(100 * (worse + (tied-1)/2) / (len(values)-1) + .5)
 
-SHOT_URL = "https://moneypuck.com/moneypuck/playerData/shots/shots_2026.zip"
-
-def shot_counts(raw):
-    counts = defaultdict(lambda: [0, 0])
-    reader = csv.DictReader(io.StringIO(raw))
-    required = {"shooterPlayerId", "homeSkatersOnIce", "awaySkatersOnIce", "shotRush", "isPlayoffGame", "shotOnEmptyNet"}
-    if not required.issubset(reader.fieldnames or []):
-        raise ValueError("Shot event schema changed")
-    for row in reader:
-        if num(row, "isPlayoffGame") != 0 or num(row, "homeSkatersOnIce") != 5 or num(row, "awaySkatersOnIce") != 5 or num(row, "shotOnEmptyNet") != 0:
-            continue
-        pid = num(row, "shooterPlayerId")
-        rush = num(row, "shotRush")
-        if pid is None or not pid.is_integer() or pid <= 0:
-            continue
-        if rush not in (0, 1):
-            raise ValueError("Unclassified shot event")
-        counts[str(int(pid))][int(rush)] += 1
-    if len(counts) < 300:
-        raise ValueError("Insufficient shot event coverage")
-    return counts
-
-def fetch_shots():
-    req = urllib.request.Request(SHOT_URL, headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
-    with urllib.request.urlopen(req, timeout=45) as response:
-        archive = response.read(80_000_000)
-    with zipfile.ZipFile(io.BytesIO(archive)) as z:
-        entries = [n for n in z.namelist() if n.lower().endswith(".csv") and not n.startswith("__MACOSX")]
-        if len(entries) != 1 or z.getinfo(entries[0]).file_size > 250_000_000:
-            raise ValueError("Unexpected shot archive")
-        return shot_counts(z.read(entries[0]).decode("utf-8-sig"))
-
-def build(raw, shots=None):
+def build(raw):
     reader = csv.DictReader(io.StringIO(raw))
     if not set(COLS).issubset(reader.fieldnames or []):
         raise ValueError("MoneyPuck schema changed")
@@ -94,7 +61,6 @@ def build(raw, shots=None):
             continue
         groups[row["playerId"]].append(row)
     metrics = {}
-    matched = 0
     for pid, rows in groups.items():
         situations = defaultdict(list)
         for row in rows:
@@ -107,14 +73,6 @@ def build(raw, shots=None):
         if pos not in ("C", "L", "R", "LW", "RW", "F", "D"):
             continue
         gp = all_["games_played"] or 0
-        pair = shots.get(pid) if shots is not None else None
-        total = ev["I_F_unblockedShotAttempts"]
-        if pid in ("8477404", "8474151", "8476878"):
-            print("SHOT RECONCILIATION", pid, "5v5 seconds", ev["icetime"], "summary attempts", total, "event non-rush/rush", pair, "teams", sorted({r["team"] for r in situations["5on5"]}))
-        # Reject different snapshot dates or incomplete samples rather than silently bias rates.
-        pair = pair if pair is not None and total is not None and abs(sum(pair)-total) <= 1 else None
-        if pair is not None:
-            matched += 1
         metrics[pid] = ("D" if pos == "D" else "F", {
             "evOff": rate(ev, "OnIce_F_xGoals"),
             "evDef": rate(ev, "OnIce_A_xGoals"),
@@ -132,21 +90,10 @@ def build(raw, shots=None):
             "microSecondary": rate(ev, "I_F_secondaryAssists"),
             "microTakeaways": rate(ev, "I_F_takeaways"),
             "microGiveaways": rate(ev, "I_F_giveaways"),
-            "microNonRush": 3600 * pair[0] / ev["icetime"] if pair is not None else None,
-            "microRush": 3600 * pair[1] / ev["icetime"] if pair is not None else None,
             "penalties": differential(all_, "penaltiesDrawn", "penalties"),
         })
     if len(metrics) < 200:
         raise ValueError("Insufficient eligible NHL skaters")
-    # Rank only matched records, and require broad coverage within each position.
-    for pos in ("F", "D"):
-        group = [vals for p, vals in metrics.values() if p == pos]
-        qualified = sum(v["microRush"] is not None for v in group)
-        print("Matched shot samples", pos, qualified, "/", len(group))
-        if qualified < .85 * len(group):
-            print("Insufficient positional shot coverage; skipping", pos, "rush rates")
-            for vals in group:
-                vals["microNonRush"] = vals["microRush"] = None
     pools = defaultdict(list)
     for pos, vals in metrics.values():
         for k, v in vals.items():
@@ -217,12 +164,7 @@ def main():
     req = urllib.request.Request(URL, headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
     with urllib.request.urlopen(req, timeout=45) as response:
         raw = response.read(12_000_000).decode("utf-8-sig")
-    try:
-        shots = fetch_shots()
-    except (OSError, ValueError, zipfile.BadZipFile, UnicodeError) as exc:
-        print('Shot data unavailable:', exc)
-        shots = None
-    players = build(raw, shots)
+    players = build(raw)
     doc = {"schema": 1, "season": 20262027, "source": "MoneyPuck", "sourceUrl": URL,
            "fetched": datetime.now(timezone.utc).isoformat(), "players": players}
     try:
