@@ -231,10 +231,10 @@ function bwCardOverallMarkup(p,l,doc){
 }
 function bwCardHydrateOverall(d,p,l){
  if(l?.league!=='NHL')return;
+ const node=d.querySelector('.bwpc-ovr');
+ if(!node)return;
  bwCardLeagueLoad().then(doc=>{
-  if(!d.isConnected||d.querySelector('.bwpc-identity h2')?.firstChild?.textContent!==p.name)return;
-  const node=d.querySelector('.bwpc-ovr');
-  if(node)node.outerHTML=bwCardOverallMarkup(p,l,doc);
+  if(node.isConnected&&d.contains(node))node.outerHTML=bwCardOverallMarkup(p,l,doc);
  }).catch(()=>{});
 }
 
