@@ -100,3 +100,7 @@ body>nav.bw-sticky-tabs a:hover{color:var(--text);background:#122541}
 html[data-bw-view="home"] #bw-home{padding-top:16px}
 @media(max-width:700px){#bw-home-team{padding:0 14px}}
 @media(max-width:600px){:root{--bw-brand-height:47px}body>nav.bw-sticky-tabs a{padding:9px 12px 8px}}
+
+/* Dedicated forecast beside the schedule. */
+#bw-home .bw-h-forecast-panel .pred-mini{margin:0;border-radius:0 0 8px 8px;background:transparent;padding:12px 10px;line-height:1.6}
+#bw-home .bw-h-forecast-panel .pred-mini strong{display:block;font-size:25px;line-height:1.15;margin:5px 0}

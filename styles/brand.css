@@ -32,3 +32,7 @@ body>header{
 }
 body>header .season{color:#c7def8}
 body>header .site-nav,body>nav.bw-sticky-tabs{background:#091529}
+
+/* Navigation groups keep every destination one tap away. */
+.site-nav a:is([href="compare.html"],[href="teams.html"],[href="scouting.html"]){border-left:1px solid #36526d;margin-left:5px;padding-left:17px}
+.site-nav a:focus-visible{outline:2px solid #83c6ff;outline-offset:-3px}
