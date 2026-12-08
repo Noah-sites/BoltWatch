@@ -22,8 +22,11 @@ function bwCardHistory(root,p){
   }catch{}
  };
  if(!Number.isInteger(id)||id<8000000||!p.lines.some(l=>l.league==='NHL')){unavailable();return}
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
- fetch('https://api-web.nhle.com/v1/player/'+id+'/landing',{signal:controller.signal}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(j=>{
+ // Use the published career snapshot; the NHL landing API blocks some browsers.
+ bwCareerLoad().then(doc=>{
+  const entry=Object.values(doc?.players||{}).find(x=>x.id===id);
+  if(!entry)throw Error('Career snapshot unavailable');
+  const j={seasonTotals:(entry.rows||[]).map(r=>({...r,leagueAbbrev:r.league,gameTypeId:r.type,teamName:r.team?{default:r.team}:null}))};
   if(!root.isConnected)return;
   const seasons=new Map();
   for(const s of Array.isArray(j.seasonTotals)?j.seasonTotals:[]){
@@ -32,7 +35,9 @@ function bwCardHistory(root,p){
   }
   const values=[...seasons].sort((a,b)=>a[0]-b[0]).flatMap(([season,group])=>{
    // Do not average multiple goalie stints or double count totals.
-   const total=group.find(s=>!s.teamName||/total|teams/i.test(s.teamName?.default||'')),g=total?[total]:group;
+   const total=group.filter(s=>!s.teamName||/^(?:tot(?:al)?|all teams|\d+ teams|\d+tm)$/i.test(s.teamName?.default||''));
+   if(total.length>1||(!total.length&&new Set(group.map(s=>s.teamName?.default)).size!==group.length))return [];
+   const g=total.length?[total[0]]:group;
    if(goalie&&g.length!==1)return [];
    const gp=g.reduce((n,s)=>n+s.gamesPlayed,0),sum=k=>g.every(s=>Number.isFinite(s[k]))?g.reduce((n,s)=>n+s[k],0):null;
    const points=sum('points'),goals=sum('goals'),sv=g[0].savePctg;
@@ -43,7 +48,7 @@ function bwCardHistory(root,p){
   const hi=goalie?100:Math.max(1,Math.ceil(Math.max(...values.map(x=>x.v))*2)/2),xx=i=>values.length===1?166:37+i*258/(values.length-1),yy=v=>124-v/hi*99;
   const path=k=>values.map((x,i)=>Number.isFinite(x[k])?xx(i)+','+yy(x[k]):null).every(Boolean)?'<polyline points="'+values.map((x,i)=>xx(i)+','+yy(x[k])).join(' ')+'" fill="none" stroke="'+(k==='v'?'#1760a9':'#559c98')+'" stroke-width="2.8"/>':'';
   root.innerHTML='<h3>Season trends</h3><p class="bwpc-caption">'+(goalie?'NHL save percentage':'NHL points and goals per game')+' · up to 5 regular seasons</p><svg class="bwpc-history-svg" viewBox="0 0 320 154" role="img" aria-label="Season performance trend">'+[0,0.25,0.5,0.75,1].map(f=>'<line x1="37" x2="295" y1="'+yy(hi*f)+'" y2="'+yy(hi*f)+'" stroke="#dce4ed"/><text x="32" y="'+(yy(hi*f)+3)+'" text-anchor="end" font-size="9" fill="#52657a">'+(goalie?Math.round(hi*f)+'%':(hi*f).toFixed(2))+'</text>').join('')+path('v')+(!goalie?path('v2'):'')+values.map((x,i)=>'<circle cx="'+xx(i)+'" cy="'+yy(x.v)+'" r="3" fill="#1760a9"/>'+(!goalie&&Number.isFinite(x.v2)?'<circle cx="'+xx(i)+'" cy="'+yy(x.v2)+'" r="3" fill="#559c98"/>':'')+'<text x="'+xx(i)+'" y="143" text-anchor="middle" font-size="9" fill="#52657a">'+esc(x.label)+'</text>').join('')+'</svg><table class="bwpc-history-table"><thead><tr><th>Season</th><th>GP</th><th>'+(goalie?'SV%':'P/GP')+'</th>'+(!goalie?'<th>G/GP</th>':'')+'</tr></thead><tbody>'+values.map(x=>'<tr><td>'+esc(x.label)+'</td><td>'+x.gp+'</td><td>'+x.v.toFixed(goalie?1:2)+(goalie?'%':'')+'</td>'+(!goalie?'<td>'+(Number.isFinite(x.v2)?x.v2.toFixed(2):'—')+'</td>':'')+'</tr>').join('')+'</tbody></table><p class="bwpc-caption">Blue: '+(goalie?'SV%':'P/GP · Teal: G/GP')+' · <a href="https://www.nhl.com/player/'+id+'" target="_blank" rel="noopener">Official NHL</a>. Current season may be partial.</p>';
- }).catch(unavailable).finally(()=>clearTimeout(timer));
+ }).catch(unavailable);
 }
 
 
