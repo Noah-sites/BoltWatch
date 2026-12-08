@@ -109,6 +109,8 @@ def build(raw, shots=None):
         gp = all_["games_played"] or 0
         pair = shots.get(pid) if shots is not None else None
         total = ev["I_F_unblockedShotAttempts"]
+        if pid in ("8477404", "8474151", "8476878"):
+            print("SHOT RECONCILIATION", pid, "5v5 seconds", ev["icetime"], "summary attempts", total, "event non-rush/rush", pair, "teams", sorted({r["team"] for r in situations["5on5"]}))
         # Reject different snapshot dates or incomplete samples rather than silently bias rates.
         pair = pair if pair is not None and total is not None and abs(sum(pair)-total) <= 1 else None
         if pair is not None:
