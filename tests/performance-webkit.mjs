@@ -147,6 +147,23 @@ try {
  await page.locator('#news-list .news-story').first().waitFor();
  await page.locator('[data-filter="official"]').click();
  assert.equal(await page.locator('#news-list .news-story:not(:has(.news-tag.official))').count(),0,'News category filter');
+ await go('compare.html');
+ await page.locator('#cmp-results').waitFor({state:'visible'});
+ assert.equal(await page.locator('#cmp-a').inputValue(),'8479542','Default comparison Hagel');
+ assert.equal(await page.locator('#cmp-b').inputValue(),'8477404','Default comparison Guentzel');
+ assert.equal(await page.locator('#cmp-radar [data-cmp-series]').count(),2,'Two complete radar series');
+ assert.ok((await page.locator('#cmp-advanced').textContent()).includes(mp.players['8479542'].goals.rank+'%'),'Published percentile shown');
+ await page.locator('#cmp-swap').click();
+ assert.equal(await page.locator('#cmp-a').inputValue(),'8477404','Swap works');
+ await page.locator('#cmp-range').selectOption('5');
+ assert.match(await page.locator('#cmp-recent-note').textContent(),/5 games/);
+ await page.locator('[data-cmp-mode="goalies"]').click();
+ assert.equal(await page.locator('#cmp-a').inputValue(),'8476883','Goalie mode default');
+ assert.equal(await page.locator('#cmp-b').inputValue(),'8483710','Second goalie');
+ assert.equal(await page.locator('#cmp-radar [data-cmp-series]').count(),2,'Goalie radar');
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compare page fits phone viewport');
+ await page.setViewportSize(originalViewport);
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
 } finally {await browser.close()}
