@@ -9,6 +9,7 @@ on:
       - 'styles/*.css'
       - 'data/*.js'
       - 'tests/*.mjs'
+      - 'tests/*.py'
       - '.github/workflows/performance-webkit.yml'
 permissions:
   contents: read
@@ -29,6 +30,11 @@ jobs:
       - name: Check extracted JavaScript syntax
         run: |
           for f in scripts/*.js data/*.js tests/*.mjs; do node --check "$f" || exit 1; done
+      - name: Static integrity and loader regression tests
+        run: |
+          python3 scripts/build-roster-snapshot.py
+          python3 tests/audit-repo.py
+          node tests/data-loader.mjs
       - name: Test iPad-size WebKit rendering
         run: |
           python3 -m http.server 8765 > /tmp/boltwatch-server.log 2>&1 &

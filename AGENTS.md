@@ -12,7 +12,7 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Line combinations and NHL depth chart | lines.html (LINE SNAPSHOT markers), styles/lines.css |
 | Lightning injury report | index.html, between INJURY REPORT comment markers; styles/players.css |
 | Player tracker filters, sorting, roster rendering, portraits and shared state | scripts/players.js |
-| Player card analytics, percentiles, rating, microstats and card styling | scripts/player-analytics.js |
+| Player card analytics, percentiles, rating, microstats and card styling | scripts/player-analytics.js; styles/player-card.css |
 | Career stats, history charts and season summaries | scripts/player-career.js |
 | Player profile dialog, tabs and opening cards | scripts/player-profile.js |
 | Roster events, settings, CSV and live feed refresh | scripts/player-runtime.js |
@@ -24,13 +24,13 @@ Read only the relevant file(s) for the user's request, not all HTML pages. Fetch
 | Prospect photos and attribution | data/scouting-photos.js |
 | NHL player / standings / schedule collector | scripts/update_nhl.py, .github/workflows/update-nhl.yml |
 | AHL and ECHL collectors | scripts/update_affiliates.py, .github/workflows/update-affiliates.yml |
-| Shared browser feed loader, polling | scripts/nhl-feed.js |
+| Shared browser feed loader, polling | scripts/data-loader.js, scripts/nhl-feed.js |
 | Live NHL data | data/nhl.json (collector-owned) |
 | Live affiliate data | data/affiliates.json (collector-owned) |
 | Curated international/college/junior/basic/advanced stats, transactions and saved fallback | index.html data declarations and static markup (compatibility contract below) |
 
 ## Player script load order
-Classic scripts intentionally share the browser global lexical environment. Load `players.js`, `player-analytics.js`, `player-career.js`, `player-profile.js`, then `player-runtime.js`, in order after the inline snapshots and performance library. Only runtime initializes the roster and polling. `bwFetchPlayerData` is local-first with raw GitHub fallback; feeds retain independent validation, cache and stale-data behavior.
+Classic scripts intentionally share the browser global lexical environment. Load `players.js`, `player-analytics.js`, `player-career.js`, `player-profile.js`, then `player-runtime.js`, in order after the inline snapshots and performance library. Only runtime initializes the roster and polling. `bwFetchPlayerData` delegates to `BoltWatchData`, raw GitHub first with local fallback; feeds retain independent validation, cache and stale-data behavior.
 
 ## Page-specific presentation files
 - Homepage dashboard logic: `scripts/home.js`; dashboard and sticky navigation styling: `styles/home.css`. Keep the small early routing script and the canonical snapshot declarations inline in `index.html` for compatibility. The no-JS fallback markup remains there too.
@@ -40,11 +40,11 @@ Classic scripts intentionally share the browser global lexical environment. Load
 - Page-specific styles load in the original cascade order; classic scripts load in their original document order. Keep paths relative to the repository site root.
 
 ## Data and compatibility
-- Line combinations use dated, sourced editorial snapshots in lines.html. Verify current transactions and projected even-strength lines, PP/PK and goalies separately; label historical units and unconfirmed starters. Use IR, O and DtD only with reporting support, and update the injury report in index.html consistently. Do not label past-game deployments as confirmed future lines. Preserve Home, Roster Stats, Standings & Schedule, Line Combos and Scouting navigation on all four HTML pages. The homepage is index.html; roster is index.html#roster (same file, preserving parser compatibility). Keep data freshness indicators at the bottom, including the line snapshot date inside the LINE SNAPSHOT markers.
+- Line combinations use dated, sourced editorial snapshots in lines.html. Verify current transactions and projected even-strength lines, PP/PK and goalies separately; label historical units and unconfirmed starters. Use IR, O and DtD only with reporting support, and update the injury report in index.html consistently. Do not label past-game deployments as confirmed future lines. Preserve Home, Roster Stats, Standings & Schedule, Line Combos and Scouting navigation on all ten HTML pages. The homepage is index.html; roster is index.html#roster (same file, preserving parser compatibility). Keep data freshness indicators at the bottom, including the line snapshot date inside the LINE SNAPSHOT markers.
 - Injury report is a manually sourced, dated snapshot. Verify current team/NHL injury and roster reports, distinguish official IR from expected absence and pending availability, update count/date/source links together. Never infer an IR transaction or return date. Keep native details/summary so it works without JS. scripts/players.js derives badges from the injury report; synchronize pre-rendered roster, native leader and sidebar badges in index.html whenever injury statuses change.
 - Keep INITIAL, SOURCES, ADVANCED_SNAPSHOT, ADVANCED_SOURCES, POSSESSION_SNAPSHOT, POSSESSION_SOURCE, ADVANCED_SUPPLEMENT and SUPPLEMENT_SOURCES in index.html as single-line classic JS const declarations. JSON declarations must remain valid JSON, exactly `const NAME=...;\n`. The daily BoltWatch task and scouting refresh parse these declarations. Do not move or duplicate them unless migrating every consumer and automation together.
 - index.html contains a large serverless CSS/HTML fallback table for browsers without JavaScript. Preserve it and update its matching rows when changing saved basic stats. The corresponding live player UI lives in scripts/players.js; styling and fallback rules are in styles/players.css.
-- scouting.html has a bundled JSON fallback (script id="fallback") for network failures; scripts/scouting.js loads the newest declarations from index.html, then overlays live feeds. Keep the fallback schema compatible; refresh it when making a substantial snapshot change.
+- scouting.html has a bundled JSON fallback (script id="fallback") for network failures; scripts/scouting.js prefers data/roster-snapshot.json, with index.html parsing retained as fallback, then overlays live feeds. Keep the fallback schema compatible; refresh it when making a substantial snapshot change.
 - Do not auto-rank all affiliates. Scouting is an editorial shortlist; data/scouting-rankings.js is the source of truth. Keep the rank/photo names matched to INITIAL. Rank/tier changes are deliberate, not driven by raw points.
 - data/scouting-photos.js maps exact player names to [image URL, credit URL, credit label, crop mode]. Use real verified player photos, with attribution and initial fallback; no guessed URLs.
 - Missing is null, not zero. Preserve per-metric sample/source/date and five-on-five scope. Do not use unrelated league stats or silently mix samples.
@@ -54,7 +54,7 @@ Classic scripts intentionally share the browser global lexical environment. Load
 
 ## Validation checklist
 1. Check syntax of affected JS files (node --check path); if editing Python run python3 -m py_compile.
-2. Check links and load order: players data declarations before scripts/players.js; scouting fallback, feed loader, rankings, photos, then scripts/scouting.js.
+2. Check links and load order: players data declarations before scripts/players.js; scouting fallback, shared data loader, feed loader, rankings, photos, then scripts/scouting.js.
 3. Validate JSON data and missing-value semantics. Confirm ranks are unique and photos match names.
 4. For feed edits inspect published JSON and per-feed logs, not merely a green Actions run.
 5. Verify the actual page where possible; explicitly report if live browser testing or deployment remains unverified.
@@ -83,3 +83,10 @@ This is a navigation guide, not instructions to run unrelated edits.
 
 ## Shared data loader
 - `scripts/data-loader.js` must load before the feed and analytics consumers. It validates responses per consumer, coalesces in-flight requests, uses short live-feed caches and longer caches for slow-changing data. Explicit NHL refresh bypasses the cache; failed requests never overwrite last good data.
+
+## Additional feature map
+- Compare: `compare.html`, `scripts/compare.js`, `styles/compare.css`.
+- Trends: `scripts/trends.js`, `styles/trends.css`, `data/game-logs.json`, `data/ovr-history.json`.
+- Shot Maps: `shot-maps.html`, `scripts/shot-maps.js`, `styles/shot-maps.css`, `scripts/build-shot-maps.py`, `data/shot-maps.json`.
+- Predictions: `predictions.html`, `scripts/predictions.js`, `styles/predictions.css`, `scripts/build-predictions.py`, `data/predictions.json`. Preserve locked pregame forecasts. Experimental models remain separate until validated.
+- `tests/audit-repo.py` verifies local references, unique static IDs, navigation, script order, manifests, and snapshot/forecast integrity. `tests/data-loader.mjs` validates cache behavior and failure recovery. Keep the browser regression and contrast audits as well.

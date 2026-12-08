@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const source=fs.readFileSync('scripts/data-loader.js','utf8');
+let requests=[],fail=false,localOnly=false,revision=1;
+const context={window:{},AbortController,setTimeout,clearTimeout,fetch:async url=>{
+ requests.push(url);
+ if(fail||localOnly&&url.startsWith('https:'))return {ok:false};
+ return {ok:true,json:async()=>({schema:1,revision})};
+}};
+vm.runInNewContext(source,context);
+const load=context.window.BoltWatchData.load;
+const valid=j=>j?.schema===1;
+const pair=await Promise.all([load('nhl.json',valid),load('nhl.json',valid)]);
+assert.equal(requests.length,1,'Concurrent requests coalesced');
+assert.equal(pair[0],pair[1],'Same validated snapshot');
+await load('nhl.json',valid);
+assert.equal(requests.length,1,'Cache hit');
+revision=2;
+assert.equal((await load('nhl.json',valid,{force:true})).revision,2,'Manual refresh bypasses cache');
+assert.equal(requests.length,2);
+fail=true;
+assert.equal(await load('nhl.json',valid,{force:true}),null,'Failed refresh reported');
+assert.equal((await load('nhl.json',valid)).revision,2,'Failure does not replace cached snapshot');
+fail=false;localOnly=true;
+assert.equal((await load('game-logs.json',valid)).revision,2,'Local fallback');
+assert.ok(requests.at(-1).startsWith('data/'));
+assert.equal(await load('game-logs.json',()=>false,{force:true}),null,'Invalid payload rejected');
+assert.equal(await load('../bad.json',valid),null,'Reject invalid file paths');
+console.log('DATA LOADER PASS: coalescing, caching, force refresh, local fallback, rejection and failure preservation.');
