@@ -3,39 +3,52 @@ Historical goalie estimates use only earlier-date appearances, never the goalie
 who actually starts the target game. MoneyPuck goalie data is not republished.
 """
 import importlib.util
-import csv, io, json, math, urllib.request
+import csv, io, json, math, urllib.request, zipfile
 from collections import defaultdict
 from pathlib import Path
 spec=importlib.util.spec_from_file_location("bwbase",Path(__file__).with_name("build-predictions.py"))
 base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
-GOALIE_URL="https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_goalies.csv"
+GOALIE_URL="https://moneypuck.com/moneypuck/playerData/shots/shots_{}.zip"
 OUT=Path("data/prediction-experiments.json")
-VERSION="elo-goalie-v1"
+VERSION="elo-goalie-shot-v1"
 
-def goalie_data():
-    req=urllib.request.Request(GOALIE_URL,headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
+def goalie_data(years=(2023,2024,2025,2026)):
     rows=defaultdict(list)
-    with urllib.request.urlopen(req,timeout=120) as response:
-        reader=csv.DictReader(io.TextIOWrapper(response,encoding="utf-8-sig"))
-        fields=set(reader.fieldnames or [])
-        needed={"season","gameId","playerId","name","team","situation","icetime","xGoals","goals"}
-        print("GOALIE FIELDS",sorted(fields))
-        if not needed<=fields:raise ValueError("Missing goalie fields "+str(needed-fields))
-        seen=set()
-        for r in reader:
-            if r["season"] not in {"2023","2024","2025","2026"} or r["situation"]!="all":continue
-            try:
-                gid=int(r["gameId"]);y=int(r["season"])
-                if gid<100000:gid=y*1000000+gid
-                if str(gid)[4:6]!="02":continue
-                pid=int(r["playerId"]);toi=float(r["icetime"]);xg=float(r["xGoals"]);ga=float(r["goals"])
-                if not (pid>8000000 and 0<toi<=3900 and 0<=xg<=20 and 0<=ga<=20):continue
-                key=(gid,r["team"],pid)
-                if key in seen:continue
-                seen.add(key);rows[gid].append((r["team"],pid,r["name"],toi,xg-ga))
-            except (ValueError,TypeError):continue
-    print("GOALIE GAMES",len(rows))
-    if len(rows)<3000:raise ValueError("Insufficient goalie history")
+    for y in years:
+        req=urllib.request.Request(GOALIE_URL.format(y),headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
+        with urllib.request.urlopen(req,timeout=120) as response:
+            archive=response.read(100_000_000)
+        agg={}
+        with zipfile.ZipFile(io.BytesIO(archive)) as z:
+            entries=[i for i in z.infolist() if i.filename.lower().endswith(".csv") and i.file_size<350_000_000]
+            if len(entries)!=1:raise ValueError("Unexpected shot archive")
+            with z.open(entries[0]) as raw:
+                reader=csv.DictReader(io.TextIOWrapper(raw,encoding="utf-8-sig"))
+                needed={"game_id","homeTeamCode","awayTeamCode","teamCode","goalieIdForShot","goalieNameForShot","xGoal","event","isPlayoffGame","period","shotOnEmptyNet"}
+                if not needed<=set(reader.fieldnames or []):raise ValueError("Missing goalie shot fields "+str(needed-set(reader.fieldnames or [])))
+                seen=set()
+                for r in reader:
+                    if r["isPlayoffGame"]!="0" or r["shotOnEmptyNet"]!="0" or r["event"] not in ("SHOT","MISS","GOAL"):continue
+                    try:
+                        if int(r["period"]) not in (1,2,3,4):continue
+                        gid=int(r["game_id"]);pid=int(float(r["goalieIdForShot"]));xg=float(r["xGoal"])
+                        if gid<100000:gid=y*1000000+gid
+                        if pid<8000000 or not 0<=xg<=1 or str(gid)[4:6]!="02":continue
+                        home,away,shoot=r["homeTeamCode"],r["awayTeamCode"],r["teamCode"]
+                        if shoot not in (home,away):continue
+                        defending=away if shoot==home else home
+                        sid=r.get("shotID") or r.get("id")
+                        if sid:
+                            key=(gid,sid)
+                            if key in seen:continue
+                            seen.add(key)
+                        key=(gid,defending,pid)
+                        v=agg.setdefault(key,[r["goalieNameForShot"],0,0.])
+                        v[1]+=1;v[2]+=xg-int(r["event"]=="GOAL")
+                    except (ValueError,TypeError):continue
+        for (gid,t,pid),(name,count,gsa) in agg.items():rows[gid].append((t,pid,name,count,gsa))
+        print("GOALIE SHOT GAMES",y,len({g for g,t,p in agg}))
+    if len(rows)<100*len(years):raise ValueError("Insufficient goalie history")
     return rows
 
 def fresh():
@@ -46,16 +59,16 @@ def goalie_profile(state,team):
     last=state["usage"][team][-8:]
     weights=defaultdict(float)
     for i,group in enumerate(last):
-        for pid,toi in group:weights[pid]+=(.8**(len(last)-1-i))*toi
+        for pid,count in group:weights[pid]+=(.8**(len(last)-1-i))*count
     if not weights:return 0.0,[]
     total=sum(weights.values());out=[]
     for pid,weight in sorted(weights.items(),key=lambda kv:-kv[1]):
         appearances=state["gstats"][pid][-25:]
-        seconds=sum(s for s,v in appearances);gsa=sum(v for s,v in appearances)
-        # 600 minutes of neutral prior protects against tiny samples.
-        rate=3600*gsa/(seconds+36000)
-        out.append({"id":pid,"name":state["names"].get(pid,str(pid)),"share":weight/total,"gsax60":rate,"minutes":seconds/60})
-    return sum(r["share"]*r["gsax60"] for r in out),out
+        attempts=sum(s for s,v in appearances);gsa=sum(v for s,v in appearances)
+        # 300 unblocked attempts of neutral prior protects against tiny samples.
+        rate=100*gsa/(attempts+300)
+        out.append({"id":pid,"name":state["names"].get(pid,str(pid)),"share":weight/total,"gsax100":rate,"attempts":attempts})
+    return sum(r["share"]*r["gsax100"] for r in out),out
 
 def features(state,g):
     h,a=g["home"],g["away"]
@@ -131,7 +144,7 @@ def run(mp,goalies,current=None):
     choice=min(candidates,key=lambda n:candidates[n]["validation"]["brier"])
     c=candidates[choice]
     if choice!="V1" and not (c["heldout"]["brier"]<baseline["heldout"]["brier"] and c["currentRetrospective"]["brier"]<=baseline["currentRetrospective"]["brier"]):choice="V1"
-    result={"version":VERSION,"selected":choice,"candidates":candidates,"selectionSeason":2024,"comparisonSeason":2025,"currentSeason":2026,"trainGames":len(seasons[2023])+len(seasons[2024]),"goalieMethod":"Recency-weighted mixture of prior eight team games; shrunk GSAx per 60 from prior 25 appearances. Not a confirmed starter."}
+    result={"version":VERSION,"selected":choice,"candidates":candidates,"selectionSeason":2024,"comparisonSeason":2025,"currentSeason":2026,"trainGames":len(seasons[2023])+len(seasons[2024]),"goalieMethod":"Recency-weighted mixture of prior eight team games; shrunk GSAx per 100 unblocked attempts from prior 25 appearances. Not a confirmed starter."}
     base.atomic(OUT,result)
     print("SELECTED",choice)
     return result
