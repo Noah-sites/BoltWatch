@@ -46,11 +46,8 @@ try {
   await burst.waitFor();
   assert.equal(await burst.locator('dd').textContent(),edge.players['8476453'].metrics.speedBursts.rank+'%','EDGE speed-burst percentile');
  }
- if(mp.players['8476453']?.microRush){
-  const rush=page.locator('#bwpc-panel-micro .bwpc-micro-row').filter({has:page.getByText('Rush unblocked attempts',{exact:true})});
-  await rush.waitFor();
-  assert.equal(await rush.locator('dd').textContent(),mp.players['8476453'].microRush.rank+'%','Matched rush percentile');
- }
+ assert.equal(await page.getByText('Rush unblocked attempts',{exact:true}).count(),0,'Unreliable rush classification is not displayed');
+ assert.equal(await page.getByText('Non-rush unblocked attempts',{exact:true}).count(),0,'Unreliable non-rush classification is not displayed');
 
  assert.match(await page.locator('#detail .bwpc-ovr strong').textContent(),/^\d{2}$/,'Skater overall present');
  await page.locator('[data-card-tab="career"]').click();
