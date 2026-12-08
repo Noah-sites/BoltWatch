@@ -210,19 +210,33 @@ function bwCardMicroMarkup(p,l,doc=null){
 /* BoltWatch OVR: manually calibrated 2026–27 season-performance snapshot, Dec 7, 2026. */
 const BWPC_SEASON_RATINGS=Object.freeze({"Brandon Hagel":93,"Nikita Kucherov":93,"Jake Guentzel":91,"Anthony Cirelli":88,"John Carlson":88,"Erik Cernak":86,"Brayden Point":88,"Charle-Edouard D'Astous":83,"Andrei Vasilevskiy":85,"Ryan McDonagh":85,"J.J. Moser":84,"Victor Hedman":83,"Pontus Holmberg":81,"Ilya Mikheyev":82,"Gage Goncalves":78,"Max Crozier":81,"Zemgus Girgensons":79,"Conor Geekie":79,"Yanni Gourde":79,"Sam O'Reilly":78,"Dominic James":77,"Emil Lilleberg":76,"Jeffrey Viel":75,"Scott Sabourin":74,"Dennis Hildeby":73});
 const BWPC_PROVISIONAL_RATINGS=new Set(["Yanni Gourde","Sam O'Reilly","Dominic James","Emil Lilleberg","Scott Sabourin"]);
-function bwCardOverall(p,l,doc){
+function bwCardOverallRecord(p,l,doc){
  if(l?.league!=='NHL')return null;
- return Object.prototype.hasOwnProperty.call(BWPC_SEASON_RATINGS,p.name)?BWPC_SEASON_RATINGS[p.name]:null;
+ const id=Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0);
+ const row=doc?.overallModel==='season-performance-v1'&&doc?.overalls?.[id];
+ const position=p.pos==='G'?'G':p.pos==='D'?'D':'F';
+ if(row&&row.position===position&&Number.isInteger(row.rating)&&row.rating>=70&&row.rating<=95&&Number.isInteger(row.percentile)&&row.percentile>=0&&row.percentile<=100&&Number.isInteger(row.n)&&row.n>=(position==='G'?25:50)&&Number.isFinite(row.minutes)&&row.minutes>=(position==='G'?300:200)){
+  return {rating:row.rating,provisional:row.provisional===true,automatic:true,percentile:row.percentile,n:row.n,minutes:row.minutes,date:String(doc.fetched||'').slice(0,10)};
+ }
+ if(Object.prototype.hasOwnProperty.call(BWPC_SEASON_RATINGS,p.name))return {rating:BWPC_SEASON_RATINGS[p.name],provisional:BWPC_PROVISIONAL_RATINGS.has(p.name),automatic:false,date:'2026-12-07'};
+ return null;
 }
+function bwCardOverall(p,l,doc){return bwCardOverallRecord(p,l,doc)?.rating??null}
 function bwCardOverallMarkup(p,l,doc){
  if(l?.league!=='NHL')return '<div class="bwpc-no-rating"></div>';
- const ovr=bwCardOverall(p,l,doc);
- const provisional=BWPC_PROVISIONAL_RATINGS.has(p.name);
- const tip=ovr===null?'Not rated: insufficient NHL playing time or not yet assessed.':'BoltWatch OVR: manually calibrated current-season performance, Dec 7, 2026; not an official EA rating.'+(provisional?' Provisional: limited sample.':'');
- return '<div class="bwpc-rating bwpc-ovr '+(ovr===null?'neutral':ovr>=90?'elite':ovr>=80?'high':'middle')+'" title="'+esc(tip)+'"><small>OVR</small><strong>'+(ovr===null?'—':ovr)+'</strong><span>'+(provisional?'PROVISIONAL':'BOLT RATING')+'</span></div>';
+ const r=bwCardOverallRecord(p,l,doc),ovr=r?.rating??null;
+ const tip=!r?'Not rated: insufficient qualifying NHL playing time.':r.automatic?'BoltWatch season performance model · '+r.percentile+'th positional percentile · '+r.n+' NHL peers · '+r.minutes.toFixed(1)+' '+(p.pos==='G'?'total':'5v5')+' minutes · data '+r.date+' · not an EA rating.':'Previously reviewed manual rating, '+r.date+' · automatic rating unavailable.';
+ const label=!r?'UNRATED':r.provisional?'PROVISIONAL':r.automatic?'BOLT RATING':'REVIEWED';
+ return '<div class="bwpc-rating bwpc-ovr '+(ovr===null?'neutral':ovr>=90?'elite':ovr>=80?'high':'middle')+'" data-rating-source="'+(!r?'none':r.automatic?'automatic':'reviewed')+'" title="'+esc(tip+(r?.provisional?' Limited sample.':''))+'"><small>OVR</small><strong>'+(ovr===null?'—':ovr)+'</strong><span>'+label+'</span></div>';
 }
-// The reviewed ratings are a dated snapshot; automatic percentile refreshes do not overwrite them.
-function bwCardHydrateOverall(d,p,l){}
+function bwCardHydrateOverall(d,p,l){
+ if(l?.league!=='NHL')return;
+ bwCardLeagueLoad().then(doc=>{
+  if(!d.isConnected||d.querySelector('.bwpc-identity h2')?.firstChild?.textContent!==p.name)return;
+  const node=d.querySelector('.bwpc-ovr');
+  if(node)node.outerHTML=bwCardOverallMarkup(p,l,doc);
+ }).catch(()=>{});
+}
 
 function bwCardMarkup(p,l){
  const goalie=p.pos==='G', useful=bwCardHasAnalytics(p,l,bwCardLeagueData?.doc,bwCardDeploymentData?.doc);
