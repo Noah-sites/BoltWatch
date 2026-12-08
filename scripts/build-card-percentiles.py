@@ -212,6 +212,43 @@ def build_goalies(raw):
                  for k,v in vals.items() if v is not None and len(pools[k]) >= 5} for pid,vals in values.items()}
     return ranked, overall_ranks(ranked,{pid:"G" for pid in ranked},minutes)
 
+def record_ovr_history(doc, previous_path):
+    """Archive observed model ratings for Tampa Bay NHL players, one snapshot per ET day."""
+    from zoneinfo import ZoneInfo
+    path = Path("data/ovr-history.json")
+    roster = json.loads(Path("data/nhl.json").read_text())
+    ids = {str(p["id"]) for p in roster["players"]["data"] if type(p.get("id")) is int}
+    if not ids:
+        raise ValueError("No verified Tampa Bay NHL IDs for history")
+    model = doc["overallModel"]
+    history = {"schema":1,"season":doc["season"],"model":model,"days":[]}
+    if path.exists():
+        history = json.loads(path.read_text())
+        if history.get("schema") != 1 or history.get("season") != doc["season"] or history.get("model") != model or not isinstance(history.get("days"),list):
+            raise ValueError("Rating history schema/model changed; preserving history")
+    days = {d["date"]:d for d in history["days"]}
+    snapshots = []
+    if not days and previous_path.exists():
+        snapshots.append(json.loads(previous_path.read_text()))
+    snapshots.append(doc)
+    for snapshot in snapshots:
+        if snapshot.get("overallModel") != model or snapshot.get("season") != doc["season"]:
+            continue
+        stamp = datetime.fromisoformat(snapshot["fetched"])
+        day = stamp.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        ratings = {pid:r["rating"] for pid,r in snapshot.get("overalls",{}).items()
+                   if pid in ids and type(r.get("rating")) is int and 70 <= r["rating"] <= 95}
+        if not ratings:
+            continue
+        item = {"date":day,"fetched":snapshot["fetched"],"ratings":ratings}
+        if day not in days or datetime.fromisoformat(days[day]["fetched"]) <= stamp:
+            days[day] = item
+    history["days"] = [days[k] for k in sorted(days)][-366:]
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(history,separators=(",",":"),allow_nan=False)+"\n")
+    tmp.replace(path)
+    print("Saved",len(history["days"]),"observed daily OVR snapshots")
+
 def main():
     req = urllib.request.Request(URL, headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
     with urllib.request.urlopen(req, timeout=45) as response:
@@ -232,6 +269,7 @@ def main():
         print("::warning::Goalie data unavailable:", exc)
     path = Path("data/card-percentiles.json")
     path.parent.mkdir(exist_ok=True)
+    record_ovr_history(doc, path)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False) + "\n")
     tmp.replace(path)
