@@ -50,6 +50,11 @@ try {
  assert.equal(await page.getByText('Non-rush unblocked attempts',{exact:true}).count(),0,'Unreliable non-rush classification is not displayed');
 
  assert.match(await page.locator('#detail .bwpc-ovr strong').textContent(),/^\d{2}$/,'Skater overall present');
+ if(mp.overallModel==='season-performance-v1'&&mp.overalls?.['8476453']){
+  const auto=page.locator('#detail .bwpc-ovr[data-rating-source="automatic"] strong');
+  await auto.waitFor();
+  assert.equal(await auto.textContent(),String(mp.overalls['8476453'].rating),'Published automatic overall');
+ }
  await page.locator('[data-card-tab="career"]').click();
  await page.locator('#detail .bwcareer-table').waitFor();
  await page.locator('[data-career-type="3"]').click();
@@ -105,6 +110,11 @@ try {
  }
 
  assert.match(await page.locator('#detail .bwpc-ovr strong').textContent(),/^\d{2}$/,'Goalie overall present');
+ if(mp.overallModel==='season-performance-v1'&&mp.overalls?.['8476883']){
+  const auto=page.locator('#detail .bwpc-ovr[data-rating-source="automatic"] strong');
+  await auto.waitFor();
+  assert.equal(await auto.textContent(),String(mp.overalls['8476883'].rating),'Published automatic overall');
+ }
  await page.locator('[data-card-tab="trends"]').click();
  await panel.locator('.perf-game').first().waitFor({timeout:30000});
  await panel.locator('[data-perf-metric="savePctg"]').click();
