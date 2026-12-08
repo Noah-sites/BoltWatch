@@ -240,5 +240,3 @@ function bwCardMarkup(p,l){
 }
 function advValueSafe(p,l,k){return l?advFormat(k,advValue(p,l,k)):'—'}
 // Player card styles are loaded by index.html.
-function bwCardStyles(){}
-

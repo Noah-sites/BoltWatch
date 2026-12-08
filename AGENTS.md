@@ -80,3 +80,6 @@ This is a navigation guide, not instructions to run unrelated edits.
 
 ## Portrait optimization
 - `scripts/optimize-portraits.py` consolidates only exact duplicate headshots and converts only manifest-addressed hashed PNGs to pixel-identical lossless WebP. It protects explicit paths, named NHL PNGs, curated crops and all source cutouts. The portrait workflow runs it after generation. Never delete a unique original cutout or change framing during optimization.
+
+## Shared data loader
+- `scripts/data-loader.js` must load before the feed and analytics consumers. It validates responses per consumer, coalesces in-flight requests, uses short live-feed caches and longer caches for slow-changing data. Explicit NHL refresh bypasses the cache; failed requests never overwrite last good data.
