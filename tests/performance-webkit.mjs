@@ -184,8 +184,8 @@ try {
  await page.setViewportSize(originalViewport);
  await go('shot-maps.html');
  await page.locator('#sm-results').waitFor({state:'visible'});
- const shots=JSON.parse(fs.readFileSync('data/shot-maps.json','utf8'));
- const teamShots=shots.shots.filter(r=>r[1]);
+ const shotDoc=JSON.parse(fs.readFileSync('data/shot-maps.json','utf8'));
+ const teamShots=shotDoc.shots.filter(r=>r[1]);
  assert.equal(await page.locator('#sm-count').textContent(),String(teamShots.length),'Team shot count');
  assert.equal(await page.locator('#sm-rink circle[data-shot]').count(),teamShots.length,'Every team shot plotted');
  await page.locator('#sm-player').selectOption('8476453');
@@ -200,12 +200,12 @@ try {
  await page.locator('#sm-outcome').selectOption('');
  await page.locator('[data-sm-mode="goalie"]').click();
  await page.locator('#sm-player').selectOption('8476883');
- const goalieShots=shots.shots.filter(r=>!r[1]&&r[3]===8476883&&!r[11]&&r[7]!=='MISS');
+ const goalieShots=shotDoc.shots.filter(r=>!r[1]&&r[3]===8476883&&!r[11]&&r[7]!=='MISS');
  assert.equal(await page.locator('#sm-count').textContent(),String(goalieShots.length),'Goalie on-net shot filter');
  await page.locator('[data-sm-mode="defense"]').click();
- assert.equal(await page.locator('#sm-count').textContent(),String(shots.shots.filter(r=>!r[1]).length),'Team defense filter');
- await page.locator('#sm-game').selectOption(Object.keys(shots.games)[0]);
- assert.equal(await page.locator('#sm-count').textContent(),String(shots.shots.filter(r=>!r[1]&&r[0]===Number(Object.keys(shots.games)[0])).length),'Game filter');
+ assert.equal(await page.locator('#sm-count').textContent(),String(shotDoc.shots.filter(r=>!r[1]).length),'Team defense filter');
+ await page.locator('#sm-game').selectOption(Object.keys(shotDoc.games)[0]);
+ assert.equal(await page.locator('#sm-count').textContent(),String(shotDoc.shots.filter(r=>!r[1]&&r[0]===Number(Object.keys(shotDoc.games)[0])).length),'Game filter');
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Shot maps fit phone viewport');
  await page.setViewportSize(originalViewport);
