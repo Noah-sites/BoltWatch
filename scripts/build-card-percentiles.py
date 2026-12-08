@@ -51,6 +51,49 @@ def percentile(values, v, lower=False):
     tied = sum(x == v for x in values)
     return int(100 * (worse + (tied-1)/2) / (len(values)-1) + .5)
 
+# Current-season performance OVR. Positional league benchmarks, not EA ratings.
+OVR_WEIGHTS = {
+    "F": {"evOff":13,"evDef":18,"goals":10,"assists":13,"microXGoals":8,
+          "finishing":4,"penalties":5,"microSecondary":4,"allPoints":15,"roleTOI":10},
+    "D": {"evOff":12,"evDef":33,"goals":4,"assists":8,"allPoints":12,
+          "roleTOI":18,"penalties":8,"microGiveaways":5},
+    "G": {"gsax60":60,"sv":25,"hdgsax60":10,"evsv":5},
+}
+OVR_SCALE = ((0,68),(10,74),(25,78),(50,81),(75,85),(90,89),(95,91),(99,94),(100,96))
+
+def ovr_value(pct):
+    for (a,b),(c,d) in zip(OVR_SCALE, OVR_SCALE[1:]):
+        if pct <= c:
+            return int(b+(pct-a)/(c-a)*(d-b)+.5)
+    return OVR_SCALE[-1][1]
+
+def overall_ranks(rows, positions, minutes):
+    pools = defaultdict(list)
+    scores = {}
+    for pid,row in rows.items():
+        pos = positions[pid]
+        weights = OVR_WEIGHTS[pos]
+        required = ("gsax60","sv") if pos == "G" else ("evOff","evDef","allPoints","roleTOI")
+        if not all(k in row for k in required):
+            continue
+        coverage = sum(w for k,w in weights.items() if k in row)
+        if coverage < 90:
+            continue
+        # Missing optional ranks are neutral, not zero or silently reweighted.
+        score = sum(w*row.get(k,{}).get("rank",50) for k,w in weights.items())/100
+        scores[pid] = (pos,score)
+        pools[pos].append(score)
+    result = {}
+    for pid,(pos,score) in scores.items():
+        pool = pools[pos]
+        if len(pool) < (25 if pos == "G" else 50):
+            continue
+        pct = percentile(pool,score)
+        result[pid] = {"rating":ovr_value(pct),"percentile":pct,"n":len(pool),
+                       "position":pos,"minutes":round(minutes[pid],1),
+                       "provisional":minutes[pid] < (600 if pos == "G" else 300)}
+    return result
+
 def build(raw):
     reader = csv.DictReader(io.StringIO(raw))
     if not set(COLS).issubset(reader.fieldnames or []):
@@ -61,6 +104,7 @@ def build(raw):
             continue
         groups[row["playerId"]].append(row)
     metrics = {}
+    minutes = {}
     for pid, rows in groups.items():
         situations = defaultdict(list)
         for row in rows:
@@ -73,6 +117,8 @@ def build(raw):
         if pos not in ("C", "L", "R", "LW", "RW", "F", "D"):
             continue
         gp = all_["games_played"] or 0
+        minutes[pid] = ev["icetime"]/60
+        point_parts = [all_[k] for k in ("I_F_goals","I_F_primaryAssists","I_F_secondaryAssists")]
         metrics[pid] = ("D" if pos == "D" else "F", {
             "evOff": rate(ev, "OnIce_F_xGoals"),
             "evDef": rate(ev, "OnIce_A_xGoals"),
@@ -91,6 +137,8 @@ def build(raw):
             "microTakeaways": rate(ev, "I_F_takeaways"),
             "microGiveaways": rate(ev, "I_F_giveaways"),
             "penalties": differential(all_, "penaltiesDrawn", "penalties"),
+            "allPoints": sum(point_parts)/gp if gp and all(v is not None for v in point_parts) else None,
+            "roleTOI": all_["icetime"]/60/gp if gp and all_["icetime"] else None,
         })
     if len(metrics) < 200:
         raise ValueError("Insufficient eligible NHL skaters")
@@ -111,7 +159,8 @@ def build(raw):
                 ranked[k] = {"rank": rank, "v": round(v, 3), "n": len(pool)}
         if ranked:
             result[pid] = ranked
-    return result
+    overalls = overall_ranks(result,{pid:pos for pid,(pos,_) in metrics.items()},minutes)
+    return result, overalls
 
 GOALIE_URL = URL.replace("skaters.csv", "goalies.csv")
 GOALIE_COLS = ("icetime", "ongoal", "goals", "xGoals", "highDangerxGoals", "highDangerGoals")
@@ -139,12 +188,14 @@ def build_goalies(raw):
             return 100 * (1-r["goals"]/r["ongoal"])
         return None
     values = {}
+    minutes = {}
     for pid, rows in groups.items():
         all_ = combine([r for r in rows if r["situation"] == "all"])
         ev = combine([r for r in rows if r["situation"] == "5on5"])
         if not all_ or (all_["icetime"] or 0) < 18000 or save(all_) is None or all_["xGoals"] is None:
             continue
         t, g, x = all_["icetime"], all_["goals"], all_["xGoals"]
+        minutes[pid] = t/60
         hx, hg = all_["highDangerxGoals"], all_["highDangerGoals"]
         values[pid] = {"sv": save(all_), "gaa": 3600*g/t, "gsax": x-g,
                        "gsax60": 3600*(x-g)/t, "xga60": 3600*x/t,
@@ -157,20 +208,23 @@ def build_goalies(raw):
         for k,v in vals.items():
             if v is not None:
                 pools[k].append(v)
-    return {pid:{k:{"rank":percentile(pools[k],v,k in ("gaa","xga60")),"v":round(v,3),"n":len(pools[k])}
+    ranked = {pid:{k:{"rank":percentile(pools[k],v,k in ("gaa","xga60")),"v":round(v,3),"n":len(pools[k])}
                  for k,v in vals.items() if v is not None and len(pools[k]) >= 5} for pid,vals in values.items()}
+    return ranked, overall_ranks(ranked,{pid:"G" for pid in ranked},minutes)
 
 def main():
     req = urllib.request.Request(URL, headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
     with urllib.request.urlopen(req, timeout=45) as response:
         raw = response.read(12_000_000).decode("utf-8-sig")
-    players = build(raw)
+    players, overalls = build(raw)
     doc = {"schema": 1, "season": 20262027, "source": "MoneyPuck", "sourceUrl": URL,
-           "fetched": datetime.now(timezone.utc).isoformat(), "players": players}
+           "fetched": datetime.now(timezone.utc).isoformat(), "players": players,
+           "overallModel": "season-performance-v1", "overalls": overalls}
     try:
         req = urllib.request.Request(GOALIE_URL, headers={"User-Agent":"BoltWatch personal hockey analytics (public data download)"})
         with urllib.request.urlopen(req, timeout=45) as response:
-            goalies = build_goalies(response.read(2_000_000).decode("utf-8-sig"))
+            goalies, goalie_overalls = build_goalies(response.read(2_000_000).decode("utf-8-sig"))
+        doc["overalls"].update(goalie_overalls)
         doc["goalies"] = goalies
         doc["goalieSourceUrl"] = GOALIE_URL
         print("Published goalie percentiles for", len(goalies), "NHL goalies")
@@ -187,4 +241,6 @@ if __name__ == "__main__":
     assert percentile([1, 2, 3, 4, 5], 5) == 100
     assert percentile([1, 2, 3, 4, 5], 1, True) == 100
     assert percentile([1, 2, 3, 4, 5], 3) == 50
+    assert all(sum(w.values())==100 for w in OVR_WEIGHTS.values())
+    assert ovr_value(0)==68 and ovr_value(50)==81 and ovr_value(100)==96
     main()
