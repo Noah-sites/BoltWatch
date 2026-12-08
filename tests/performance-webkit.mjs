@@ -13,7 +13,7 @@ try {
  // Keep public data requests deterministic by using the checked-out snapshots.
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
-   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
+   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json','predictions.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
    return route.continue();
  });
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/index.html',route=>route.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8'),headers:{'access-control-allow-origin':'*'}}));
@@ -208,6 +208,24 @@ try {
  assert.equal(await page.locator('#sm-count').textContent(),String(shots.shots.filter(r=>!r[1]&&r[0]===Number(Object.keys(shots.games)[0])).length),'Game filter');
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Shot maps fit phone viewport');
+ await page.setViewportSize(originalViewport);
+ await go('predictions.html');
+ await page.locator('#pred-results').waitFor({state:'visible'});
+ const pred=JSON.parse(fs.readFileSync('data/predictions.json','utf8'));
+ assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(pred.upcoming[0].probability*100).toFixed(1)+'%','Published game forecast');
+ await page.locator('#pred-select').selectOption(String(pred.upcoming[1].id));
+ assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(pred.upcoming[1].probability*100).toFixed(1)+'%','Forecast game selector');
+ assert.equal(await page.locator('#pred-player-rows tr').count(),pred.players.length,'Player projection count');
+ await page.locator('#pred-sort').selectOption('goals');
+ const projectedGoals=await page.locator('#pred-player-rows tr td:nth-child(5)').allTextContents();
+ assert.ok(projectedGoals.every((v,i)=>i===0||Number(projectedGoals[i-1])>=Number(v)),'Projection sorting');
+ assert.equal(await page.locator('#pred-playoffs .pred-bar-row').count(),4,'Four season simulation probabilities');
+ assert.ok(pred.playoffs.cup<=pred.playoffs.final&&pred.playoffs.final<=pred.playoffs.playoffs,'Coherent nested probabilities');
+ assert.equal(await page.locator('#pred-archive tr').count(),Object.keys(pred.archive).length,'Archived predictions');
+ assert.ok(Object.values(pred.archive).every(r=>Date.parse(r.recorded)<Date.parse(r.start)),'All archived predictions precede puck drop');
+ assert.match(await page.locator('#pred-training').textContent(),/Home-team baseline/);
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Predictions fit phone viewport');
  await page.setViewportSize(originalViewport);
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
