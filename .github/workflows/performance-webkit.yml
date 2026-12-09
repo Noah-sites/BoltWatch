@@ -10,6 +10,8 @@ on:
       - 'data/*.js'
       - 'tests/*.mjs'
       - 'tests/*.py'
+      - 'data/franchise-history.json'
+      - 'data/history-*.json'
       - '.github/workflows/performance-webkit.yml'
 permissions:
   contents: read

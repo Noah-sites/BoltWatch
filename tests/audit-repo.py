@@ -65,6 +65,18 @@ def main():
     parse=lambda x:datetime.fromisoformat(x.replace("Z","+00:00"))
     check(all(parse(x["recorded"])<parse(x["start"]) and 0<=x["probability"]<=1 for x in pred["archive"].values()),"Invalid archived predictions")
     check(pred["playoffs"]["cup"]<=pred["playoffs"]["final"]<=pred["playoffs"]["playoffs"],"Inconsistent playoff probabilities")
+    archive=ROOT/"data/franchise-history.json"
+    if archive.exists():
+        history=json.loads(archive.read_text())
+        years=[s["year"] for s in history["seasons"]]
+        check(len(years)==len(set(years)) and 2004 not in years,"Invalid history season coverage")
+        for meta in history["seasons"]:
+            season=json.loads((ROOT/"data"/f"history-{meta['year']}.json").read_text())
+            check(season["summary"]==meta,"Historical summary mismatch")
+            reg=[g for g in season["games"] if g[2]==2]
+            check(len(reg)==meta["gp"] and sum(g[5]>g[6] for g in reg)==meta["w"],"Historical game count mismatch")
+            check(len({p["id"] for p in season["players"]})==len(season["players"]),"Duplicate historical player")
+            check(sum(p.get("w",0) for p in season["players"] if p["pos"]=="G")==meta["w"],"Historical goalie wins mismatch")
     print("STATIC AUDIT PASS: 10 pages, navigation, unique IDs, local assets, script order, portrait manifests, roster snapshot, shot and forecast integrity.")
 if __name__=="__main__":
     main()

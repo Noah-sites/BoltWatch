@@ -14,6 +14,7 @@ try {
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
    if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json','predictions.json','roster-snapshot.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
+   if(file==='franchise-history.json'||/^history-\d{4}\.json$/.test(file))return route.fulfill({status:fs.existsSync('data/'+file)?200:404,contentType:'application/json',body:fs.existsSync('data/'+file)?fs.readFileSync('data/'+file,'utf8'):'{}',headers:{'access-control-allow-origin':'*'}});
    return route.continue();
  });
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/index.html',route=>route.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8'),headers:{'access-control-allow-origin':'*'}}));
@@ -176,12 +177,20 @@ try {
  if(match)assert.ok((await page.locator('#scout-content').textContent()).includes((match.probability*100).toFixed(1)+'%'),'Scouting uses published forecast');
  await page.locator('#scout-close').click();
  assert.equal(await page.locator('#scout-report').isVisible(),false,'Scouting closes');
- await page.locator('#franchise-history summary').first().click();
  if(fs.existsSync('data/franchise-history.json')){
+  await page.locator('#franchise-history summary').first().click();
   await page.locator('#franchise-year').waitFor({timeout:30000});
   await page.locator('#franchise-season table').waitFor({timeout:30000});
   const archive=JSON.parse(fs.readFileSync('data/franchise-history.json','utf8'));
   assert.equal(await page.locator('#franchise-year option').count(),archive.seasons.length,'Verified historical seasons');
+  await page.locator('#franchise-year').selectOption(String(archive.seasons[0].year));
+  await page.locator('#franchise-season table').waitFor();
+  await page.locator('#franchise-mode').selectOption('games');
+  await page.waitForFunction(()=>document.querySelector('#franchise-season th')?.textContent==='Date');
+  const first=JSON.parse(fs.readFileSync('data/history-'+archive.seasons[0].year+'.json','utf8'));
+  assert.equal(await page.locator('#franchise-season tbody tr').count(),first.games.length,'Historical game results');
+  await page.locator('#franchise-mode').selectOption('goalies');
+  assert.equal(await page.locator('#franchise-season tbody tr').count(),first.players.filter(p=>p.pos==='G').length,'Historical goalies');
  }
  await go('lines.html');
  assert.ok(await page.locator('.line-player').count()>0,'Line combinations exist');

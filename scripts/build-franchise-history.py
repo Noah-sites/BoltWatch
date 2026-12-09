@@ -43,35 +43,115 @@ def normalize_roster(raw,gp):
     require(len(players)>=15 and any(p["pos"]=="G" for p in players),"Incomplete season roster")
     return players
 
-def stats_roster(code,gp,team_goals,team_wins):
-    # Use the official team-filtered regular-season report when club stats are incomplete.
+def reconciled(players,reg,w):
+    # NHL scoreboard counts a synthetic goal for a shootout winner.
+    goals=sum(g[5]-int(g[7]=="SO" and g[5]>g[6]) for g in reg)
+    require(sum(p.get("g",0) for p in players)==goals,"Player goals do not reconcile with completed games")
+    require(sum(p.get("w",0) for p in players if p["pos"]=="G")==w,"Goalie wins do not reconcile")
+    require(len({p["id"] for p in players})==len(players),"Duplicate historical player")
+
+def box_roster(reg,w):
+    """Use only Tampa's own side of each official final regular-season box score."""
+    def game_rows(g):
+        raw=get(BASE+"gamecenter/"+str(g[0])+"/boxscore")
+        side="homeTeam" if g[3] else "awayTeam"
+        other="awayTeam" if g[3] else "homeTeam"
+        require(raw.get("id")==g[0] and raw.get(side,{}).get("abbrev")=="TBL"
+                and raw[side].get("score")==g[5] and raw.get(other,{}).get("score")==g[6],
+                "Box score does not match official schedule")
+        groups=raw.get("playerByGameStats",{}).get(side,{})
+        rows=[];seen=set()
+        for group in ("forwards","defense","goalies"):
+            require(isinstance(groups.get(group),list),"Incomplete box score")
+            for p in groups[group]:
+                ident=p.get("playerId");n=name(p.get("name")).strip()
+                require(integer(ident) and ident not in seen,"Invalid box-score player ID")
+                seen.add(ident)
+                if group=="goalies":
+                    toi=p.get("toi")
+                    require(isinstance(toi,str) and ":" in toi,"Missing goalie ice time")
+                    minutes,seconds=map(int,toi.split(":"))
+                    require(minutes>=0 and 0<=seconds<60,"Invalid goalie ice time")
+                    duration=minutes*60+seconds
+                    if duration==0:continue
+                    row={"id":ident,"name":n,"pos":"G","gp":1,"w":int(p.get("decision")=="W"),"seconds":duration}
+                    sa,ga=p.get("shotsAgainst"),p.get("goalsAgainst")
+                    if integer(sa) and integer(ga) and ga<=sa:row.update(sa=sa,ga=ga)
+                    # A goalie goal is possible; the NHL boxscore may omit it.
+                else:
+                    goals,assists=p.get("goals"),p.get("assists")
+                    require(integer(goals) and integer(assists),"Missing box-score scoring totals")
+                    row={"id":ident,"name":n,"pos":p.get("position") or ("D" if group=="defense" else "F"),"gp":1,"g":goals,"a":assists}
+                rows.append(row)
+        require(len(rows)>=15 and any(p["pos"]=="G" for p in rows),"Incomplete participating roster")
+        expected=g[5]-int(g[7]=="SO" and g[5]>g[6])
+        require(sum(p.get("g",0) for p in rows)==expected,"Box-score goals do not reconcile")
+        require(sum(p.get("w",0) for p in rows)==int(g[5]>g[6]),"Box-score goalie decision does not reconcile")
+        return rows
+    totals={}
+    # Four parallel season jobs, each fetching games serially, keeps request concurrency bounded.
+    for g in reg:
+        for p in game_rows(g):
+            t=totals.setdefault(p["id"],{"id":p["id"],"pos":p["pos"],"gp":0,"g":0,"a":0,"w":0,"seconds":0,"sa":0,"ga":0,"goalieSamples":0})
+            require((t["pos"]=="G")==(p["pos"]=="G"),"Inconsistent position")
+            for k in ("gp","g","a","w","seconds","sa","ga"):t[k]+=p.get(k,0)
+            if "sa" in p:t["goalieSamples"]+=1
+    players=[]
+    for ident,t in totals.items():
+        # NHL box scores often use abbreviated names; use official player identity instead.
+        raw=get(BASE+"player/"+str(ident)+"/landing")
+        n=(name(raw.get("firstName"))+" "+name(raw.get("lastName"))).strip()
+        require(raw.get("playerId")==ident and n,"Historical player identity mismatch")
+        row={k:t[k] for k in ("id","pos","gp")};row["name"]=n
+        if t["pos"]=="G":
+            row["w"]=t["w"]
+            if t["goalieSamples"]==t["gp"]:
+                if t["sa"]:row["sv"]=(t["sa"]-t["ga"])/t["sa"]
+                if t["seconds"]:row["gaa"]=3600*t["ga"]/t["seconds"]
+        else:row.update(g=t["g"],a=t["a"])
+        players.append(row)
+    reconciled(players,reg,w)
+    return players
+
+def landing_roster(code,gp,reg,w,raw):
+    """Recover exact team stints from official player season histories."""
+    candidates={}
+    for group in ("skaters","goalies"):
+        for p in raw.get(group,[]):
+            ident=p.get("playerId")
+            if integer(ident):candidates[ident]=group
     query=urlencode({"limit":100,"start":0,"isAggregate":"false","isGame":"false","cayenneExp":"teamId=14 and gameTypeId=2 and seasonId="+str(code)})
-    players=[];seen=set()
-    for report,pos in (("skater","F"),("goalie","G")):
+    for report,group in (("skater","skaters"),("goalie","goalies")):
         doc=get("https://api.nhle.com/stats/rest/en/"+report+"/summary?"+query)
         rows=doc.get("data",[])
-        require(isinstance(rows,list) and rows and doc.get("total",len(rows))==len(rows),"Incomplete "+report+" report")
+        require(isinstance(rows,list) and rows and doc.get("total",len(rows))==len(rows),"Incomplete official candidate list")
         for p in rows:
-            ident=p.get("playerId");pg=p.get("gamesPlayed")
-            n=p.get("skaterFullName" if report=="skater" else "goalieFullName")
-            require(p.get("seasonId")==code and str(p.get("teamAbbrevs","")).strip()=="TBL","Ambiguous team-filtered player stint")
-            require(integer(ident) and ident not in seen and isinstance(n,str) and n.strip() and integer(pg) and pg<=gp,"Invalid stats-report player")
-            seen.add(ident)
-            if not pg:continue
-            row={"id":ident,"name":n.strip(),"pos":p.get("positionCode") or pos,"gp":pg}
-            if report=="goalie":
-                row["pos"]="G";wins=p.get("wins")
-                require(integer(wins) and wins<=pg,"Missing official goalie wins")
-                row["w"]=wins
-                for keys,key,high in ((("savePct","savePercentage"),"sv",1),(("goalsAgainstAverage","goalsAgainstAvg"),"gaa",60)):
-                    v=next((p[k] for k in keys if number(p.get(k))),None)
-                    if number(v) and 0<=v<=high:row[key]=v
-            else:
-                g,a=p.get("goals"),p.get("assists");require(integer(g) and integer(a),"Missing official skater totals")
-                row.update(g=g,a=a)
-            players.append(row)
-    require(len(players)>=15 and any(p["pos"]=="G" for p in players),"Incomplete official roster")
-    require(sum(p.get("g",0) for p in players)<=team_goals and sum(p.get("w",0) for p in players)==team_wins,"Official roster totals do not reconcile")
+            if integer(p.get("playerId")):candidates[p["playerId"]]=group
+    players=[]
+    for ident,group in candidates.items():
+        p=get(BASE+"player/"+str(ident)+"/landing")
+        n=(name(p.get("firstName"))+" "+name(p.get("lastName"))).strip()
+        require(p.get("playerId")==ident and n,"Historical player identity mismatch")
+        stints=[r for r in p.get("seasonTotals",[]) if r.get("season")==code and r.get("gameTypeId")==2 and r.get("leagueAbbrev")=="NHL" and name(r.get("teamName"))=="Tampa Bay Lightning"]
+        require(len(stints)<=1,"Ambiguous exact Tampa Bay stint")
+        if not stints:continue
+        s=stints[0];pg=s.get("gamesPlayed")
+        require(integer(pg) and pg<=gp,"Invalid team-specific games played")
+        if not pg:continue
+        row={"id":ident,"name":n,"pos":"G" if group=="goalies" else p.get("position") or "F","gp":pg}
+        if group=="goalies":
+            wins=s.get("wins")
+            require(integer(wins) and wins<=pg,"Missing team-specific goalie wins")
+            row["w"]=wins
+            for field,key,high in (("savePctg","sv",1),("goalsAgainstAvg","gaa",60)):
+                v=s.get(field)
+                if number(v) and 0<=v<=high:row[key]=v
+        else:
+            g,a=s.get("goals"),s.get("assists");require(integer(g) and integer(a),"Missing team-specific scoring")
+            row.update(g=g,a=a)
+        players.append(row)
+    require(len(players)>=15 and any(p["pos"]=="G" for p in players),"Incomplete team-specific roster")
+    reconciled(players,reg,w)
     return players
 
 def season(y,official):
@@ -95,14 +175,23 @@ def season(y,official):
         seen.add(ident);games.append([ident,g["gameDate"],typ,home,o["abbrev"],s["score"],o["score"],g.get("gameOutcome",{}).get("lastPeriodType")])
     reg=[g for g in games if g[2]==2];post=[g for g in games if g[2]==3]
     require(len(reg)==gp and sum(g[5]>g[6] for g in reg)==w and sum(g[5]==g[6] for g in reg)==ties,"Schedule does not reconcile with official team summary")
+    club=get(BASE+"club-stats/TBL/"+str(code)+"/2")
+    source="NHL official club stats, team summary and schedule"
     try:
-        players=normalize_roster(get(BASE+"club-stats/TBL/"+str(code)+"/2"),gp)
-        require(sum(p.get("g",0) for p in players)<=gf and sum(p.get("w",0) for p in players if p["pos"]=="G")==w,"Roster totals do not reconcile")
+        players=normalize_roster(club,gp)
+        reconciled(players,reg,w)
     except Exception as exc:
-        print("Season",y,"club stats rejected:",exc,"; using official stats report",flush=True)
-        players=stats_roster(code,gp,gf,w)
+        print("Season",y,"club stats rejected:",exc,"; using exact player team stints",flush=True)
+        try:
+            players=landing_roster(code,gp,reg,w,club)
+            source="NHL official player team stints, team summary and schedule"
+        except Exception as exc:
+            print("Season",y,"team stints rejected:",exc,"; reconstructing game box scores",flush=True)
+            players=box_roster(reg,w)
+            source="NHL official game box scores, player identities, team summary and schedule"
+    print("Season",y,"validated",len(players),"players",source,flush=True)
     meta={"year":y,"gp":gp,"w":w,"l":l,"t":ties,"otl":otl,"pts":points,"gf":gf,"ga":ga,"postGP":len(post),"postW":sum(g[5]>g[6] for g in post)}
-    return {"schema":1,"year":y,"source":"NHL official club stats, team summary and schedule","summary":meta,"players":sorted(players,key=lambda p:p["id"]),"games":sorted(games,key=lambda g:(g[1],g[0]))}
+    return {"schema":1,"year":y,"source":source,"summary":meta,"players":sorted(players,key=lambda p:p["id"]),"games":sorted(games,key=lambda g:(g[1],g[0]))}
 def main():
     query=urlencode({"limit":100,"start":0,"isAggregate":"false","isGame":"false","cayenneExp":"teamId=14 and gameTypeId=2 and seasonId>=19921993 and seasonId<=20252026"})
     official={r["seasonId"]:r for r in get("https://api.nhle.com/stats/rest/en/team/summary?"+query).get("data",[]) if r.get("teamId")==14 and integer(r.get("seasonId"))}
