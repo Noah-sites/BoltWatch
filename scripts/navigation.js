@@ -3,7 +3,7 @@
  const nav=document.querySelector('nav.site-nav');if(!nav)return;
  const groups=[
   ['Home',[['Overview','index.html']]],
-  ['Players',[['Roster Stats','index.html#roster'],['Compare','compare.html'],['Stock Watch','index.html#bw-trending'],['Watchlist','index.html?view=watchlist#roster']]],
+  ['Players',[['Roster Stats','index.html#roster'],['Compare','compare.html'],['Stock Watch','index.html#bw-trending'],['Watchlist','watchlist.html']]],
   ['Team',[['Standings & Schedule','teams.html'],['Line Combos','lines.html'],['Injury Report','injuries.html']]],
   ['Analytics',[['Shot Maps','shot-maps.html'],['Predictions','predictions.html'],['Opponent Scouting','teams.html?view=opponent#schedule-body']]],
   ['Front Office',[['Salary Cap','cap.html'],['Draft Capital','draft-capital.html'],['Scouting','scouting.html']]],
