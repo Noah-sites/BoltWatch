@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "checked": "2026-12-08",
+  "sources": [
+    [
+      "PuckPedia pick ledger",
+      "https://puckpedia.com/team/tampa-bay-lightning/draftpicks"
+    ],
+    [
+      "Hockey Insights (September 28 snapshot)",
+      "https://hockeyinsights.ca/2027-nhl-draft-picks/tampa-bay-lightning/"
+    ],
+    [
+      "CapOrCup pick ledger",
+      "https://caporcup.com/teams/tampa-bay-lightning"
+    ],
+    [
+      "Seattle trade conditions",
+      "https://www.nhl.com/kraken/news/seattle-kraken-acquire-2026-2027-first-round-picks-a-2025-second-round-pick-and-forward-michael-eyssimont-in-exchange-for-forwards-oliver-bjorkstrand-yanni-gourde-and-a-2026-fifth-round-pick-pr"
+    ],
+    [
+      "Toronto trade",
+      "https://www.nhl.com/lightning/news/tampa-bay-lightning-acquire-goaltender-dennis-hildeby-draft-picks-from-toronto-maple-leafs"
+    ]
+  ],
+  "picks": [
+    {
+      "year": 2027,
+      "round": 1,
+      "origin": "TBL",
+      "status": "outgoing",
+      "destination": "SEA",
+      "condition": "Top-10 protected. If protected, Seattle's compensation moves to the 2028 first and third, subject to the original 2026/2027 protection chain."
+    },
+    {
+      "year": 2027,
+      "round": 2,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2027,
+      "round": 3,
+      "origin": "TBL",
+      "status": "outgoing",
+      "destination": "CHI",
+      "condition": ""
+    },
+    {
+      "year": 2027,
+      "round": 4,
+      "origin": "TBL",
+      "status": "unconfirmed",
+      "destination": "TBL",
+      "condition": "Listed as held by Hockey Insights; CapOrCup marks ownership unconfirmed."
+    },
+    {
+      "year": 2027,
+      "round": 4,
+      "origin": "TOR",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2027,
+      "round": 5,
+      "origin": "TBL",
+      "status": "outgoing",
+      "destination": "UTA",
+      "condition": ""
+    },
+    {
+      "year": 2027,
+      "round": 6,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2027,
+      "round": 7,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2028,
+      "round": 1,
+      "origin": "TBL",
+      "status": "conditional",
+      "destination": "TBL",
+      "condition": "May transfer to Seattle under the 2027 first-round protection."
+    },
+    {
+      "year": 2028,
+      "round": 2,
+      "origin": "TBL",
+      "status": "outgoing",
+      "destination": "LAK",
+      "condition": ""
+    },
+    {
+      "year": 2028,
+      "round": 3,
+      "origin": "TBL",
+      "status": "conditional",
+      "destination": "TBL",
+      "condition": "May transfer to Seattle with the protected first-round pick."
+    },
+    {
+      "year": 2028,
+      "round": 3,
+      "origin": "TOR",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2028,
+      "round": 4,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2028,
+      "round": 5,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2028,
+      "round": 6,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2028,
+      "round": 7,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": ""
+    },
+    {
+      "year": 2029,
+      "round": 1,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": "Listed as retained in the current secondary ledger; original Seattle conditions can affect later years if the protection chain shifts."
+    },
+    {
+      "year": 2029,
+      "round": 2,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": "Listed as retained in the current secondary ledger; original Seattle conditions can affect later years if the protection chain shifts."
+    },
+    {
+      "year": 2029,
+      "round": 3,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": "Listed as retained in the current secondary ledger; original Seattle conditions can affect later years if the protection chain shifts."
+    },
+    {
+      "year": 2029,
+      "round": 4,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": "Listed as retained in the current secondary ledger; original Seattle conditions can affect later years if the protection chain shifts."
+    },
+    {
+      "year": 2029,
+      "round": 5,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": "Listed as retained in the current secondary ledger; original Seattle conditions can affect later years if the protection chain shifts."
+    },
+    {
+      "year": 2029,
+      "round": 6,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": "Listed as retained in the current secondary ledger; original Seattle conditions can affect later years if the protection chain shifts."
+    },
+    {
+      "year": 2029,
+      "round": 7,
+      "origin": "TBL",
+      "status": "held",
+      "destination": "TBL",
+      "condition": "Listed as retained in the current secondary ledger; original Seattle conditions can affect later years if the protection chain shifts."
+    }
+  ]
+}

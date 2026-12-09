@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-select-six-players-at-2026-nhl-draft",
+  "picks": [
+    [
+      2026,
+      2,
+      52,
+      "Oleg Kulebiakin"
+    ],
+    [
+      2026,
+      3,
+      90,
+      "Tomas Kralovic"
+    ],
+    [
+      2026,
+      5,
+      134,
+      "Morgan Anderberg"
+    ],
+    [
+      2026,
+      5,
+      154,
+      "Cooper Soller"
+    ],
+    [
+      2026,
+      6,
+      186,
+      "Stepan Shurygin"
+    ],
+    [
+      2026,
+      7,
+      218,
+      "Max Vilen"
+    ]
+  ]
+}

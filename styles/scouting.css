@@ -25,3 +25,6 @@ header .head{max-width:1180px;padding:0 24px;flex-wrap:nowrap}header .season{mar
 .portrait.portrait img,.portrait.action img,.portrait.nhl img{object-fit:contain;object-position:center bottom;background:transparent}
 .portrait img[hidden]{display:none!important}
 .portrait:has(img:not([hidden])) .initials{visibility:hidden}
+
+/* Draft Capital: responsive summary and locally scrollable ledger. */
+.draft-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}.draft-cards>div{background:#10243a;border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:5px;min-width:0}.draft-cards strong,.draft-cards b{color:var(--text)}.draft-cards b{font-size:17px}.draft-scroll{overflow-x:auto;max-width:100%;margin:10px 0}.draft-table{border-collapse:collapse;width:100%;font-size:12px;color:var(--text)}.draft-table th,.draft-table td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.draft-table th{color:var(--muted)}.draft-table td:last-child{min-width:110px}.draft-table td{overflow-wrap:anywhere}#draft-year{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:7px;border-radius:5px}#draft-history{margin:12px 0}
