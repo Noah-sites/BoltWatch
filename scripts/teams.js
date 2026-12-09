@@ -43,11 +43,13 @@ function paintSchedule(feed,code='TBL'){
     const d=new Date(g.start), r=document.createElement('tr');
     r.dataset.team=code;r.dataset.venue=g.home?'H':'A';r.dataset.sort=eastDate(d)+'T'+eastTime(d);
     r.dataset.status=final(g)?'final':live(g)?'live':'upcoming';
+    if(code==='TBL'&&Number.isInteger(g.id)&&['FUT','PRE'].includes(g.state)&&Date.parse(g.start)>Date.now())r.dataset.scout=String(g.id);
     const score=finite(g.score)&&finite(g.against)?g.score+'–'+g.against:'';
     const resultLabel=g=>g.score>g.against?'W ':g.result_type==='OT'?'OTL ':g.result_type==='SO'?'SOL ':'L ';
     const status=final(g)?resultLabel(g)+score+(g.score>g.against&&['OT','SO'].includes(g.result_type)?' '+g.result_type:''):live(g)?('Live '+score).trim():g.state==='PPD'?'Postponed':'Scheduled';
     const values=[prettyDate(d),code,(g.home?'vs ':'at ')+g.opponent,prettyTime(d),g.home?'Home':'Away',status];
     for(const [i,v] of values.entries()){const c=r.insertCell();c.textContent=v;if(i===1){const span=document.createElement('span');span.className='team-tag '+code.toLowerCase();span.textContent=v;const wrap=document.createElement('span');wrap.className='schedule-team';const img=document.createElement('img');img.className='schedule-team-logo';img.src=scheduleLogos[code];img.alt='';img.width=24;img.height=24;img.loading='lazy';img.decoding='async';img.onerror=()=>{if(affiliateLogoSources[code]&&!img.dataset.retried){img.dataset.retried='1';img.src=affiliateLogoSources[code]}else{img.hidden=true}};wrap.append(img,span);c.replaceChildren(wrap)}if(i===2&&code==='TBL'){const src=nhlOpponentLogo(g.opponent);if(src){const wrap=document.createElement('span');wrap.className='schedule-opponent';const loc=document.createElement('span');loc.className='location';loc.textContent=g.home?'vs':'at';const img=document.createElement('img');img.className='schedule-opponent-logo';img.alt='';img.width=24;img.height=24;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.hidden=true};img.src=src;const label=document.createElement('span');label.textContent=g.opponent;wrap.append(loc,img,label);c.replaceChildren(wrap)}}if(i===5)c.className=live(g)?'pending':'muted'}
+    if(r.dataset.scout){const button=document.createElement('button');button.type='button';button.className='scout-open';button.dataset.scoutGame=r.dataset.scout;button.textContent='Scout matchup';r.cells[5].append(' ',button)}
     body.appendChild(r);
   }
   [...body.rows].sort((a,b)=>(a.dataset.sort||'').localeCompare(b.dataset.sort||'')).forEach(r=>body.appendChild(r));

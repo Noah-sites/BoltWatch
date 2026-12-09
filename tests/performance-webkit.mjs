@@ -167,6 +167,15 @@ try {
  await page.locator('[data-filter="TBL"]').click();
  assert.ok(await page.locator('#schedule-body tr[data-team="TBL"]:visible').count()>0,'NHL schedule exists');
  assert.equal(await page.locator('#schedule-body tr:not([data-team="TBL"]):visible').count(),0,'Schedule team filter');
+ const scout=page.locator('#schedule-body tr[data-team="TBL"] [data-scout-game]').first();
+ await scout.waitFor({timeout:30000});
+ const scoutId=Number(await scout.getAttribute('data-scout-game'));
+ await scout.click();
+ await page.locator('#scout-content .scout-compare').waitFor();
+ const match=JSON.parse(fs.readFileSync('data/predictions.json','utf8')).upcoming.find(g=>g.id===scoutId);
+ if(match)assert.ok((await page.locator('#scout-content').textContent()).includes((match.probability*100).toFixed(1)+'%'),'Scouting uses published forecast');
+ await page.locator('#scout-close').click();
+ assert.equal(await page.locator('#scout-report').isVisible(),false,'Scouting closes');
  await go('lines.html');
  assert.ok(await page.locator('.line-player').count()>0,'Line combinations exist');
  await go('injuries.html');

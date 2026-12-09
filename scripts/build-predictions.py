@@ -205,6 +205,44 @@ def simulate(games,hist,w,divisions,ot_rate,n=4000):
         if series(*brackets)=="TBL":hits["cup"]+=1
     points.sort()
     return {"runs":n,"playoffs":hits["playoffs"]/n,"division":hits["division"]/n,"final":hits["final"]/n,"cup":hits["cup"]/n,"meanPoints":sum(points)/n,"p10":points[int(n*.1)],"p90":points[int(n*.9)],"remainingGames":len(remaining),"otRate":ot_rate}
+def scouting_snapshot(games,mp,standings,now):
+    # Season standings and score-reconciled MoneyPuck data; no imputation.
+    profiles={}
+    for r in standings:
+        team=r["teamAbbrev"]["default"];gp=r.get("gamesPlayed")
+        if not isinstance(gp,int) or gp<=0:continue
+        vals={k:r.get(v) for k,v in {"gp":"gamesPlayed","w":"wins","l":"losses","otl":"otLosses","gf":"goalFor","ga":"goalAgainst"}.items()}
+        if not all(isinstance(v,int) and v>=0 for v in vals.values()):continue
+        if vals["w"]+vals["l"]+vals["otl"]!=gp:continue
+        rows=[g for g in games if g["final"] and team in (g["home"],g["away"])]
+        if len(rows)==gp:
+            diffs=[];recent=[]
+            for g in rows:
+                home=g["home"]==team
+                x=mp.get(g["id"])
+                if x and x[:2]==(g["home"],g["away"]):diffs.append((x[2]-x[3])*(1 if home else -1))
+                recent.append((g["h"]-g["a"])*(1 if home else -1))
+            if len(diffs)==gp:vals["xgd"]=round(sum(diffs)/gp,3)
+            if len(recent)>=5:vals["recent"]=round(sum(recent[-5:])/5,3)
+        profiles[team]=vals
+    # Optional official special-teams report. Failures must not interrupt predictions.
+    try:
+        from urllib.parse import urlencode
+        query=urlencode({"limit":50,"start":0,"cayenneExp":"seasonId=20262027 and gameTypeId=2"})
+        summaries=get("https://api.nhle.com/stats/rest/en/team/summary?"+query).get("data",[])
+        byname={str(r.get("teamFullName","")).strip().casefold():r for r in summaries}
+        for r in standings:
+            team=r["teamAbbrev"]["default"];profile=profiles.get(team)
+            name=r.get("teamName",{}).get("default","")
+            row=byname.get(name.casefold())
+            if not profile or not row or row.get("gamesPlayed")!=profile["gp"]:continue
+            for key,field in (("pp","powerPlayPct"),("pk","penaltyKillPct")):
+                value=row.get(field)
+                if isinstance(value,(float,int)) and 0<=value<=1:profile[key]=value
+    except Exception as exc:
+        print("Optional special teams unavailable:",exc)
+    return {"updated":now.isoformat(),"teams":profiles}
+
 def main():
     now=datetime.now(timezone.utc)
     mp=mp_data();c=train(mp);w=c["coefficients"]
@@ -243,6 +281,7 @@ def main():
     sim=simulate(games,hist,w,divisions,c["otRate"])
     doc={"schema":1,"season":20262027,"model":MODEL,"fetched":now.isoformat(),"training":c,"upcoming":sorted(upcoming,key=lambda g:g["start"]),"archive":archive,"liveAccuracy":live,"players":projections,"playoffs":sim,"coverage":{"leagueGames":sum(g["final"] for g in games),"xgGames":sum(g["final"] and g["id"] in mp for g in games),"playerSnapshot":current["players"]["updated"],"remainingTBL":remaining}}
     if not doc["upcoming"] or not projections:raise ValueError("Incomplete prediction output")
+    doc["scouting"]=scouting_snapshot(games,mp,standings,now)
     atomic(OUT,doc)
     print("PUBLISHED",len(doc["upcoming"]),"forecasts",len(archive),"locked",len(projections),"player projections",sim,"live",live)
 if __name__=="__main__":
