@@ -40,7 +40,7 @@ def main():
             if not u.scheme and not u.netloc and u.path:
                 check(Path(unquote(u.path)).is_file(),f"{file}: missing local asset {value}")
         scripts=[urlsplit(s).path for s in p.scripts]
-        consumers={"scripts/nhl-feed.js","scripts/player-analytics.js","scripts/performance-chart.js","scripts/trends.js","scripts/scouting.js","scripts/compare.js","scripts/shot-maps.js","scripts/predictions.js","scripts/draft-capital.js"}
+        consumers={"scripts/nhl-feed.js","scripts/player-analytics.js","scripts/performance-chart.js","scripts/trends.js","scripts/scouting.js","scripts/compare.js","scripts/shot-maps.js","scripts/predictions.js","scripts/draft-capital.js","scripts/opponent-scouting.js","scripts/franchise-history.js"}
         if consumers.intersection(scripts):
             check("scripts/data-loader.js" in scripts,f"{file}: shared data loader missing")
             check(all(scripts.index("scripts/data-loader.js")<scripts.index(x) for x in consumers.intersection(scripts)),f"{file}: shared data loader order")

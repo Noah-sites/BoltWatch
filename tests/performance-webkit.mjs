@@ -176,6 +176,13 @@ try {
  if(match)assert.ok((await page.locator('#scout-content').textContent()).includes((match.probability*100).toFixed(1)+'%'),'Scouting uses published forecast');
  await page.locator('#scout-close').click();
  assert.equal(await page.locator('#scout-report').isVisible(),false,'Scouting closes');
+ await page.locator('#franchise-history summary').first().click();
+ if(fs.existsSync('data/franchise-history.json')){
+  await page.locator('#franchise-year').waitFor({timeout:30000});
+  await page.locator('#franchise-season table').waitFor({timeout:30000});
+  const archive=JSON.parse(fs.readFileSync('data/franchise-history.json','utf8'));
+  assert.equal(await page.locator('#franchise-year option').count(),archive.seasons.length,'Verified historical seasons');
+ }
  await go('lines.html');
  assert.ok(await page.locator('.line-player').count()>0,'Line combinations exist');
  await go('injuries.html');
