@@ -189,7 +189,7 @@ function bwCardMicroMarkup(p,l,doc=null){
  const valid=BWPC_MICRO_GROUPS.flatMap(([,metrics])=>metrics).filter(([k])=>rankFor(k)).length;
  const groups=BWPC_MICRO_GROUPS.map(([title,metrics])=>[title,metrics.filter(([k])=>rankFor(k))]).filter(([,metrics])=>metrics.length).map(([title,metrics])=>'<div class="bwpc-micro-group"><h4>'+esc(title)+'</h4><dl>'+metrics.map(([k,label])=>{
    const m=rankFor(k);const tone=m?bwCardTone(m.rank):'pending';
-   return '<div class="bwpc-micro-row" title="'+esc(m?m.source+' · '+m.basis:'Data not connected')+'"><dt>'+esc(label)+'</dt><dd class="'+tone+'" aria-label="'+esc(m?m.rank+' percentile; '+m.source+'; '+m.basis:'Not available')+'">'+(m?m.rank+'%':'—')+'</dd></div>';
+   return '<div class="bwpc-micro-row" title="'+esc(m?m.source+' · '+m.basis:'Data not connected')+'"><dt>'+esc(label)+'</dt><dd class="'+tone+'" aria-label="'+esc(m?m.rank+' percentile; '+m.source+'; '+m.basis:'Not available')+'">'+(m?m.rank+'%':'—')+'</dd><div class="bwpc-micro-track" aria-hidden="true"><i style="--rank:'+m.rank+'%"></i></div></div>';
  }).join('')+'</dl></div>').join('');
  return '<section class="bwpc-micro" id="bwpc-micro"><div class="bwpc-micro-header"><div><h3>Microstats</h3><p>'+(valid?'MoneyPuck · 5v5 per 60; NHL EDGE · all situations':'No qualifying current-season data available')+'</p></div><span>2026–27 · '+esc(player?.kind==='projected'?'Projected':'Current season')+'</span></div><div class="bwpc-micro-grid">'+groups+'</div><div class="bwpc-micro-foot"><span>'+(valid?'Percentiles · '+valid+' metrics available':'No qualifying percentiles loaded')+'</span><div class="bwpc-micro-legend"><i></i><span>Low</span><i></i><span>Average</span><i></i><span>High</span></div></div></section>';
 }

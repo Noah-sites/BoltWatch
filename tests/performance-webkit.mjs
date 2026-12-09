@@ -51,6 +51,15 @@ try {
   await burst.waitFor();
   assert.equal(await burst.locator('dd').textContent(),edge.players['8476453'].metrics.speedBursts.rank+'%','EDGE speed-burst percentile');
  }
+ await page.locator('#bwpc-panel-micro .bwpc-micro-row').first().waitFor();
+ const micro=page.locator('#bwpc-panel-micro .bwpc-micro-grid');
+ for(const width of [390,768,1024,1440]){
+  await page.setViewportSize({width,height:1000});
+  const measured=await micro.evaluate(el=>({columns:getComputedStyle(el).columnCount,overflow:el.scrollWidth-el.clientWidth,bars:[...el.querySelectorAll('.bwpc-micro-track')].every(b=>Math.abs(b.getBoundingClientRect().height-6)<1)}));
+  assert.equal(measured.columns,width<=600?'1':'2','Microstats responsive columns');
+  assert.ok(measured.overflow<=2&&measured.bars,'Microstats bars fit at '+width+'px');
+ }
+ await page.setViewportSize({width:1024,height:1366});
  assert.equal(await page.getByText('Rush unblocked attempts',{exact:true}).count(),0,'Unreliable rush classification is not displayed');
  assert.equal(await page.getByText('Non-rush unblocked attempts',{exact:true}).count(),0,'Unreliable non-rush classification is not displayed');
 
