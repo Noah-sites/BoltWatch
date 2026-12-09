@@ -26,6 +26,10 @@ try {
  await page.locator('#bwt-home-win').selectOption('10');
  assert.match(await page.locator('#bw-trending').textContent(),/minimum 20 games/);
  await page.locator('#bwt-home-win').selectOption('5');
+ await page.locator('#bwt-home-metric').selectOption('form');
+ assert.match(await page.locator('#bw-trending').textContent(),/50 = neutral/);
+ assert.ok(await page.locator('#bw-trending .bwt-home-row').count()<=6,'One leaderboard only');
+ await page.locator('#bwt-home-metric').selectOption('production');
  // Verify the homepage's two independent sticky bars, including the scrolling team identity.
  const originalViewport=page.viewportSize();
  await page.setViewportSize({width:1024,height:700});
