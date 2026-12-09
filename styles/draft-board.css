@@ -1,0 +1,28 @@
+/* Draft board: scoped to the dedicated page. */
+.draft-board-heading{font:700 20px/1.25 var(--bw-display-font);color:var(--text);margin:8px 0 4px}
+.draft-board-scroll{overflow-x:auto;max-width:100%;margin:12px 0;border:1px solid var(--line);border-radius:8px;isolation:isolate}
+.draft-board-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.draft-board{border-collapse:separate;border-spacing:0;min-width:720px;width:100%;table-layout:fixed;color:var(--text)}
+.draft-board th,.draft-board td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.draft-board tr:last-child>*{border-bottom:0}
+.draft-board thead th{background:#10243a;color:#a9c1dc;font-weight:650}
+.draft-board tr>th:first-child{position:sticky;left:0;z-index:1;width:66px;background:#10243a;box-shadow:1px 0 0 var(--line)}
+.draft-stack{display:grid;gap:5px;min-height:38px;align-content:center}
+.draft-pick{border:1px solid transparent;border-radius:5px;display:flex;gap:3px;flex-wrap:wrap;align-items:center;justify-content:center;min-height:39px;width:100%;padding:5px 3px;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap}
+.draft-pick.held,.draft-legend .held i{background:#153e64;color:#b6dcff}
+.draft-pick.outgoing,.draft-legend .outgoing i{background:#30232d;color:#e3a0a0}
+.draft-pick.conditional,.draft-legend .conditional i{background:#493b20;color:#f6d18a}
+.draft-pick.unconfirmed,.draft-legend .unconfirmed i{background:#283444;color:#b5c0d0}
+.draft-pick:hover,.draft-pick[aria-pressed=true]{border-color:currentColor}
+.draft-pick:focus-visible{outline:2px solid #8ec8ff;outline-offset:2px}
+.draft-logo{object-fit:contain;flex:none;width:25px;height:25px}
+.draft-logo[hidden]{display:none}
+.draft-empty{color:var(--muted)}
+.draft-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}
+.draft-legend span{display:inline-flex;align-items:center;gap:6px}
+.draft-legend i{width:12px;height:12px;border-radius:3px;border:1px solid currentColor}
+.draft-pick-detail{border:1px solid var(--line);border-radius:8px;background:#10243a;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.draft-pick-detail strong{color:var(--text);font-size:14px}
+.draft-detail-status{margin-left:10px;color:#a9c9eb}
+.draft-index{border-top:1px solid var(--line);padding-top:7px;margin-top:4px}
+@media(max-width:520px){.draft-board{min-width:680px}.draft-board th,.draft-board td{padding:6px 4px}.draft-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.draft-cards>div{padding:7px;overflow-wrap:anywhere}}
