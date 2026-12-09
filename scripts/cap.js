@@ -50,15 +50,20 @@
    const values=contractBench(rows,nhl,analytics);content.replaceChildren();
    note('Internal benchmark, not a league-wide fair-market valuation. Estimates use up to five similar Tampa Bay veterans with unrestricted expiry status, matching position group, age, overall performance percentile and ice time. A minimum of three comparable players and 15 games are required. Ratings must be non-provisional. No estimate is shown without sufficient evidence.');
    note('Efficiency = projected 82-game points per $1M AAV (skaters only). It does not measure defense or total player value. Surplus is the internal benchmark minus the listed AAV; it is not actual cap savings. Existing contract snapshot dates and sources apply.');
-   const scroll=document.createElement('div');scroll.className='cap-scroll';const table=document.createElement('table');table.className='cap-table';table.style.minWidth='780px';
+   const scroll=document.createElement('div');scroll.className='cap-scroll';const table=document.createElement('table');table.className='cap-table cap-value-table';
    const head=table.createTHead(),h=head.insertRow(),body=table.createTBody();
    const cols=[['name','Player'],['hit','AAV'],['efficiency','82G PTS / $1M'],['estimate','Peer benchmark'],['surplus','Difference'],['peers','Comparable teammates']];
    let key='surplus',dir=-1;
    function paint(){
     body.replaceChildren();
     const sorted=values.slice().sort((a,b)=>{const x=a[key],y=b[key];if(x==null||y==null)return x==null?(y==null?a.name.localeCompare(b.name):1):-1;return dir*(typeof x==='string'?x.localeCompare(y):x-y)||a.name.localeCompare(b.name)});
-    for(const v of sorted){const row=body.insertRow();const vals=[v.name,money(v.hit),v.efficiency==null?'—':v.efficiency.toFixed(1),money(v.estimate),v.estimate==null?'—':(v.surplus>0?'+':'')+money(v.surplus),v.peers?v.peers.map(p=>p.name+' ('+money(p.hit)+')').join(' · '):v.reason];
-      vals.forEach((s,i)=>{const td=row.insertCell();td.textContent=s;if(i===5){td.style.whiteSpace='normal';td.style.minWidth='230px';td.style.textAlign='left'}if(i===4&&v.estimate!=null)td.style.color=v.surplus>0?'#91ddbd':v.surplus<0?'#ffbeac':'var(--text)'});
+    for(const v of sorted){const row=body.insertRow();const vals=[v.name,money(v.hit),v.efficiency==null?'—':v.efficiency.toFixed(1),money(v.estimate),v.estimate==null?'—':(v.surplus>0?'+':'')+money(v.surplus),v.reason||''];
+      vals.forEach((s,i)=>{const td=row.insertCell();td.textContent=s;if(i===5){
+       const detail=document.createElement('details'),summary=document.createElement('summary');summary.textContent=v.peers?v.peers.length+' peers':'Why unavailable';detail.append(summary);
+       const list=document.createElement('div');list.className='cap-peer-list';
+       if(v.peers){v.peers.forEach(p=>{const line=document.createElement('div');line.textContent=p.name+' · '+money(p.hit);list.append(line)})}else list.textContent=v.reason||'No qualifying sample';
+       detail.append(list);td.replaceChildren(detail);
+      }if(i===4&&v.estimate!=null)td.style.color=v.surplus>0?'#91ddbd':v.surplus<0?'#ffbeac':'var(--text)'});
     }
     for(const th of h.cells){if(th.dataset.key===key)th.setAttribute('aria-sort',dir===1?'ascending':'descending');else th.removeAttribute('aria-sort')}
    }

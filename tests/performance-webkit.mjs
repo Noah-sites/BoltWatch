@@ -176,6 +176,12 @@ try {
  await go('cap.html');
  await page.locator('#cap-search').fill('Kucherov');
  assert.equal(await page.locator('#cap-rows tr:visible').count(),1,'Contract search');
+ const valueSection=page.locator('details.cap-panel').filter({hasText:'Contract Value & Efficiency'});
+ await valueSection.locator('summary').first().click();
+ await valueSection.locator('.cap-value-table tbody tr').first().waitFor();
+ const peerDetail=valueSection.locator('.cap-value-table tbody details').first();
+ await peerDetail.locator('summary').click();
+ assert.equal(await peerDetail.getAttribute('open'),'','Contract peer detail expands');
  await page.locator('.cap-table th[data-sort="hit"] button').click();
  await go('scouting.html');
  await page.waitForFunction(()=>document.getElementById('refresh')?.disabled===false);
@@ -245,6 +251,9 @@ try {
  await page.locator('#pred-results').waitFor({state:'visible'});
  const pred=JSON.parse(fs.readFileSync('data/predictions.json','utf8'));
  assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(pred.upcoming[0].probability*100).toFixed(1)+'%','Published game forecast');
+ await page.setViewportSize({width:390,height:844});
+ assert.equal(await page.locator('#pred-game .pred-stat').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1,'Prediction KPIs stack on phones');
+ await page.setViewportSize(originalViewport);
  await page.locator('#pred-select').selectOption(String(pred.upcoming[1].id));
  assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(pred.upcoming[1].probability*100).toFixed(1)+'%','Forecast game selector');
  assert.equal(await page.locator('#pred-player-rows tr').count(),pred.players.length,'Player projection count');
