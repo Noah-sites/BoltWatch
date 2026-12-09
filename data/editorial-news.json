@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-07T19:00:00Z",
-  "updated": "2026-12-08T12:32:42Z",
+  "updated": "2026-12-09T04:11:55Z",
   "stories": [
+    {
+      "kind": "official",
+      "date": "2026-12-08",
+      "source": "Syracuse Crunch",
+      "title": "Dominic James and Tristan Allard reassigned to Syracuse",
+      "summary": "Both forwards return to the AHL affiliate after playing for Tampa Bay against Columbus.",
+      "url": "https://syracusecrunch.com/news/2026/12/8/syracuse-crunch-weekly-release-vol-33-no-10.aspx"
+    },
     {
       "kind": "reported",
       "date": "2026-12-08",
