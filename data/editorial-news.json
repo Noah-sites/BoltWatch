@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-07T19:00:00Z",
-  "updated": "2026-12-09T04:11:55Z",
+  "updated": "2026-12-09T21:11:55Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-09",
+      "source": "Tampa Bay Hockey Insider",
+      "title": "Kucherov, Hagel and Cernak participate in practice",
+      "summary": "Tampa Bay tested revised forward lines and defensive pairs before facing Boston. Cirelli and O’Reilly did not skate; game availability remains unconfirmed.",
+      "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/nikita-kucherov-return-to-practice-forces-a-big-shift-in-the-lightning-lineup"
+    },
     {
       "kind": "official",
       "date": "2026-12-08",
