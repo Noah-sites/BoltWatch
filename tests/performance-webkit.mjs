@@ -124,6 +124,8 @@ try {
  assert.equal(await panel.locator('.perf-game').count(),5);
  await panel.locator('.perf-game').first().tap();
  assert.match(await panel.locator('.perf-game-detail').textContent(),/Shots/);
+ await panel.locator('.perf-range').selectOption('20');
+ assert.ok(await panel.locator('.perf-plot.perf-dense').count(),'Dense chart range');
  await panel.locator('.perf-range').selectOption('0');
  assert.equal(await panel.locator('.perf-game').count(),k.games.length);
  const road=k.games.find(g=>g.homeRoadFlag==='R');
@@ -192,6 +194,7 @@ try {
  assert.equal(await page.locator('#cmp-a').inputValue(),'8479542','Default comparison Hagel');
  assert.equal(await page.locator('#cmp-b').inputValue(),'8477404','Default comparison Guentzel');
  assert.equal(await page.locator('#cmp-radar [data-cmp-series]').count(),2,'Two complete radar series');
+ assert.equal(await page.locator('#cmp-radar svg').getAttribute('viewBox'),'0 0 360 310','Compact radar');
  assert.ok((await page.locator('#cmp-advanced').textContent()).includes(mp.players['8479542'].goals.rank+'%'),'Published percentile shown');
  await page.locator('#cmp-swap').click();
  assert.equal(await page.locator('#cmp-a').inputValue(),'8477404','Swap works');
