@@ -39,3 +39,16 @@ body>header .site-nav,body>nav.bw-sticky-tabs{background:#091529}
 
 /* Shared statistical graphics tokens. Keep chart-specific geometry in its own stylesheet. */
 :root{--bw-chart-primary:#70b9ff;--bw-chart-secondary:#efb45d;--bw-chart-positive:#91ddbd;--bw-chart-negative:#ffb7aa;--bw-chart-surface:#13283f;--bw-chart-radius:9px;--bw-chart-padding:14px}
+
+/* Two-level navigation: preserve the original sticky container and brand treatment. */
+body>nav.bw-sticky-tabs.bw-grouped,header nav.site-nav.bw-grouped{display:flex;flex-direction:column;gap:0;padding:0;overflow:visible;align-items:stretch;min-width:0}
+.site-nav.bw-grouped .bw-nav-primary,.site-nav.bw-grouped .bw-nav-secondary{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;align-items:stretch;padding:0 max(12px,calc((100% - 1380px)/2));min-width:0}
+.site-nav.bw-grouped .bw-nav-secondary{background:#102239;border-top:1px solid #233b56}
+body>nav.bw-sticky-tabs.bw-grouped a,header nav.site-nav.bw-grouped a{display:block;flex:none;white-space:nowrap;font:650 12px/1.3 var(--bw-display-font);margin:0;border:0;border-bottom:2px solid transparent;padding:10px 13px;color:#b5c7dc;background:none;text-decoration:none}
+body>nav.bw-sticky-tabs.bw-grouped .bw-nav-primary a.bw-nav-selected,header nav.site-nav.bw-grouped .bw-nav-primary a.bw-nav-selected{background:#214771;color:#fff;border-bottom-color:#75bcff}
+body>nav.bw-sticky-tabs.bw-grouped .bw-nav-child[aria-current="page"],header nav.site-nav.bw-grouped .bw-nav-child[aria-current="page"]{color:#fff;border-bottom-color:#75bcff}
+.site-nav.bw-grouped a.bw-nav-current{font-weight:750}
+body>nav.bw-sticky-tabs.bw-grouped a:hover,header nav.site-nav.bw-grouped a:hover{background:#193652;color:#fff}
+.site-nav.bw-grouped a:focus-visible{outline:2px solid #83c6ff;outline-offset:-3px}
+#roster,#bw-trending,#draft-capital,#schedule-body{scroll-margin-top:160px}
+@media(max-width:600px){body>nav.bw-sticky-tabs.bw-grouped a,header nav.site-nav.bw-grouped a{padding:9px 10px;font-size:11px}}
