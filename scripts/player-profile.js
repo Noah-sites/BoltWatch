@@ -14,14 +14,28 @@ function bwCardTabs(d,p,l){
   const paint=()=>{if(panels.micro.isConnected)panels.micro.innerHTML=bwCardMicroMarkup(p,l,bwCardMicroCombined(p,l,bwCardLeagueData?.doc,bwCardEdgeCache?.doc))};
   bwCardLeagueLoad().then(paint).catch(()=>{});bwCardEdgeLoad().then(paint).catch(()=>{});
  }
- let rolling=null,ratingHistory=null;
- if(panels.trends){if(chart)panels.trends.append(chart);rolling=document.createElement('section');rolling.className='bwt-panel';rolling.id='bw-rolling';panels.trends.append(rolling);ratingHistory=document.createElement('section');ratingHistory.className='bwt-panel';ratingHistory.id='bw-rating-history';panels.trends.append(ratingHistory);if(history)panels.trends.append(history)}else{chart?.remove();history?.remove()}
+ let openTrend=null;
+ if(panels.trends){
+  const controls=document.createElement('label');controls.className='bwt-picker';controls.textContent='Chart ';
+  const select=document.createElement('select');select.id='bw-trend-select';controls.append(select);panels.trends.append(controls);
+  const id=Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0),items=[];
+  const add=(key,label,node,mount)=>{node.hidden=true;panels.trends.append(node);items.push({key,node,mount,loaded:false});const option=document.createElement('option');option.value=key;option.textContent=label;select.append(option)};
+  const section=id=>{const el=document.createElement('section');el.id=id;el.className='bwt-panel';return el};
+  if(chart)add('game','Game performance',chart,()=>window.BoltWatchPerformance?.mount(chart,p,id));
+  const rolling=section('bw-rolling'),stock=section('bw-stock'),ratings=section('bw-rating-history');
+  add('rolling','Rolling averages',rolling,()=>window.BoltWatchTrends?.rolling(rolling,p,id));
+  add('stock','Stock Watch',stock,()=>window.BoltWatchTrends?.stock(stock,p,id));
+  add('ratings','Overall history',ratings,()=>window.BoltWatchTrends?.ratingHistory(ratings,p,id));
+  if(history)add('history','Season summary',history,()=>bwCardHistory(history,p));
+  openTrend=()=>{for(const item of items){const active=item.key===select.value;item.node.hidden=!active;if(active&&!item.loaded){item.loaded=true;item.mount()}}};
+  select.onchange=openTrend;
+ }else{chart?.remove();history?.remove()}
  for(const node of [...d.children])if(node!==card)panels.stats.append(node);
  let trendsLoaded=false,careerLoaded=false;
  const activate=key=>{
   if(!panels[key])return;
   for(const [k] of specs){panels[k].hidden=k!==key;const b=nav.querySelector('[data-card-tab="'+k+'"]');b.setAttribute('aria-selected',String(k===key));b.tabIndex=k===key?0:-1}
-  if(key==='trends'&&!trendsLoaded){trendsLoaded=true;if(history)bwCardHistory(history,p);if(chart&&window.BoltWatchPerformance)BoltWatchPerformance.mount(chart,p,Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0));else chart?.remove();if(window.BoltWatchTrends){const id=Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0);if(rolling)BoltWatchTrends.rolling(rolling,p,id);if(ratingHistory)BoltWatchTrends.ratingHistory(ratingHistory,p,id)}}
+  if(key==='trends'&&!trendsLoaded){trendsLoaded=true;openTrend?.()}
   if(key==='career'&&!careerLoaded){careerLoaded=true;bwCareerMount(panels.career,p)}
   d.scrollTop=0;
  };
