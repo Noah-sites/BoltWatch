@@ -32,7 +32,7 @@ function leaders(feed){
  const ids=new Set(),pool=[];
  for(const p of feed.data){if(p?.pos==='G')continue;if(!p||typeof p.name!=='string'||!p.name.trim()||!['C','RW','LW','D','F'].includes(p.pos)||!Number.isInteger(p.id)||!finite(p.gp)||!finite(p.g)||!finite(p.a)||ids.has(p.id))return;ids.add(p.id);if(p.gp>0)pool.push({...p,pts:p.g+p.a});}
  if(pool.length<10)return;
- dest.innerHTML=[['Points','pts'],['Goals','g'],['Assists','a']].map(([label,k])=>{const best=Math.max(...pool.map(p=>p[k])),names=pool.filter(p=>p[k]===best).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>esc(p.name)).join(' / ');return '<div class="bw-h-leader"><small>'+label+(pool.filter(p=>p[k]===best).length>1?' · Tied':'')+'</small><div><strong>'+names+'</strong><b>'+best+'</b></div><i></i></div>'}).join('');
+ dest.innerHTML=[['Points','pts'],['Goals','g'],['Assists','a']].map(([label,k])=>{const best=Math.max(...pool.map(p=>p[k])),names=pool.filter(p=>p[k]===best).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>esc(p.name)).join(' / ');return '<div class="bw-h-leader"><div class="bw-h-leader-info"><small>'+label+(pool.filter(p=>p[k]===best).length>1?' · Tied':'')+'</small><strong>'+names+'</strong></div><b>'+best+'</b></div>'}).join('');
  lastLeaders=updated;stamps['NHL player stats']=feed.updated;
  const note=q('bw-h-leaders-date');if(note)note.textContent='NHL season totals · '+BoltWatchFeed.stamp(feed.updated);
 }

@@ -58,12 +58,14 @@ html[data-bw-view="home"] main{max-width:1380px}
 #bw-home .bw-h-rank div:last-child{text-align:right}
 #bw-home .bw-h-rank div:last-child strong{font-size:23px}
 #bw-home .bw-h-rank small,#bw-home .bw-h-leader small{display:block;color:var(--muted);font-size:10px}
-#bw-home .bw-h-leader{padding:12px 13px;border-bottom:1px solid #1d2e43}
-#bw-home .bw-h-leader small{text-transform:uppercase;letter-spacing:.6px;font-weight:700}
-#bw-home .bw-h-leader>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}
-#bw-home .bw-h-leader strong{font-size:13px}
-#bw-home .bw-h-leader b{font-size:20px;color:var(--blue)}
-#bw-home .bw-h-leader i{display:block;height:4px;background:var(--blue);border-radius:4px;margin-top:7px}
+/* Compact stat leaders: one aligned row per category, no decorative data bars. */
+#bw-home .bw-h-leader{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line);min-height:61px}
+#bw-home .bw-h-leader-info{min-width:0;display:grid;gap:4px}
+#bw-home .bw-h-leader small{text-transform:uppercase;letter-spacing:.5px;font-weight:700;line-height:1.2}
+#bw-home .bw-h-leader strong{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+#bw-home .bw-h-leader>b{font-size:24px;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;text-align:right}
+#bw-home #bw-h-leaders-date{margin:0;padding:9px 13px;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:1000px){#bw-home .bw-h-leader{padding:10px 9px;gap:7px}#bw-home .bw-h-leader strong{font-size:12px}#bw-home .bw-h-leader>b{font-size:22px}#bw-home #bw-h-leaders-date{padding:8px 9px}}
 #bw-home .bw-h-aff{padding:12px 13px;border-bottom:1px solid #1d2e43;display:flex;gap:10px;align-items:center;color:var(--text)}
 #bw-home .bw-h-aff img,#bw-home .bw-h-count{width:35px;height:35px;flex:none;object-fit:contain}
 #bw-home .bw-h-count{display:grid;place-items:center;background:#153b6b;border-radius:6px;color:#a6d5ff;font-weight:800;font-size:13px}
