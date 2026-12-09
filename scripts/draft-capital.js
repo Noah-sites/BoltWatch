@@ -26,7 +26,7 @@
    const merged=new Map(rows.map(p=>[p[0]+':'+p[2],p]));validRows.forEach(p=>merged.set(p[0]+':'+p[2],p));rows=[...merged.values()];full=true;paint();
   }catch{}finally{clearTimeout(timer)}
  }
- root.addEventListener('toggle',async()=>{
+ async function load(){
   if(!root.open||busy||loaded)return;busy=true;out.textContent='Loading draft capital…';
   try{
    const j=await BoltWatchData.load('draft-capital.json',valid,{localFirst:true});if(!j)throw Error('Draft snapshot unavailable');
@@ -35,5 +35,6 @@
    const hist=out.querySelector('#draft-history');let requested=false;hist.addEventListener('toggle',()=>{if(hist.open&&!requested){requested=true;history(hist.querySelector('div'))}});
    loaded=true;
   }catch{out.textContent='Draft capital unavailable. Close and reopen to retry.'}finally{busy=false}
- });
+ }
+ root.addEventListener('toggle',load);if(root.open)load();
 })();
