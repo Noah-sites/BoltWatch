@@ -24,9 +24,20 @@ const today=day(new Date());const upcoming=all.filter(g=>!final(g)&&!['PPD','CNC
 q('bw-h-games').innerHTML=upcoming.length?upcoming.map((g,i)=>game(g,i===0,false)).join(''):'<p class="bw-h-note">No upcoming games in the published schedule.</p>';if(last)q('bw-h-last').innerHTML=game(last,false,true);
 const g=upcoming[0];if(g){const c=code(g.opponent),other='<div>'+crest(c,'bw-h-matchlogo')+'<strong>'+esc(c||g.opponent)+'</strong></div>',tbl='<div>'+crest('TBL','bw-h-matchlogo')+'<strong>TBL</strong></div>';q('bw-h-matchteams').innerHTML=(g.home?other:tbl)+'<span>AT</span>'+(g.home?tbl:other);q('bw-h-match-label').textContent=date(g.start)+(g.home?' · Tampa, FL':' · Away');q('bw-h-matchtime').textContent=time(g.start)+' ET';q('bw-h-preview-date').textContent='Next matchup · '+date(g.start);q('bw-h-preview-head').textContent='Lightning '+(g.home?'host ':'visit ')+g.opponent;q('bw-h-preview-copy').textContent='See the latest published schedule and the separately dated projected lineup report.';}
 lastSchedule=Date.parse(feed.updated);stamps['NHL schedule']=feed.updated;}
-function leaders(){try{const pool=data.filter(p=>p.pos!=='G').flatMap(p=>p.lines.filter(l=>l.league==='NHL'&&l.team==='Tampa Bay Lightning'&&finite(l.g)&&finite(l.a)).map(l=>({name:p.name,g:l.g,a:l.a,pts:l.g+l.a})));if(!pool.length)return;q('bw-h-leaders').innerHTML=[['Points','pts'],['Goals','g'],['Assists','a']].map(([label,k])=>{const p=pool.slice().sort((a,b)=>b[k]-a[k]||b.pts-a.pts)[0];return '<div class="bw-h-leader"><small>'+label+'</small><div><strong>'+esc(p.name)+'</strong><b>'+p[k]+'</b></div><i></i></div>'}).join('')}catch{}}
+// Rank from the dated NHL team snapshot, not the mutable roster or affiliate views.
+let lastLeaders=0;
+function leaders(feed){
+ const updated=Date.parse(feed?.updated),dest=q('bw-h-leaders');
+ if(!dest||!Number.isFinite(updated)||updated<lastLeaders||!Array.isArray(feed.data)||feed.data.length<12)return;
+ const ids=new Set(),pool=[];
+ for(const p of feed.data){if(p?.pos==='G')continue;if(!p||typeof p.name!=='string'||!p.name.trim()||!['C','RW','LW','D','F'].includes(p.pos)||!Number.isInteger(p.id)||!finite(p.gp)||!finite(p.g)||!finite(p.a)||ids.has(p.id))return;ids.add(p.id);if(p.gp>0)pool.push({...p,pts:p.g+p.a});}
+ if(pool.length<10)return;
+ dest.innerHTML=[['Points','pts'],['Goals','g'],['Assists','a']].map(([label,k])=>{const best=Math.max(...pool.map(p=>p[k])),names=pool.filter(p=>p[k]===best).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>esc(p.name)).join(' / ');return '<div class="bw-h-leader"><small>'+label+(pool.filter(p=>p[k]===best).length>1?' · Tied':'')+'</small><div><strong>'+names+'</strong><b>'+best+'</b></div><i></i></div>'}).join('');
+ lastLeaders=updated;stamps['NHL player stats']=feed.updated;
+ const note=q('bw-h-leaders-date');if(note)note.textContent='NHL season totals · '+BoltWatchFeed.stamp(feed.updated);
+}
 function injuries(){const report=q('injury-report');if(!report)return;const rows=[...report.querySelectorAll('.injury-card')].slice(0,4).map(card=>{const name=card.querySelector('.injury-name')?.firstChild?.textContent?.trim(),status=card.querySelector('.injury-status')?.textContent?.trim();return name&&status?'<div>'+esc(name)+' <b'+(status==='DtD'?' class="bw-h-dtd"':'')+'>'+esc(status)+'</b></div>':''}).filter(Boolean);if(rows.length)q('bw-h-injlist').innerHTML=rows.join('');const meta=report.querySelector('.injury-meta')?.textContent?.split('·')[0]?.trim();if(meta)q('bw-h-injury-date').textContent='Availability report · '+meta;}
-async function sync(){if(document.documentElement.dataset.bwView!=='home')return;try{const j=await BoltWatchFeed.load();standing(j.standings,'TBL');schedule(j.schedule)}catch{}try{const j=await BoltWatchAffiliates.load();for(const c of ['SYR','ORL'])standing(j.teams?.[c]?.standings,c)}catch{}leaders();const parts=Object.entries(stamps).filter(([,v])=>Number.isFinite(Date.parse(v)));if(parts.length){const el=q('bw-home-feed-date');el.textContent=parts.map(([k,v])=>k+' '+BoltWatchFeed.stamp(v)).join(' · ');el.hidden=false}}
+async function sync(){if(document.documentElement.dataset.bwView!=='home')return;try{const j=await BoltWatchFeed.load();leaders(j.players);standing(j.standings,'TBL');schedule(j.schedule)}catch{}try{const j=await BoltWatchAffiliates.load();for(const c of ['SYR','ORL'])standing(j.teams?.[c]?.standings,c)}catch{}const parts=Object.entries(stamps).filter(([,v])=>Number.isFinite(Date.parse(v)));if(parts.length){const el=q('bw-home-feed-date');el.textContent=parts.map(([k,v])=>k+' '+BoltWatchFeed.stamp(v)).join(' · ');el.hidden=false}}
 function transactions(){const a=q('recent-moves')?.querySelector('a.source');if(!a)return;const u=a.getAttribute('href');if(!/^https:\/\//i.test(u||''))return;const d=a.querySelector('small')?.textContent.trim()||'';const copy=a.cloneNode(true);copy.querySelector('small')?.remove();const headline=copy.textContent.trim();if(!headline)return;q('bw-h-transaction-date').textContent='Transaction'+(d?' · '+d:'');q('bw-h-transaction-head').textContent=headline;q('bw-h-transaction-art').href=u;q('bw-h-transaction-link').href=u}
 async function editorialNews(){
  if(document.documentElement.dataset.bwView!=='home')return;
@@ -41,5 +52,5 @@ async function editorialNews(){
   }catch{}finally{clearTimeout(timer)}
  }
 }
-injuries();transactions();leaders();editorialNews();if(window.MutationObserver){const status=q('status');if(status)new MutationObserver(leaders).observe(status,{childList:true,subtree:true,characterData:true});}if(window.BoltWatchFeed){sync();BoltWatchFeed.watch(sync);window.addEventListener('hashchange',sync);BoltWatchFeed.watch(editorialNews);window.addEventListener('hashchange',editorialNews)}
+injuries();transactions();editorialNews();if(window.BoltWatchFeed){sync();BoltWatchFeed.watch(sync);window.addEventListener('hashchange',sync);BoltWatchFeed.watch(editorialNews);window.addEventListener('hashchange',editorialNews)}
 })();
