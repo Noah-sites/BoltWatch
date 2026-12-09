@@ -213,6 +213,10 @@ try {
  const teamShots=shotDoc.shots.filter(r=>r[1]);
  assert.equal(await page.locator('#sm-count').textContent(),String(teamShots.length),'Team shot count');
  assert.equal(await page.locator('#sm-rink circle[data-shot]').count(),teamShots.length,'Every team shot plotted');
+ await page.locator('[data-sm-zoom="zone"]').click();
+ assert.equal(await page.locator('#sm-rink svg').getAttribute('viewBox'),'496 0 304 340','Zone zoom');
+ assert.equal(await page.locator('#sm-count').textContent(),String(teamShots.length),'Zoom preserves totals');
+ await page.locator('[data-sm-zoom="full"]').click();
  await page.locator('#sm-player').selectOption('8476453');
  const playerShots=teamShots.filter(r=>r[2]===8476453);
  assert.equal(await page.locator('#sm-count').textContent(),String(playerShots.length),'Player shot filter');
