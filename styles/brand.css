@@ -36,3 +36,6 @@ body>header .site-nav,body>nav.bw-sticky-tabs{background:#091529}
 /* Navigation groups keep every destination one tap away. */
 .site-nav a:is([href="compare.html"],[href="teams.html"],[href="scouting.html"]){border-left:1px solid #36526d;margin-left:5px;padding-left:17px}
 .site-nav a:focus-visible{outline:2px solid #83c6ff;outline-offset:-3px}
+
+/* Shared statistical graphics tokens. Keep chart-specific geometry in its own stylesheet. */
+:root{--bw-chart-primary:#70b9ff;--bw-chart-secondary:#efb45d;--bw-chart-positive:#91ddbd;--bw-chart-negative:#ffb7aa;--bw-chart-surface:#13283f;--bw-chart-radius:9px;--bw-chart-padding:14px}

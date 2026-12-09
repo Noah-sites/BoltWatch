@@ -51,6 +51,14 @@ try{
  await scan('Roster advanced');
  await page.locator('#search').fill('Nikita Kucherov');await page.locator('button[data-player="Nikita Kucherov"]').first().click();
  for(const tab of ['overview','micro','trends','stats','career']){const b=page.locator('[data-card-tab="'+tab+'"]');if(await b.count()){await b.click();await page.waitForTimeout(500);await scan('Skater '+tab)}}
+ await page.locator('[data-card-tab="trends"]').click();
+ for(const chart of ['rolling','stock','ratings','history']){
+  await page.locator('#bw-trend-select').selectOption(chart);
+  await page.waitForTimeout(250);
+  await scan('Skater trends '+chart);
+ }
+ await page.locator('#bw-trend-select').selectOption('game');
+ await page.locator('[data-card-tab="career"]').click();
  await page.setViewportSize({width:390,height:844});await scan('Skater mobile career');await page.locator('[data-card-tab="trends"]').click();await scan('Skater mobile trends');await page.setViewportSize({width:1024,height:1366});
  await page.locator('#close').click();await page.locator('#search').fill('Andrei Vasilevskiy');const g=page.locator('[data-sub="Goalies"]');if(await g.count())await g.click();await page.locator('button[data-player="Andrei Vasilevskiy"]').first().click();
  for(const tab of ['overview','trends','stats','career']){await page.locator('[data-card-tab="'+tab+'"]').click();await page.waitForTimeout(500);await scan('Goalie '+tab)}
