@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-07T19:00:00Z",
-  "updated": "2026-12-09T21:11:55Z",
+  "updated": "2026-12-10T01:11:54Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-09",
+      "source": "Tampa Bay Hockey Insider",
+      "title": "Cooper expects Cernak back against Boston; Hagel and Kucherov remain out",
+      "summary": "The coach said no other injured regulars would return Thursday and indicated a recall was likely. Wednesday practice combinations are not the expected game lineup.",
+      "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/jon-cooper-gives-a-blunt-injury-update-on-nikita-kucherov"
+    },
     {
       "kind": "reported",
       "date": "2026-12-09",
