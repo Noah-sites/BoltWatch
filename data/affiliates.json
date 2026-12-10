@@ -5,18 +5,18 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-10T00:51:34+00:00",
+        "attempted": "2026-12-10T02:57:14+00:00",
         "check_status": "ok",
-        "checked": "2026-12-10T00:51:34+00:00",
+        "checked": "2026-12-10T02:57:14+00:00",
         "data": [
           {
             "a": 5,
             "g": 1,
-            "gp": 19,
+            "gp": 20,
             "id": 7432,
             "name": "Brennan Saulnier",
             "pim": 47,
-            "pm": -7,
+            "pm": -8,
             "pos": "F",
             "shpct": 3.23,
             "sog": 31
@@ -36,14 +36,14 @@
           {
             "a": 6,
             "g": 13,
-            "gp": 19,
+            "gp": 20,
             "id": 7725,
             "name": "Aaron Luchuk",
             "pim": 2,
-            "pm": -3,
+            "pm": -4,
             "pos": "F",
-            "shpct": 25.49,
-            "sog": 51
+            "shpct": 25.0,
+            "sog": 52
           },
           {
             "gaa": 3.01,
@@ -214,14 +214,14 @@
           {
             "a": 2,
             "g": 1,
-            "gp": 15,
+            "gp": 16,
             "id": 10774,
             "name": "Andrew Bruder",
-            "pim": 4,
+            "pim": 6,
             "pm": -7,
             "pos": "F",
-            "shpct": 5.26,
-            "sog": 19
+            "shpct": 5.0,
+            "sog": 20
           },
           {
             "a": 0,
@@ -238,11 +238,11 @@
           {
             "a": 3,
             "g": 1,
-            "gp": 19,
+            "gp": 20,
             "id": 10797,
             "name": "Ethan Szmagaj",
             "pim": 4,
-            "pm": 6,
+            "pm": 5,
             "pos": "D",
             "shpct": 4.55,
             "sog": 22
@@ -262,14 +262,14 @@
           {
             "a": 8,
             "g": 0,
-            "gp": 9,
+            "gp": 10,
             "id": 11047,
             "name": "Dyllan Gill",
             "pim": 2,
-            "pm": 2,
+            "pm": 1,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 18
+            "sog": 20
           },
           {
             "a": 7,
@@ -284,13 +284,13 @@
             "sog": 50
           },
           {
-            "gaa": 2.81,
-            "gp": 11,
+            "gaa": 2.76,
+            "gp": 12,
             "id": 11084,
             "name": "Scott Ratzlaff",
             "pos": "G",
             "so": 0,
-            "sv": 0.913,
+            "sv": 0.914,
             "w": 5
           },
           {
@@ -404,22 +404,22 @@
           {
             "a": 3,
             "g": 4,
-            "gp": 7,
+            "gp": 8,
             "id": 11631,
             "name": "Liam Valente",
             "pim": 4,
-            "pm": -1,
+            "pm": -2,
             "pos": "F",
-            "shpct": 16.67,
-            "sog": 24
+            "shpct": 13.79,
+            "sog": 29
           }
         ],
-        "updated": "2026-12-07T14:47:33+00:00"
+        "updated": "2026-12-10T02:57:14+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-10T00:51:38+00:00",
+        "attempted": "2026-12-10T02:57:17+00:00",
         "check_status": "ok",
-        "checked": "2026-12-10T00:51:38+00:00",
+        "checked": "2026-12-10T02:57:17+00:00",
         "data": [
           {
             "against": 3,
@@ -631,15 +631,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 1,
             "date": "2026-12-09",
             "home": false,
             "id": 25803,
             "opponent": "Rapid City Rush",
             "result_type": "REG",
-            "score": null,
+            "score": 0,
             "start": "2026-12-10T02:05:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -1214,15 +1214,15 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-07T00:34:31+00:00"
+        "updated": "2026-12-10T02:57:17+00:00"
       },
       "standings": {
-        "attempted": "2026-12-10T00:51:36+00:00",
+        "attempted": "2026-12-10T02:57:16+00:00",
         "check_status": "ok",
-        "checked": "2026-12-10T00:51:36+00:00",
+        "checked": "2026-12-10T02:57:16+00:00",
         "data": {
           "division": "South",
-          "ga": 62,
+          "ga": 63,
           "gf": 47,
           "gp": 19,
           "l": 11,
@@ -1232,16 +1232,16 @@
           "sol": 1,
           "w": 6
         },
-        "updated": "2026-12-07T00:28:15+00:00"
+        "updated": "2026-12-10T02:57:16+00:00"
       },
       "team": "Orlando Solar Bears"
     },
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-10T00:51:24+00:00",
+        "attempted": "2026-12-10T02:57:06+00:00",
         "check_status": "ok",
-        "checked": "2026-12-10T00:51:24+00:00",
+        "checked": "2026-12-10T02:57:06+00:00",
         "data": [
           {
             "a": 2,
@@ -1602,9 +1602,9 @@
         "updated": "2026-12-08T16:46:38+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-10T00:51:28+00:00",
+        "attempted": "2026-12-10T02:57:09+00:00",
         "check_status": "ok",
-        "checked": "2026-12-10T00:51:28+00:00",
+        "checked": "2026-12-10T02:57:09+00:00",
         "data": [
           {
             "against": 0,
@@ -2402,9 +2402,9 @@
         "updated": "2026-12-07T00:34:21+00:00"
       },
       "standings": {
-        "attempted": "2026-12-10T00:51:26+00:00",
+        "attempted": "2026-12-10T02:57:07+00:00",
         "check_status": "ok",
-        "checked": "2026-12-10T00:51:26+00:00",
+        "checked": "2026-12-10T02:57:07+00:00",
         "data": {
           "division": "North",
           "ga": 65,
