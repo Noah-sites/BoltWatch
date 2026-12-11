@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-11T00:44:25+00:00",
+    "attempted": "2026-12-11T02:33:02+00:00",
     "check_status": "ok",
-    "checked": "2026-12-11T00:44:25+00:00",
+    "checked": "2026-12-11T02:33:02+00:00",
     "data": [
       {
         "a": 4,
@@ -287,9 +287,9 @@
     "updated": "2026-12-08T03:50:13+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-11T00:44:25+00:00",
+    "attempted": "2026-12-11T02:33:02+00:00",
     "check_status": "ok",
-    "checked": "2026-12-11T00:44:25+00:00",
+    "checked": "2026-12-11T02:33:02+00:00",
     "data": [
       {
         "against": 5,
@@ -611,13 +611,13 @@
         "state": "OFF"
       },
       {
-        "against": 2,
+        "against": 3,
         "date": "2026-12-10",
         "home": true,
         "id": 2026020502,
         "opponent": "Boston Bruins",
         "result_type": null,
-        "score": 0,
+        "score": 1,
         "start": "2026-12-11T00:00:00Z",
         "state": "LIVE"
       },
@@ -1216,14 +1216,14 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-11T00:44:25+00:00"
+    "updated": "2026-12-11T02:33:02+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-11T00:44:25+00:00",
+    "attempted": "2026-12-11T02:33:02+00:00",
     "check_status": "ok",
-    "checked": "2026-12-11T00:44:25+00:00",
+    "checked": "2026-12-11T02:33:02+00:00",
     "data": {
       "division": "Atlantic",
       "ga": 86,
