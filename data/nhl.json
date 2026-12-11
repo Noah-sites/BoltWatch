@@ -1,31 +1,31 @@
 {
   "players": {
-    "attempted": "2026-12-11T02:33:02+00:00",
+    "attempted": "2026-12-11T04:09:43+00:00",
     "check_status": "ok",
-    "checked": "2026-12-11T02:33:02+00:00",
+    "checked": "2026-12-11T04:09:43+00:00",
     "data": [
       {
         "a": 4,
         "g": 2,
-        "gp": 29,
+        "gp": 30,
         "id": 8474151,
         "name": "Ryan McDonagh",
-        "pm": 8,
+        "pm": 7,
         "pos": "D"
       },
       {
         "a": 15,
         "g": 7,
-        "gp": 29,
+        "gp": 30,
         "id": 8474590,
         "name": "John Carlson",
-        "pm": -2,
+        "pm": -4,
         "pos": "D"
       },
       {
         "a": 2,
         "g": 4,
-        "gp": 24,
+        "gp": 25,
         "id": 8475167,
         "name": "Victor Hedman",
         "pm": 3,
@@ -42,74 +42,74 @@
       },
       {
         "a": 1,
-        "g": 1,
-        "gp": 12,
+        "g": 2,
+        "gp": 13,
         "id": 8476826,
         "name": "Yanni Gourde",
         "pm": -5,
         "pos": "C"
       },
       {
-        "a": 3,
+        "a": 4,
         "g": 1,
-        "gp": 24,
+        "gp": 25,
         "id": 8476878,
         "name": "Zemgus Girgensons",
         "pm": 1,
         "pos": "C"
       },
       {
-        "gaa": 2.407541,
-        "gp": 22,
+        "gaa": 2.478949,
+        "gp": 23,
         "id": 8476883,
         "name": "Andrei Vasilevskiy",
         "pos": "G",
-        "sv": 0.898662,
+        "sv": 0.896926,
         "w": 13
       },
       {
         "a": 2,
         "g": 1,
-        "gp": 13,
+        "gp": 14,
         "id": 8477149,
         "name": "Scott Sabourin",
-        "pm": 4,
+        "pm": 3,
         "pos": "RW"
       },
       {
         "a": 19,
         "g": 15,
-        "gp": 29,
+        "gp": 30,
         "id": 8477404,
         "name": "Jake Guentzel",
-        "pm": 11,
+        "pm": 10,
         "pos": "C"
       },
       {
         "a": 15,
         "g": 5,
-        "gp": 26,
+        "gp": 27,
         "id": 8478010,
         "name": "Brayden Point",
-        "pm": 3,
+        "pm": 1,
         "pos": "C"
       },
       {
         "a": 9,
         "g": 0,
-        "gp": 20,
+        "gp": 21,
         "id": 8478416,
         "name": "Erik Cernak",
-        "pm": 11,
+        "pm": 9,
         "pos": "D"
       },
       {
         "a": 0,
         "g": 0,
-        "gp": 3,
+        "gp": 4,
         "id": 8478424,
         "name": "Jansen Harkins",
-        "pm": 0,
+        "pm": -1,
         "pos": "C"
       },
       {
@@ -133,19 +133,19 @@
       {
         "a": 3,
         "g": 0,
-        "gp": 26,
+        "gp": 27,
         "id": 8479705,
         "name": "Jeffrey Viel",
-        "pm": -4,
+        "pm": -5,
         "pos": "LW"
       },
       {
         "a": 11,
         "g": 4,
-        "gp": 28,
+        "gp": 29,
         "id": 8480426,
         "name": "Charle-Edouard D'Astous",
-        "pm": 3,
+        "pm": 1,
         "pos": "D"
       },
       {
@@ -160,16 +160,16 @@
       {
         "a": 0,
         "g": 0,
-        "gp": 2,
+        "gp": 3,
         "id": 8481592,
         "name": "Jakob Pelletier",
-        "pm": -1,
+        "pm": -2,
         "pos": "LW"
       },
       {
-        "a": 3,
+        "a": 4,
         "g": 7,
-        "gp": 29,
+        "gp": 30,
         "id": 8481624,
         "name": "Ilya Mikheyev",
         "pm": 0,
@@ -178,7 +178,7 @@
       {
         "a": 4,
         "g": 0,
-        "gp": 18,
+        "gp": 19,
         "id": 8481719,
         "name": "Max Crozier",
         "pm": 2,
@@ -196,16 +196,16 @@
       {
         "a": 3,
         "g": 2,
-        "gp": 26,
+        "gp": 27,
         "id": 8482201,
         "name": "Gage Goncalves",
-        "pm": -6,
+        "pm": -8,
         "pos": "C"
       },
       {
         "a": 0,
         "g": 1,
-        "gp": 4,
+        "gp": 5,
         "id": 8482518,
         "name": "Lucas Mercuri",
         "pm": 1,
@@ -214,10 +214,10 @@
       {
         "a": 1,
         "g": 0,
-        "gp": 29,
+        "gp": 30,
         "id": 8482655,
         "name": "J.J. Moser",
-        "pm": 0,
+        "pm": 1,
         "pos": "D"
       },
       {
@@ -284,12 +284,12 @@
         "pos": "RW"
       }
     ],
-    "updated": "2026-12-08T03:50:13+00:00"
+    "updated": "2026-12-11T04:09:43+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-11T02:33:02+00:00",
+    "attempted": "2026-12-11T04:09:43+00:00",
     "check_status": "ok",
-    "checked": "2026-12-11T02:33:02+00:00",
+    "checked": "2026-12-11T04:09:43+00:00",
     "data": [
       {
         "against": 5,
@@ -611,15 +611,15 @@
         "state": "OFF"
       },
       {
-        "against": 3,
+        "against": 5,
         "date": "2026-12-10",
         "home": true,
         "id": 2026020502,
         "opponent": "Boston Bruins",
-        "result_type": null,
+        "result_type": "REG",
         "score": 1,
         "start": "2026-12-11T00:00:00Z",
-        "state": "LIVE"
+        "state": "OFF"
       },
       {
         "against": null,
@@ -1216,25 +1216,25 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-11T02:33:02+00:00"
+    "updated": "2026-12-11T04:09:43+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-11T02:33:02+00:00",
+    "attempted": "2026-12-11T04:09:43+00:00",
     "check_status": "ok",
-    "checked": "2026-12-11T02:33:02+00:00",
+    "checked": "2026-12-11T04:09:43+00:00",
     "data": {
       "division": "Atlantic",
-      "ga": 86,
-      "gf": 93,
-      "gp": 29,
-      "l": 9,
+      "ga": 91,
+      "gf": 94,
+      "gp": 30,
+      "l": 10,
       "otl": 3,
       "pts": 37,
       "rank": 3,
       "w": 17
     },
-    "updated": "2026-12-09T02:53:13+00:00"
+    "updated": "2026-12-11T04:09:43+00:00"
   }
 }
