@@ -1,8 +1,24 @@
 {
   "schema": 1,
-  "checked": "2026-12-07T19:00:00Z",
-  "updated": "2026-12-10T13:11:51Z",
+  "checked": "2026-12-11T15:53:13.559Z",
+  "updated": "2026-12-11T15:53:13.559Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-11",
+      "source": "NHL.com",
+      "title": "Gourde scores in 5–1 loss to Boston",
+      "summary": "Boston won Dec. 10. Yanni Gourde scored Tampa Bay’s only goal, and Andrei Vasilevskiy made 26 saves.",
+      "url": "https://www.nhl.com/news/boston-bruins-tampa-bay-lightning-game-recap-december-10-2026"
+    },
+    {
+      "kind": "official",
+      "date": "2026-12-10",
+      "source": "Tampa Bay Lightning",
+      "title": "Jansen Harkins recalled from Syracuse",
+      "summary": "Tampa Bay brought the forward back from its AHL affiliate before the Boston game.",
+      "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-recall-forward-jansen-harkins-from-ahl-syracuse-crunch"
+    },
     {
       "kind": "reported",
       "date": "2026-12-10",
@@ -82,14 +98,6 @@
       "title": "December trade board revisits Kucherov situation",
       "summary": "Trade-market analysis discusses the winger's future after his October trade request; no completed trade is reported.",
       "url": "https://bleacherreport.com/articles/25539073-br-nhl-trade-block-big-board-featuring-matvei-michkov-quinn-hughes-and-more-december-2026"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-11-02",
-      "source": "Sportsnet",
-      "title": "Kucherov explains his trade request",
-      "summary": "The winger addressed reporters about his relationship with the organization. Tampa Bay's general manager had previously said he did not intend to move him.",
-      "url": "https://www.sportsnet.ca/nhl/article/lightnings-kucherov-says-trade-request-was-due-to-poor-communication-and-respect/"
     }
   ]
 }
