@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-12T04:11:54Z",
+  "updated": "2026-12-12T13:12:00Z",
   "stories": [
+    {
+      "kind": "official",
+      "date": "2026-12-11",
+      "source": "Syracuse Crunch",
+      "title": "James extends goal streak to five games",
+      "summary": "Dominic James and Nick Abruzzese each recorded a goal and an assist in Syracuse's 4–2 defeat to Utica.",
+      "url": "https://syracusecrunch.com/news/2026/12/11/syracuse-crunch-crunch-fall-to-comets-4-2.aspx"
+    },
     {
       "kind": "reported",
       "date": "2026-12-11",
@@ -82,14 +90,6 @@
       "title": "Victor Hedman set to return against Columbus",
       "summary": "The league reports that Hedman took part in the morning skate and is expected back following a lower-body injury.",
       "url": "https://frontend.d3.nhle.com/news/nhl-status-report-news-and-notes-december-7-2026"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-07",
-      "source": "Tampa Bay Lightning",
-      "title": "Lightning open three-game homestand",
-      "summary": "The Blue Jackets visit Tampa Bay on Monday to begin the home stretch.",
-      "url": "https://www.nhl.com/lightning/news/nuts-bolts-opening-a-three-game-homestand-dec-7-2026"
     },
     {
       "kind": "rumor",
