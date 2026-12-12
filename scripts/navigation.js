@@ -6,7 +6,7 @@
   ['Players',[['Roster Stats','index.html#roster'],['Compare','compare.html'],['Stock Watch','index.html#bw-trending'],['Watchlist','watchlist.html']]],
   ['Team',[['Standings & Schedule','teams.html'],['Line Combos','lines.html'],['Injury Report','injuries.html'],['Game Center','game.html'],['Franchise','history.html']]],
   ['Analytics',[['Shot Maps','shot-maps.html'],['Predictions','predictions.html'],['Opponent Scouting','teams.html?view=opponent#schedule-body']]],
-  ['Front Office',[['Salary Cap','cap.html'],['Draft Capital','draft-capital.html'],['Scouting','scouting.html']]],
+  ['Front Office',[['Salary Cap','cap.html'],['Draft Capital','draft-capital.html'],['Scouting','scouting.html'],['Roster simulator','gm.html']]],
   ['News',[['News & Rumors','news.html']]]
  ];
  const el=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label)n.textContent=label;return n};

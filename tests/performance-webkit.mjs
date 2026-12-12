@@ -13,7 +13,7 @@ try {
  // Keep public data requests deterministic by using the checked-out snapshots.
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
-   if(['nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json','predictions.json','roster-snapshot.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
+   if(['draft-capital.json','nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json','predictions.json','roster-snapshot.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
    if(file==='franchise-history.json'||/^history-\d{4}\.json$/.test(file))return route.fulfill({status:fs.existsSync('data/'+file)?200:404,contentType:'application/json',body:fs.existsSync('data/'+file)?fs.readFileSync('data/'+file,'utf8'):'{}',headers:{'access-control-allow-origin':'*'}});
    return route.continue();
  });
@@ -309,6 +309,22 @@ try {
    await page.locator('#output table').first().waitFor();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Franchise '+v);
  }
+ await go('gm.html');
+ await page.locator('#toggle').waitFor();
+ const before=await page.locator('.lead').textContent();
+ await page.click('#toggle');
+ const after=await page.locator('.lead').textContent();
+ assert.notEqual(before,after);
+ await page.fill('#name','Browser test');
+ await page.click('#save');
+ await page.click('#undo');
+ assert.equal(await page.locator('.lead').textContent(),before);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.selectOption('#slot','0');
+ await page.click('#restore');
+ assert.equal(await page.locator('.lead').textContent(),after);
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'GM mobile');
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
 } finally {await browser.close()}
