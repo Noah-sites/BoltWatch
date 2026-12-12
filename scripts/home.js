@@ -22,7 +22,16 @@ function schedule(feed){if(!Array.isArray(feed?.data)||feed.data.length<70||!Num
 const final=g=>['FINAL','OFF'].includes(g.state)&&finite(g.score)&&finite(g.against);
 const today=day(new Date());const upcoming=all.filter(g=>!final(g)&&!['PPD','CNCL','LIVE','CRIT'].includes(g.state)&&g.date>=today).slice(0,8);const last=all.filter(final).at(-1);
 q('bw-h-games').innerHTML=upcoming.length?upcoming.map((g,i)=>game(g,i===0,false)).join(''):'<p class="bw-h-note">No upcoming games in the published schedule.</p>';if(last)q('bw-h-last').innerHTML=game(last,false,true);
-const g=upcoming[0];if(g){const c=code(g.opponent),other='<div>'+crest(c,'bw-h-matchlogo')+'<strong>'+esc(c||g.opponent)+'</strong></div>',tbl='<div>'+crest('TBL','bw-h-matchlogo')+'<strong>TBL</strong></div>';q('bw-h-matchteams').innerHTML=(g.home?other:tbl)+'<span>AT</span>'+(g.home?tbl:other);q('bw-h-match-label').textContent=date(g.start)+(g.home?' · Tampa, FL':' · Away');q('bw-h-matchtime').textContent=time(g.start)+' ET';q('bw-h-preview-date').textContent='Next matchup · '+date(g.start);q('bw-h-preview-head').textContent='Lightning '+(g.home?'host ':'visit ')+g.opponent;q('bw-h-preview-copy').textContent='See the latest published schedule and the separately dated projected lineup report.';}
+const g=BWGame.featured(all);if(g){const c=code(g.opponent),other='<div>'+crest(c,'bw-h-matchlogo')+'<strong>'+esc(c||g.opponent)+'</strong></div>',tbl='<div>'+crest('TBL','bw-h-matchlogo')+'<strong>TBL</strong></div>';q('bw-h-matchteams').innerHTML=(g.home?other:tbl)+'<span>AT</span>'+(g.home?tbl:other);q('bw-h-match-label').textContent=date(g.start)+(g.home?' · Tampa, FL':' · Away');q('bw-h-matchtime').textContent=time(g.start)+' ET';q('bw-h-preview-date').textContent='Next matchup · '+date(g.start);q('bw-h-preview-head').textContent='Lightning '+(g.home?'host ':'visit ')+g.opponent;const phase=BWGame.phase(g),done=final(g),live=BWGame.live(g);
+ const copy=q('bw-h-preview-copy'),link=copy.nextElementSibling;
+ link.href=q('bw-h-matchteams').closest('a').href='game.html?id='+g.id;
+ link.textContent=done?'Read game report →':'Open Game Center →';
+ q('bw-h-preview-date').textContent=phase+' · '+date(g.start);
+ if(done||live){
+   q('bw-h-matchtime').textContent=phase+' · TBL '+(g.score??'—')+'–'+(g.against??'—');
+   q('bw-h-preview-head').textContent='Lightning '+(g.home?'vs. ':'at ')+g.opponent;
+ }
+ copy.textContent=(done?'Review the result, original forecast and available game stats. ':live?'Scores can be delayed. ':'Check the matchup and projected lineup. ')+(feed.checked?'Schedule checked '+BoltWatchFeed.stamp(feed.checked):'Check time unavailable.');}
 lastSchedule=Date.parse(feed.updated);stamps['NHL schedule']=feed.updated;}
 // Rank from the dated NHL team snapshot, not the mutable roster or affiliate views.
 let lastLeaders=0;

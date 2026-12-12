@@ -165,7 +165,7 @@ try {
  const shots=goalieGames.reduce((s,g)=>s+g.shotsAgainst,0),ga=goalieGames.reduce((s,g)=>s+g.goalsAgainst,0);
  assert.equal(await page.locator('#bw-rolling .bwt-kpis strong').first().textContent(),(100*(shots-ga)/shots).toFixed(1)+'%','Weighted goalie rolling save percentage');
  // Smoke-test all major secondary pages using deterministic published snapshots.
- const go=async file=>{const response=await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});assert.ok(response?.ok(),file+' loads');assert.ok(await page.locator('nav.site-nav a').count()>=8,file+' navigation');};
+ const go=async file=>{const response=await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});assert.ok(response?.ok(),file+' loads');assert.equal(await page.locator('nav.site-nav .bw-nav-group').count(),6,file+' navigation groups');assert.ok(await page.locator('nav.site-nav a[aria-current="page"]').count(),file+' active link');};
  await go('teams.html');
  await page.locator('#schedule-body tr').first().waitFor();
  await page.locator('[data-filter="TBL"]').click();
@@ -295,6 +295,12 @@ try {
  assert.match(await page.locator('#pred-training').textContent(),/Home-team baseline/);
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Predictions fit phone viewport');
+ await page.setViewportSize(originalViewport);
+ await go('game.html?id='+Object.keys(shotDoc.games)[0]);
+ await page.locator('#output svg').waitFor();
+ assert.ok(await page.locator('#fixture option').count()>=84);
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Game Center phone width');
  await page.setViewportSize(originalViewport);
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
