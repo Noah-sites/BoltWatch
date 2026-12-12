@@ -47,7 +47,7 @@ try{
  const siteNav=page.getByRole('navigation',{name:'Site navigation',exact:true});
  await siteNav.getByRole('link',{name:'Players',exact:true}).click();
  await siteNav.getByRole('link',{name:'Roster Stats',exact:true}).click();
- await page.waitForURL('**/index.html#roster');await page.locator('#roster').waitFor();await scan('Roster');
+ await page.waitForURL('**/index.html#roster',{waitUntil:'domcontentloaded'});await page.locator('#roster').waitFor();await scan('Roster');
  const key=page.locator('#stat-key');if(await key.count()){await key.evaluate(e=>{if(e.tagName==='DETAILS')e.open=true});await scan('Roster stat key')}
  const injury=page.locator('#injury-report');if(await injury.count()){await injury.evaluate(e=>e.open=true);await scan('Roster injury report')}
  const advanced=page.locator('#advanced-toggle');if(await advanced.count())await advanced.evaluate(e=>{if(!e.checked){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}});

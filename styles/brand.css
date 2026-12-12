@@ -56,3 +56,5 @@ body>nav.bw-sticky-tabs.bw-grouped a:hover,header nav.site-nav.bw-grouped a:hove
 .bw-feed-status{margin:2rem auto;padding:1rem 0;border-top:1px solid #8194ab;font-size:.85rem;line-height:1.65}
 .bw-feed-status summary{cursor:pointer;font-weight:700}
 .bw-feed-status span{display:block;white-space:normal}
+.bw-grades{font-size:13px;color:#cce3ff;margin:12px 16px;line-height:1.55}
+.bw-grades summary{cursor:pointer}

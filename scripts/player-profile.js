@@ -8,6 +8,7 @@ function bwCardTabs(d,p,l){
  }
  card.insertBefore(nav,body);for(const [key] of specs)card.insertBefore(panels[key],foot);
  panels.overview.append(body);
+ if(l?.league==='NHL')window.BWGrades?.mount(panels.overview,p,Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0));
  const fallback=document.createElement('p');fallback.className='bwpc-overview-fallback';fallback.textContent=l?.league==='NHL'?'Performance percentiles are shown when a sufficient sample is available.':'See Stats for season totals and available advanced metrics.';panels.overview.append(fallback);
  if(panels.micro&&micro){
   panels.micro.append(micro);

@@ -20,6 +20,11 @@ $('pred-schedule').innerHTML=doc.upcoming.slice(0,10).map(g=>'<tr><td>'+esc(g.da
 $('pred-playoffs').innerHTML=[['Make playoffs','playoffs'],['Win division','division'],['Reach Stanley Cup Final','final'],['Win Stanley Cup','cup']].map(([label,key])=>'<div class="pred-bar-row"><div><span>'+label+'</span><strong>'+pct(p[key])+'</strong></div><div class="pred-track"><i style="width:'+p[key]*100+'%"></i></div></div>').join('')+'<div class="pred-stat">'+stat(num(p.meanPoints,1),'EXPECTED POINTS')+stat(p.p10+'–'+p.p90,'80% SIMULATION RANGE')+stat(p.runs.toLocaleString('en-US'),'SIMULATIONS')+'</div>';
 $('pred-training').innerHTML='<div class="pred-stat">'+stat(pct(b.accuracy),'WINNER ACCURACY')+stat(num(b.brier,4),'BRIER SCORE')+stat(b.n.toLocaleString('en-US'),'HELD-OUT GAMES')+'</div><p class="pred-note">Home-team baseline: '+pct(t.baseline.accuracy)+' accuracy · Brier '+num(t.baseline.brier,4)+'. Lower Brier is better. Trained on '+t.trainGames.toLocaleString('en-US')+' games from 2023–24 and 2024–25; tested chronologically on 2025–26, excluding the first five games per team.</p>'+calibration(b);
 $('pred-live').innerHTML='<div class="pred-stat">'+stat(pct(l.accuracy),'LIVE ACCURACY')+stat(num(l.brier,4),'LIVE BRIER SCORE')+stat(l.n,'SETTLED PREDICTIONS')+'</div>'+calibration(l);
+if(p.seeds&&p.atlantic?.length===8){
+ $('pred-playoffs').insertAdjacentHTML('beforeend','<p class="pred-note">Atlantic finish · '+p.atlantic.map((v,i)=>'#'+(i+1)+' '+pct(v)).join(' · ')+'</p><p class="pred-note">Playoff seed · '+['A1','A2','A3','WC1','WC2','Out'].map(k=>k+' '+pct(p.seeds[k])).join(' · ')+'</p>');
+}
+$('pred-training').insertAdjacentHTML('beforeend','<p class="pred-note">Log loss '+num(b.logLoss,4)+' · home baseline '+num(t.baseline.logLoss,4)+' · even odds 0.6931 (Brier 0.2500). Lower is better.</p>');
+$('pred-live').insertAdjacentHTML('beforeend','<p class="pred-note">Locked forecast log loss '+num(l.logLoss,4)+'</p>');
 $('pred-player-date').textContent='Player totals as of '+date(doc.coverage.playerSnapshot)+'.';
 $('pred-sort').onchange=e=>{sort=e.target.value;projections()};projections();archive();
 }

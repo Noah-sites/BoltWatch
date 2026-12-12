@@ -176,7 +176,7 @@ def simulate(games,hist,w,divisions,ot_rate,n=4000):
     for t,d in divisions.items():divisions_by[d].append(t)
     east=[d for d in divisions_by if d in ("Atlantic","Metropolitan")];west=[d for d in divisions_by if d in ("Central","Pacific")]
     if len(east)!=2 or len(west)!=2 or any(len(v)!=8 for v in divisions_by.values()):raise ValueError("Unexpected division alignment")
-    hits=Counter();points=[]
+    hits=Counter();points=[];seeds=Counter();places=Counter()
     for _ in range(n):
         st={t:v[:] for t,v in base.items()}
         for h,a,p in fixtures:
@@ -194,6 +194,12 @@ def simulate(games,hist,w,divisions,ot_rate,n=4000):
         for conf in [east,west]:
             ranked=[order(divisions_by[d]) for d in conf];tops=[r[0] for r in ranked];wc=order(ranked[0][3:]+ranked[1][3:])[:2]
             qualified=ranked[0][:3]+ranked[1][:3]+wc
+            for division in ranked:
+                if "TBL" in division:
+                    place=division.index("TBL")+1
+                    places[place]+=1
+                    seed=("A"+str(place) if place<=3 else "WC"+str(wc.index("TBL")+1) if "TBL" in wc else "Out")
+                    seeds[seed]+=1
             if "TBL" in qualified:hits["playoffs"]+=1
             if "TBL" in tops:hits["division"]+=1
             top=order(tops)[0];half=[]
@@ -204,7 +210,8 @@ def simulate(games,hist,w,divisions,ot_rate,n=4000):
             if finalist=="TBL":hits["final"]+=1
         if series(*brackets)=="TBL":hits["cup"]+=1
     points.sort()
-    return {"runs":n,"playoffs":hits["playoffs"]/n,"division":hits["division"]/n,"final":hits["final"]/n,"cup":hits["cup"]/n,"meanPoints":sum(points)/n,"p10":points[int(n*.1)],"p90":points[int(n*.9)],"remainingGames":len(remaining),"otRate":ot_rate}
+    if sum(seeds.values())!=n or n-seeds["Out"]!=hits["playoffs"]:raise ValueError("Seed mismatch")
+    return {"seeds":{k:seeds[k]/n for k in ("A1","A2","A3","WC1","WC2","Out")},"atlantic":[places[i]/n for i in range(1,9)],"runs":n,"playoffs":hits["playoffs"]/n,"division":hits["division"]/n,"final":hits["final"]/n,"cup":hits["cup"]/n,"meanPoints":sum(points)/n,"p10":points[int(n*.1)],"p90":points[int(n*.9)],"remainingGames":len(remaining),"otRate":ot_rate}
 def scouting_snapshot(games,mp,standings,now):
     # Season standings and score-reconciled MoneyPuck data; no imputation.
     profiles={}
@@ -255,11 +262,22 @@ def main():
     current=json.loads(Path("data/nhl.json").read_text())
     careers=json.loads(Path("data/player-careers.json").read_text())
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
-    archive=old.get("archive",{}) if old.get("model")==MODEL else {}
+    if old and (old.get("model")!=MODEL or old.get("season")!=20262027):
+        raise ValueError("Archive needs explicit model or season migration")
+    if sum(g["final"] for g in games)<old.get("coverage",{}).get("leagueGames",0):
+        raise ValueError("League results regressed")
+    if any(sum(t in (g["home"],g["away"]) for g in games)!=84 for t in TEAMS):
+        raise ValueError("Incomplete 2026 schedule")
+    archive=old.get("archive",{})
+    if any(datetime.fromisoformat(r["recorded"])>=datetime.fromisoformat(r["start"].replace("Z","+00:00")) for r in archive.values()):
+        raise ValueError("Invalid forecast lock")
     upcoming=[]
     for g in games:
         if "TBL" not in (g["home"],g["away"]):continue
         ident=str(g["id"]);home=g["home"]=="TBL";op=g["away"] if home else g["home"];prev=archive.get(ident)
+        if prev and (prev["opponent"]!=op or prev["home"]!=home or prev["start"]!=g["start"]):
+            # A reschedule needs review. Never score a stale lock as a matching fixture.
+            prev=None
         if g["final"] and prev:
             prev["actual"]=int((g["h"]>g["a"])==home);prev["score"]=[g["h"] if home else g["a"],g["a"] if home else g["h"]]
         if g["final"] or g["state"] not in ("FUT","PRE") or datetime.fromisoformat(g["start"].replace("Z","+00:00"))<=now:continue
@@ -270,7 +288,7 @@ def main():
         # First published pregame prediction is immutable; later forecasts are separate.
         if ident not in archive and (datetime.fromisoformat(g["start"].replace("Z","+00:00"))-now).total_seconds()<=7*86400:
             archive[ident]=dict(row)
-        if ident in archive:row["recordedProbability"]=archive[ident]["probability"]
+        if prev or archive.get(ident,{}).get("start")==g["start"]:row["recordedProbability"]=archive[ident]["probability"]
         upcoming.append(row)
     live=metrics([(r["probability"],r["actual"]) for r in archive.values() if "actual" in r])
     # Projection uses current TBL published totals, and official remaining team games.

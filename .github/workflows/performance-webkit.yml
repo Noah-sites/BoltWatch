@@ -38,6 +38,7 @@ jobs:
           python3 tests/audit-repo.py
           node tests/data-loader.mjs
           python3 tests/feeds.py
+          python3 tests/intelligence.py
           for f in tests/bw*.mjs; do node "$f"; done
       - name: Test iPad-size WebKit rendering
         run: |

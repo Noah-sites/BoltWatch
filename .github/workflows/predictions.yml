@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'scripts/build-predictions.py'
+      - 'scripts/check_calibration.py'
       - '.github/workflows/predictions.yml'
 permissions:
   contents: write
@@ -38,3 +39,6 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Independently check calibration on model edits
+        if: github.event_name == 'push'
+        run: python3 scripts/check_calibration.py

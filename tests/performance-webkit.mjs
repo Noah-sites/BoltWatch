@@ -47,7 +47,7 @@ try {
  const siteNav=page.getByRole('navigation',{name:'Site navigation',exact:true});
  await siteNav.getByRole('link',{name:'Players',exact:true}).click();
  await siteNav.getByRole('link',{name:'Roster Stats',exact:true}).click();
- await page.waitForURL('**/index.html#roster');
+ await page.waitForURL('**/index.html#roster',{waitUntil:'domcontentloaded'});
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
