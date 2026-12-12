@@ -105,9 +105,14 @@ def schedule(j):
         state = g.get("gameState","")
         hs, aws = h.get("score"), a.get("score")
         require((hs is None or integer(hs,0,100)) and (aws is None or integer(aws,0,100)), "bad score")
+        require(state in ("FUT","PRE","LIVE","CRIT","OFF","FINAL","PPD","CNCL"), "unknown game state")
+        if state in ("OFF","FINAL","LIVE","CRIT"):
+            require(hs is not None and aws is not None, "missing score")
+        if state in ("OFF","FINAL"):
+            require(hs != aws, "tied final")
         result_type = g.get("gameOutcome", {}).get("lastPeriodType")
         out.append(dict(id=ident,date=date,start=start,home=home,opponent=opponent,state=state,score=hs if home else aws,against=aws if home else hs, result_type=result_type if result_type in ("REG","OT","SO") else None))
-    require(len(out) >= 70, "incomplete regular season schedule")
+    require(len(out) == 84, "incomplete regular season schedule")
     return sorted(out, key=lambda g:(g["date"],g["start"],g["id"]))
 
 NORMALIZERS = {"players": players, "standings": standings, "schedule": schedule}
@@ -118,13 +123,17 @@ def guard(key, old, new):
     if key == "standings":
         require(new["gp"] >= old["gp"], "standings games played regressed")
     elif key == "players":
+        require({p["id"] for p in old if p["gp"]} <= {p["id"] for p in new}, "previous TBL appearances missing")
         before = {p["id"]:p for p in old}
         for p in new:
             require(p["id"] not in before or p["gp"] >= before[p["id"]]["gp"], "player games played regressed")
     elif key == "schedule":
         previous = {g["id"]:g for g in old}
         current = {g["id"]:g for g in new}
+        require(previous.keys() <= current.keys(), "schedule lost fixtures")
         for ident, g in previous.items():
+            if g["state"] in ("LIVE","CRIT"):
+                require(current[ident]["state"] not in ("FUT","PRE"), "live game regressed")
             if g["state"] in ("FINAL","OFF"):
                 require(ident in current and current[ident]["state"] in ("FINAL","OFF"), "completed game disappeared or regressed")
 

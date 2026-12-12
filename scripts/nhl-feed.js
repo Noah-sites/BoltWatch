@@ -28,7 +28,7 @@ window.BoltWatchAffiliates = (() => {
   const keys=['players','standings','schedule'];
   const valid=t=>Number.isFinite(Date.parse(t));
   function paint(id,label,feeds,cadence){
-    const footer=document.querySelector('.bw-update-footer');
+    const footer=document.querySelector('.bw-feed-status,.bw-update-footer');
     if(!footer)return;
     let el=document.getElementById(id);
     if(!el){el=document.createElement('span');el.id=id;el.className='pill';footer.appendChild(el)}
@@ -46,6 +46,13 @@ window.BoltWatchAffiliates = (() => {
     paint('bw-health-nhl','NHL',results[0].status==='fulfilled'?results[0].value:null,10);
     for(const [code,label] of [['SYR','AHL'],['ORL','ECHL']])paint('bw-health-'+code,label,results[1].status==='fulfilled'?results[1].value.teams?.[code]:null,20);
   }
-  function start(){if(document.querySelector('.bw-update-footer')){refresh();BoltWatchFeed.watch(refresh)}}
+  function start(){
+    if(document.querySelector('.bw-update-footer')){refresh();BoltWatchFeed.watch(refresh);return}
+    const details=document.createElement('details'),title=document.createElement('summary');
+    details.className='bw-feed-status';title.textContent='League feed status · editorial dates shown separately';
+    details.append(title);(document.querySelector('main')||document.body).append(details);
+    details.ontoggle=()=>{if(details.open)refresh()};
+    BoltWatchFeed.watch(()=>{if(details.open)refresh()});
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

@@ -2,6 +2,11 @@ name: BoltWatch affiliate data refresh
 on:
   schedule:
     - cron: '7,27,47 * * * *'
+  workflow_call:
+    inputs:
+      catch_up:
+        type: boolean
+        default: false
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,7 +30,9 @@ jobs:
       - name: Validate collector syntax
         run: python3 -m py_compile scripts/update_affiliates.py
       - name: Collect affiliate data
-        run: python3 scripts/update_affiliates.py
+        run: |
+          if [ "${{ inputs.catch_up }}" = "true" ] && python3 scripts/feed_fresh.py affiliates 35; then exit 0; fi
+          python3 scripts/update_affiliates.py
       - name: Commit changed data only
         run: |
           if [ -z "$(git status --porcelain -- data/affiliates.json)" ]; then

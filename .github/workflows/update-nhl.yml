@@ -2,6 +2,11 @@ name: BoltWatch NHL data refresh
 on:
   schedule:
     - cron: '3,13,23,33,43,53 * * * *'
+  workflow_call:
+    inputs:
+      catch_up:
+        type: boolean
+        default: false
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,7 +30,9 @@ jobs:
       - name: Validate collector syntax
         run: python3 -m py_compile scripts/update_nhl.py
       - name: Collect official NHL data
-        run: python3 scripts/update_nhl.py
+        run: |
+          if [ "${{ inputs.catch_up }}" = "true" ] && python3 scripts/feed_fresh.py nhl 18; then exit 0; fi
+          python3 scripts/update_nhl.py
       - name: Commit changed data only
         run: |
           if [ -z "$(git status --porcelain -- data/nhl.json)" ]; then

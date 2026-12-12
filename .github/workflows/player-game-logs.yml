@@ -14,6 +14,16 @@ concurrency:
   group: boltwatch-game-logs
   cancel-in-progress: false
 jobs:
+  catch-nhl:
+    if: github.event_name == 'schedule'
+    uses: ./.github/workflows/update-nhl.yml
+    with:
+      catch_up: true
+  catch-affiliates:
+    if: github.event_name == 'schedule'
+    uses: ./.github/workflows/update-affiliates.yml
+    with:
+      catch_up: true
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 12

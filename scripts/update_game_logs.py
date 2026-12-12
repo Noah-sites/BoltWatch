@@ -34,11 +34,13 @@ def get(player):
             if not isinstance(game.get("gameId"), int) or not game.get("gameDate"):
                 continue
             item = {k: game[k] for k in fields if k in game}
+            if game["gameId"] in unique or str(game["gameId"])[:6] != str(season)[:4]+"02":
+                raise ValueError("Duplicate or out-of-season game")
             unique[game["gameId"]] = item
         games = sorted(unique.values(), key=lambda g: (g["gameDate"], g["gameId"]))
         # Do not replace a nonempty valid log with a transient empty response.
         prior = previous.get(pid, {})
-        if prior.get("games") and len(games) < len(prior["games"]):
+        if any(g["gameId"] not in unique for g in prior.get("games", [])):
             raise ValueError("Shorter than prior snapshot")
         return pid, {"name": player["name"], "updated": stamp, "games": games}, True
     except Exception as exc:

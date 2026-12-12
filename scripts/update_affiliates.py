@@ -188,6 +188,7 @@ def guard(key,prior,new):
     if key=="standings":need(new["gp"]>=prior["gp"],"standings regressed")
     elif key=="players":
         old={p["id"]:p for p in prior}
+        need(len(new)>=len(prior)*.85,"abrupt roster truncation")
         need(all(p["id"] not in old or p["gp"]>=old[p["id"]]["gp"] for p in new),"player GP regressed")
     else:
         now={g["id"]:g for g in new}

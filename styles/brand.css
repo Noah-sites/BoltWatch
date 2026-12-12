@@ -52,3 +52,7 @@ body>nav.bw-sticky-tabs.bw-grouped a:hover,header nav.site-nav.bw-grouped a:hove
 .site-nav.bw-grouped a:focus-visible{outline:2px solid #83c6ff;outline-offset:-3px}
 #roster,#bw-trending,#draft-capital,#schedule-body{scroll-margin-top:160px}
 @media(max-width:600px){body>nav.bw-sticky-tabs.bw-grouped a,header nav.site-nav.bw-grouped a{padding:9px 10px;font-size:11px}}
+
+.bw-feed-status{margin:2rem auto;padding:1rem 0;border-top:1px solid #8194ab;font-size:.85rem;line-height:1.65}
+.bw-feed-status summary{cursor:pointer;font-weight:700}
+.bw-feed-status span{display:block;white-space:normal}
