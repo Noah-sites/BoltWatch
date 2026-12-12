@@ -44,7 +44,10 @@ try{
  }
  async function go(path){await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded'});await page.waitForTimeout(700)}
  await go('index.html');await page.locator('#bw-trending .bwt-home-row').first().waitFor({timeout:20000});await scan('Home');
- await page.locator('#bw-roster-tab').click();await page.locator('#roster').waitFor();await scan('Roster');
+ const siteNav=page.getByRole('navigation',{name:'Site navigation',exact:true});
+ await siteNav.getByRole('link',{name:'Players',exact:true}).click();
+ await siteNav.getByRole('link',{name:'Roster Stats',exact:true}).click();
+ await page.waitForURL('**/index.html#roster');await page.locator('#roster').waitFor();await scan('Roster');
  const key=page.locator('#stat-key');if(await key.count()){await key.evaluate(e=>{if(e.tagName==='DETAILS')e.open=true});await scan('Roster stat key')}
  const injury=page.locator('#injury-report');if(await injury.count()){await injury.evaluate(e=>e.open=true);await scan('Roster injury report')}
  const advanced=page.locator('#advanced-toggle');if(await advanced.count())await advanced.evaluate(e=>{if(!e.checked){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}});
