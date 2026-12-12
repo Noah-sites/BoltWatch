@@ -1,0 +1,40 @@
+name: Paired WebKit benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tests/measure.mjs', '.github/workflows/measure.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps webkit
+      - name: Measure original and current code against identical feeds
+        run: |
+          baseline=a38496753d884f6d3b5fc58a1ef43b121517e89e
+          git fetch --depth=1 origin "$baseline"
+          mkdir "$RUNNER_TEMP/before"
+          git archive "$baseline" | tar -x -C "$RUNNER_TEMP/before"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/before" >/dev/null 2>&1 &
+          node tests/measure.mjs
+      - name: Observe public Pages status independently of benchmark
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          from pathlib import Path
+          for page in ['index.html','game.html','history.html','gm.html','about.html','sitemap.xml']:
+              try:
+                  with urlopen('https://noah-sites.github.io/BoltWatch/'+page,timeout=10) as r:
+                      print('PUBLIC',page,r.status,'matches checkout',r.read()==Path(page).read_bytes())
+              except OSError as error:
+                  print('PUBLIC',page,str(error))
+          PY

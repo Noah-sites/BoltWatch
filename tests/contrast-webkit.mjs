@@ -65,7 +65,7 @@ try{
  await page.setViewportSize({width:390,height:844});await scan('Skater mobile career');await page.locator('[data-card-tab="trends"]').click();await scan('Skater mobile trends');await page.setViewportSize({width:1024,height:1366});
  await page.locator('#close').click();await page.locator('#search').fill('Andrei Vasilevskiy');const g=page.locator('[data-sub="Goalies"]');if(await g.count())await g.click();await page.locator('button[data-player="Andrei Vasilevskiy"]').first().click();
  for(const tab of ['overview','trends','stats','career']){await page.locator('[data-card-tab="'+tab+'"]').click();await page.waitForTimeout(500);await scan('Goalie '+tab)}
- for(const path of ['teams.html','lines.html','injuries.html','cap.html','scouting.html','news.html','compare.html']){
+ for(const path of ['game.html','history.html','gm.html','about.html','teams.html','lines.html','injuries.html','cap.html','scouting.html','news.html','compare.html']){
   await go(path);if(path==='compare.html')await page.locator('#cmp-results').waitFor({state:'visible'});await scan(path);
   if(path==='scouting.html'){const p=page.locator('#players [data-player]').first();await p.waitFor();await p.click();await scan('Scouting profile')}
   if(path==='compare.html'){await page.locator('[data-cmp-mode="goalies"]').click();await scan('Compare goalies');await page.setViewportSize({width:390,height:844});await scan('Compare mobile');await page.setViewportSize({width:1024,height:1366})}

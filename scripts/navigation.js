@@ -12,6 +12,7 @@
  const el=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label)n.textContent=label;return n};
  const page=()=>location.pathname.split('/').pop()||'index.html';
  const route=()=>{const p=page(),h=location.hash,v=new URLSearchParams(location.search).get('view');if(p==='index.html')return h==='#bw-trending'?[1,2]:h==='#roster'||h==='#stat-key'?[1,v==='watchlist'?3:0]:[0,0];if(p==='teams.html')return v==='opponent'?[3,2]:[2,0];if(p==='scouting.html')return [4,2];for(let g=1;g<groups.length;g++)for(let t=0;t<groups[g][1].length;t++)if(groups[g][1][t][1]===p)return [g,t];return [0,0]};
+ if(['about.html','news.html'].includes(page()))groups[5][1].push(['About','about.html']);
  const primary=el('div','bw-nav-primary'),secondary=el('div','bw-nav-secondary');secondary.id='bw-nav-secondary';
  nav.classList.add('bw-grouped');nav.replaceChildren(primary,secondary);
  let selected=route()[0];

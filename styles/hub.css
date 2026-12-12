@@ -15,3 +15,6 @@
 .hub svg{display:block;width:100%;max-width:650px;margin:1rem 0}.hub details{margin:12px 0}
 .hub .meter{display:flex;overflow:hidden;background:#eeab61;height:9px;border-radius:8px;margin:.5rem 0 1rem;max-width:580px}.hub .meter i{background:#52b5ff}
 @media(max-width:640px){.hub{padding-inline:15px}.hub td,.hub th{padding:10px 9px}.hub .hero{padding-bottom:6px}}
+#units{padding:14px 0;margin:0 0 12px;border-block:1px solid #34465f;--text:#edf6ff;--panel:#0d2037;--line:#334a66}
+#units th:first-child{min-width:155px;max-width:270px}
+#units summary{font-size:17px;color:#87c9ff}

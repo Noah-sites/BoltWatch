@@ -13,7 +13,7 @@ try {
  // Keep public data requests deterministic by using the checked-out snapshots.
  await page.route('https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/**',async route=>{
    const file=new URL(route.request().url()).pathname.split('/').pop();
-   if(['draft-capital.json','nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json','predictions.json','roster-snapshot.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
+   if(['units.json','draft-capital.json','nhl.json','affiliates.json','game-logs.json','editorial-news.json','player-careers.json','card-percentiles.json','card-deployment.json','card-edge.json','ovr-history.json','shot-maps.json','predictions.json','roster-snapshot.json'].includes(file)&&fs.existsSync('data/'+file))return route.fulfill({contentType:'application/json',body:fs.readFileSync('data/'+file,'utf8'),headers:{'access-control-allow-origin':'*'}});
    if(file==='franchise-history.json'||/^history-\d{4}\.json$/.test(file))return route.fulfill({status:fs.existsSync('data/'+file)?200:404,contentType:'application/json',body:fs.existsSync('data/'+file)?fs.readFileSync('data/'+file,'utf8'):'{}',headers:{'access-control-allow-origin':'*'}});
    return route.continue();
  });
@@ -51,6 +51,7 @@ try {
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
+ assert.ok(await page.locator('#detail .bw-share').count(),'Player export control');
  const mp=JSON.parse(fs.readFileSync('data/card-percentiles.json','utf8'));
  const edge=JSON.parse(fs.readFileSync('data/card-edge.json','utf8'));
  await page.locator('[data-card-tab="micro"]').click();
@@ -196,6 +197,13 @@ try {
   assert.equal(await page.locator('#franchise-season tbody tr').count(),first.players.filter(p=>p.pos==='G').length,'Historical goalies');
  }
  await go('lines.html');
+ if(fs.existsSync('data/units.json')){
+   await page.click('#units summary');
+   await page.locator('#shared-ice tbody tr').first().waitFor();
+   await page.selectOption('#unit-min','0');
+   assert.equal(await page.locator('#shared-ice tbody tr').count(),JSON.parse(fs.readFileSync('data/units.json')).units.length);
+   await page.click('#units summary');
+ }
  assert.ok(await page.locator('.line-player').count()>0,'Line combinations exist');
  await go('injuries.html');
  await page.locator('#ir-filter').selectOption('IR');
@@ -298,6 +306,9 @@ try {
  await page.setViewportSize(originalViewport);
  await go('game.html?id='+Object.keys(shotDoc.games)[0]);
  await page.locator('#output svg').waitFor();
+ const [download]=await Promise.all([page.waitForEvent('download'),page.click('#output .bw-share')]);
+ assert.ok((await download.path())&&download.suggestedFilename().endsWith('.png'),'Report PNG');
+ assert.match(await page.locator('#output').textContent(),/standouts/);
  assert.ok(await page.locator('#fixture option').count()>=84);
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Game Center phone width');
@@ -325,6 +336,11 @@ try {
  assert.equal(await page.locator('.lead').textContent(),after);
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'GM mobile');
+ await go('about.html');
+ await page.click('#reading');
+ assert.match(await page.locator('#usage').textContent(),/1 active day/);
+ await page.click('#reading');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('boltwatch-reading-v1')),null);
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
 } finally {await browser.close()}

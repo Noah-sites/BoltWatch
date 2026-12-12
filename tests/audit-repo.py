@@ -7,7 +7,7 @@ import json
 import re
 
 ROOT=Path(".")
-PAGES=["gm.html","history.html","game.html","index.html","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
+PAGES=["about.html","gm.html","history.html","game.html","index.html","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
 NAV=["index.html","index.html#roster","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
 
 class Page(HTMLParser):
@@ -80,3 +80,21 @@ def main():
     print(f"STATIC AUDIT PASS: {len(PAGES)} pages, navigation, unique IDs, local assets, script order, portrait manifests, roster snapshot, shot and forecast integrity.")
 if __name__=="__main__":
     main()
+
+if __name__=="__main__":
+    import xml.etree.ElementTree as ET
+    urls=[x.text for x in ET.parse("sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    assert len(urls)==len(set(urls))
+    for f in PAGES:
+        page=Path(f).read_text()
+        for tag in ('name="description"', 'rel="canonical"', 'property="og:image"', 'class="bw-skip"', 'class="bw-independent"'):
+            check(page.count(tag)==1, f+' missing or duplicate '+tag)
+        if f not in ['watchlist.html','gm.html']:
+            check(re.search(r'rel="canonical" href="([^"]+)"',page)[1] in urls, f+' missing from sitemap')
+    if Path("data/units.json").exists():
+        players={p['id']:p['pos'] for p in json.loads(Path('data/nhl.json').read_text())['players']['data']}
+        units=json.loads(Path("data/units.json").read_text())['units']
+        for u in units:
+            assert len(set(u['ids']))==len(u['ids']) and all(players[i] in ({'D'} if len(u['ids'])==2 else {'F','C','LW','RW'}) for i in u['ids'])
+            assert 0<u['seconds']<=u['gp']*3600
+    print("Metadata, sitemap and shared ice integrity passed")

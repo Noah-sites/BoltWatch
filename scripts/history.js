@@ -96,6 +96,7 @@
        const info=r.players.find(x=>x.name===p.name);return [p.name,info?.age,info?.pos,p.tier,p.stage];
      }));
      render('<h2>Development paths</h2>'+html+'<p>Editorial readiness is uncertain. League difficulty and roles vary. Year-over-year changes require 15 games in each same-league stint and one prior stint. No cross-league equivalency is assumed. Ages use the saved roster.</p>'+pair.map(x=>trend(x,c)).join('')+'<a href="scouting.html">Scouting board and sources</a>');
+     BWShare($('output'),'Prospects',pair.map(x=>x.name).join(' / '),pair.flatMap(x=>['#'+x.rank+' · '+x.name+' · Tier '+x.tier,x.stage]),'Editorial scouting board · 2026–27 · stages are projections');
      const u=new URL(location.href);u.searchParams.set('a',a.value);u.searchParams.set('b',b.value);history.replaceState(null,'',u);
    }
    filters.onchange=draw;draw();return true;

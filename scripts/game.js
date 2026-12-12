@@ -94,7 +94,10 @@
    if(final(g))body+=await report(g,players);
    else if(phase(g)==='Pregame')body+=await preview(g,pred,latest,players);
    else if(live(g))body+='<p>Delayed score snapshot. Clock, penalties, player stats and shot events unavailable here during play. Use the official play-by-play above.</p>';
-   if(token===seq)render(head+body);
+   if(token===seq){
+     render(head+body);
+     if(final(g))BWShare($('output').querySelector('h2').parentNode,'Final',club(g),['TBL '+g.score+'  /  '+g.opponent+' '+g.against,g.date,lock?'Locked TBL probability '+pct(lock.probability):'No matching lock'],'NHL results · BoltWatch forecast inputs include MoneyPuck.com');
+   }
  }
  select.onchange=()=>{history.pushState(null,'','?id='+select.value);refresh()};
  window.addEventListener('popstate',refresh);

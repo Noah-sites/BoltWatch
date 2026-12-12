@@ -8,6 +8,10 @@ function bwCardTabs(d,p,l){
  }
  card.insertBefore(nav,body);for(const [key] of specs)card.insertBefore(panels[key],foot);
  panels.overview.append(body);
+ if(l?.league==='NHL'&&Number.isInteger(l.gp)){
+   const stats=p.pos==='G'?['Wins '+fmt(l.w)+'  /  SV% '+(Number.isFinite(l.sv)?(l.sv*100).toFixed(1)+'%':'—')]:[fmt(l.g)+' goals  /  '+fmt(l.a)+' assists  /  '+fmt(pts(l))+' points'];
+   BWShare(panels.overview,'Player snapshot',p.name,[p.pos+'  /  '+l.team+'  /  '+l.gp+' GP',...stats],'NHL regular season 2026–27 · snapshot at export '+new Date().toISOString().slice(0,10));
+ }
  if(l?.league==='NHL')window.BWGrades?.mount(panels.overview,p,Number(p.id||SAVED_NHL_PHOTO_IDS[p.name]||0));
  const fallback=document.createElement('p');fallback.className='bwpc-overview-fallback';fallback.textContent=l?.league==='NHL'?'Performance percentiles are shown when a sufficient sample is available.':'See Stats for season totals and available advanced metrics.';panels.overview.append(fallback);
  if(panels.micro&&micro){

@@ -54,3 +54,17 @@ This is active AAV arithmetic. Full demotion relief is a scenario assumption. Un
 ### Launch source review · shared ice
 
 MoneyPuck lists a noncommercial line download at https://moneypuck.com/data.htm. Added a separate daily collector for season 5v5 combinations, matching the official roster IDs and position groups and rejecting invalid or regressive samples. Tested fixture parsing and duplicates. Publish public results only after inspecting real collector output. This cannot establish starters, special teams or future lineups.
+
+## 6 · Public launch
+
+Collector job 150827047325 matched 44 observed 5v5 groups (24 forward trios, 20 pairs, zero unmatched). Feed commit 9e9d93a. Public Line Combos now separates those seasonal samples from dated projections. No special-teams claims from that download. WebKit run 49034821582 passed scenario save, reload, restore and undo.
+
+Added metadata, sitemap, original branded social image, local PNG downloads for players, finals and prospect comparisons, skip links, focus and reduced-motion rules, onboarding, issue feedback, independent attribution and About. Sixteen pages audited. Optional local counts store only per-page views, visible time and active days on a device. No sitewide visitor aggregation or outgoing telemetry. No paid services or secrets. Measure workflow compares paired WebKit cold navigations with external assets blocked, then reports independent public GET checks. Browser export and launch checks await Actions.
+
+Source review: https://moneypuck.com/data.htm allows credited noncommercial downloads. Keep visible attribution. https://www.nhl.com/info/terms-of-service restricts unauthorized automated compilation. Verify rights for existing league feeds, affiliate data, NHL EDGE, OnIce, PuckPedia, editorial photos, logos and redistribution before wider or commercial use. Public access is not a blanket license. Do not add scraping or infer official affiliation.
+
+## Next priorities
+
+1. Verify the serving origin and usage rights before promotion. Monitor staggered catch-up timestamps during active games. Obtain authorized clock, penalties, box score and shift inputs before extending live coverage.
+2. Reconcile missing historical seasons, contract-count differences and per-season comparability. Add independent historical advanced data before promoting any experimental rating.
+3. Test the daily game-to-watchlist journey with fans on physical iPad and iPhone hardware. Track corrections and repeat use only with an approved aggregate endpoint and privacy review.

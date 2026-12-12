@@ -58,3 +58,12 @@ body>nav.bw-sticky-tabs.bw-grouped a:hover,header nav.site-nav.bw-grouped a:hove
 .bw-feed-status span{display:block;white-space:normal}
 .bw-grades{font-size:13px;color:#cce3ff;margin:12px 16px;line-height:1.55}
 .bw-grades summary{cursor:pointer}
+.bw-independent,.bw-start{max-width:1200px;margin:0 auto;padding:18px 14px;color:#b9c9dc;font-size:13px;text-align:center;line-height:1.9}
+.bw-independent a,.bw-start a{color:#94cfff;font-weight:650}
+.bw-start{padding:2px 0 12px;text-align:left}
+.bw-start a{display:inline-block;padding:5px 4px}
+.bw-skip{position:fixed;left:8px;top:6px;z-index:9999;padding:12px;background:#fff;color:#07101f;transform:translateY(-150%)}
+.bw-skip:focus{transform:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #8ed1ff;outline-offset:2px}
+.bw-share{display:block;cursor:pointer;background:#14365a;color:#f4f9ff;padding:10px 14px;min-height:44px;border-radius:8px;font:600 14px var(--bw-display-font);border:1px solid #6596c9;margin:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition-duration:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
