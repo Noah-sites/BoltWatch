@@ -44,7 +44,10 @@ try {
  assert.ok(Math.abs(g.brandTop)<2 && Math.abs(g.brandBottom-g.tabsTop)<2 && g.teamBottom<g.brandBottom,'Brand and tabs stick together, team identity scrolls away');
  await page.evaluate(()=>window.scrollTo(0,0));
  await page.setViewportSize(originalViewport);
- await page.locator('#bw-roster-tab').click();
+ const siteNav=page.getByRole('navigation',{name:'Site navigation',exact:true});
+ await siteNav.getByRole('link',{name:'Players',exact:true}).click();
+ await siteNav.getByRole('link',{name:'Roster Stats',exact:true}).click();
+ await page.waitForURL('**/index.html#roster');
  await page.locator('#roster').waitFor({state:'visible'});
  const search=page.locator('#search');await search.fill('Nikita Kucherov');
  await page.locator('button[data-player="Nikita Kucherov"]').first().click();
