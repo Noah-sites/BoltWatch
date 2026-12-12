@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-11T23:45:47+00:00",
+        "attempted": "2026-12-12T00:47:29+00:00",
         "check_status": "ok",
-        "checked": "2026-12-11T23:45:47+00:00",
+        "checked": "2026-12-12T00:47:29+00:00",
         "data": [
           {
             "a": 5,
@@ -417,9 +417,9 @@
         "updated": "2026-12-10T04:51:26+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-11T23:45:51+00:00",
+        "attempted": "2026-12-12T00:47:32+00:00",
         "check_status": "ok",
-        "checked": "2026-12-11T23:45:51+00:00",
+        "checked": "2026-12-12T00:47:32+00:00",
         "data": [
           {
             "against": 3,
@@ -1217,9 +1217,9 @@
         "updated": "2026-12-10T04:51:30+00:00"
       },
       "standings": {
-        "attempted": "2026-12-11T23:45:48+00:00",
+        "attempted": "2026-12-12T00:47:30+00:00",
         "check_status": "ok",
-        "checked": "2026-12-11T23:45:48+00:00",
+        "checked": "2026-12-12T00:47:30+00:00",
         "data": {
           "division": "South",
           "ga": 66,
@@ -1239,18 +1239,18 @@
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-11T23:45:36+00:00",
+        "attempted": "2026-12-12T00:47:20+00:00",
         "check_status": "ok",
-        "checked": "2026-12-11T23:45:36+00:00",
+        "checked": "2026-12-12T00:47:20+00:00",
         "data": [
           {
             "a": 2,
             "g": 0,
-            "gp": 18,
+            "gp": 19,
             "id": 4666,
             "name": "Jarred Tinordi",
             "pim": 23,
-            "pm": 0,
+            "pm": 1,
             "pos": "D",
             "shpct": 0.0,
             "sog": 20
@@ -1282,23 +1282,23 @@
           {
             "a": 2,
             "g": 0,
-            "gp": 14,
+            "gp": 15,
             "id": 6522,
             "name": "Steven Santini",
             "pim": 4,
-            "pm": 1,
+            "pm": 2,
             "pos": "D",
             "shpct": 0.0,
             "sog": 22
           },
           {
-            "gaa": 2.49,
-            "gp": 13,
+            "gaa": 2.44,
+            "gp": 14,
             "id": 7785,
             "name": "Mads Søgaard",
             "pos": "G",
             "so": 2,
-            "sv": 0.902,
+            "sv": 0.905,
             "w": 6
           },
           {
@@ -1338,7 +1338,7 @@
           {
             "a": 6,
             "g": 1,
-            "gp": 18,
+            "gp": 19,
             "id": 8884,
             "name": "Matteo Pietroniro",
             "pim": 22,
@@ -1386,7 +1386,7 @@
           {
             "a": 1,
             "g": 0,
-            "gp": 21,
+            "gp": 22,
             "id": 9079,
             "name": "Tommy Miller",
             "pim": 12,
@@ -1398,38 +1398,38 @@
           {
             "a": 1,
             "g": 3,
-            "gp": 15,
+            "gp": 16,
             "id": 9381,
             "name": "Elliot Desnoyers",
-            "pim": 6,
+            "pim": 8,
             "pm": -3,
             "pos": "LW",
-            "shpct": 13.04,
-            "sog": 23
+            "shpct": 12.0,
+            "sog": 25
           },
           {
             "a": 14,
-            "g": 5,
-            "gp": 21,
+            "g": 6,
+            "gp": 22,
             "id": 9563,
             "name": "Nick Abruzzese",
             "pim": 2,
-            "pm": 1,
+            "pm": 2,
             "pos": "LW",
-            "shpct": 14.71,
-            "sog": 34
+            "shpct": 17.14,
+            "sog": 35
           },
           {
             "a": 6,
             "g": 2,
-            "gp": 20,
+            "gp": 21,
             "id": 9693,
             "name": "Brendan Furry",
             "pim": 18,
             "pm": 0,
             "pos": "LW",
-            "shpct": 5.13,
-            "sog": 39
+            "shpct": 5.0,
+            "sog": 40
           },
           {
             "a": 2,
@@ -1539,25 +1539,25 @@
             "sog": 25
           },
           {
-            "a": 7,
+            "a": 8,
             "g": 3,
-            "gp": 21,
+            "gp": 22,
             "id": 10607,
             "name": "Ethan Gauthier",
             "pim": 6,
-            "pm": -5,
+            "pm": -4,
             "pos": "RW",
             "shpct": 10.34,
             "sog": 29
           },
           {
-            "a": 6,
+            "a": 7,
             "g": 4,
-            "gp": 11,
+            "gp": 12,
             "id": 10903,
             "name": "Dominic James",
             "pim": 2,
-            "pm": 1,
+            "pm": 2,
             "pos": "C",
             "shpct": 12.9,
             "sog": 31
@@ -1599,12 +1599,12 @@
             "sog": 12
           }
         ],
-        "updated": "2026-12-08T16:46:38+00:00"
+        "updated": "2026-12-12T00:47:20+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-11T23:45:40+00:00",
+        "attempted": "2026-12-12T00:47:23+00:00",
         "check_status": "ok",
-        "checked": "2026-12-11T23:45:40+00:00",
+        "checked": "2026-12-12T00:47:23+00:00",
         "data": [
           {
             "against": 0,
@@ -1849,15 +1849,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 1,
             "date": "2026-12-11",
             "home": true,
             "id": 1029481,
             "opponent": "Utica Comets",
             "result_type": "REG",
-            "score": null,
+            "score": 1,
             "start": "2026-12-12T00:00:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -2399,16 +2399,16 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-07T00:34:21+00:00"
+        "updated": "2026-12-12T00:47:23+00:00"
       },
       "standings": {
-        "attempted": "2026-12-11T23:45:38+00:00",
+        "attempted": "2026-12-12T00:47:21+00:00",
         "check_status": "ok",
-        "checked": "2026-12-11T23:45:38+00:00",
+        "checked": "2026-12-12T00:47:21+00:00",
         "data": {
           "division": "North",
-          "ga": 65,
-          "gf": 56,
+          "ga": 66,
+          "gf": 57,
           "gp": 22,
           "l": 9,
           "otl": 4,
@@ -2417,7 +2417,7 @@
           "sol": 0,
           "w": 9
         },
-        "updated": "2026-12-07T00:28:05+00:00"
+        "updated": "2026-12-12T00:47:21+00:00"
       },
       "team": "Syracuse Crunch"
     }
