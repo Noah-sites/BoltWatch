@@ -7,8 +7,8 @@ import json
 import re
 
 ROOT=Path(".")
-PAGES=["index.html","teams.html","lines.html","injuries.html","cap.html","scouting.html","news.html","compare.html","shot-maps.html","predictions.html"]
-NAV=["index.html","index.html#roster","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","scouting.html","news.html"]
+PAGES=["index.html","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
+NAV=["index.html","index.html#roster","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
 
 class Page(HTMLParser):
     def __init__(self):
@@ -77,6 +77,6 @@ def main():
             check(len(reg)==meta["gp"] and sum(g[5]>g[6] for g in reg)==meta["w"],"Historical game count mismatch")
             check(len({p["id"] for p in season["players"]})==len(season["players"]),"Duplicate historical player")
             check(sum(p.get("w",0) for p in season["players"] if p["pos"]=="G")==meta["w"],"Historical goalie wins mismatch")
-    print("STATIC AUDIT PASS: 10 pages, navigation, unique IDs, local assets, script order, portrait manifests, roster snapshot, shot and forecast integrity.")
+    print("STATIC AUDIT PASS: 12 pages, navigation, unique IDs, local assets, script order, portrait manifests, roster snapshot, shot and forecast integrity.")
 if __name__=="__main__":
     main()
