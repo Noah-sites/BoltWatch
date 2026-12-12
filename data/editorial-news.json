@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-11T15:53:13.559Z",
+  "updated": "2026-12-12T04:11:54Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-11",
+      "source": "Tampa Bay Hockey Insider",
+      "title": "Cooper rules out injured forwards against Pittsburgh",
+      "summary": "Anthony Cirelli returned to practice Friday, but Cooper said injured players would not return for Saturday’s game. Nikita Kucherov also remains unavailable.",
+      "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/jon-cooper-confirms-no-injured-forwards-will-return-for-the-lightning-against-pittsburgh"
+    },
     {
       "kind": "reported",
       "date": "2026-12-11",
@@ -82,14 +90,6 @@
       "title": "Lightning open three-game homestand",
       "summary": "The Blue Jackets visit Tampa Bay on Monday to begin the home stretch.",
       "url": "https://www.nhl.com/lightning/news/nuts-bolts-opening-a-three-game-homestand-dec-7-2026"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-06",
-      "source": "Tampa Bay Lightning",
-      "title": "Dylan Duke reassigned to Syracuse",
-      "summary": "The forward returns to the Crunch.",
-      "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-reassign-forward-dylan-duke-to-ahl-syracuse-crunch-dec-6-2026"
     },
     {
       "kind": "rumor",
