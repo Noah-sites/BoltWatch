@@ -21,3 +21,12 @@ out=units(1,rows,positions,[dict(period=1,elapsed=100,event='GOAL',side=1,xg=.1)
 assert out['5v5 D',(1,2)]==dict(seconds=3600,shots=1,goals=1,xg=.1)
 assert units(1,rows[:-3],positions)['PP',(1,2,3,4,5)]['seconds']==3600
 print('Seed, chronological feature and shift fixture tests pass')
+from build_units import build
+sample=dict(team='TBL',situation='5on5',season='2026',games_played='5',icetime='700',goalsFor='1',goalsAgainst='0',shotsOnGoalFor='5',shotsOnGoalAgainst='3',xGoalsFor='0.4',xGoalsAgainst='0.1')
+roster=[dict(id=8000000+i,pos=pos) for i,pos in enumerate('DDCCC')]
+pair=dict(sample,lineId='80000008000001')
+line=dict(sample,lineId='800000280000038000004')
+assert len(build([pair,line],roster))==2
+try:build([pair,line,line],roster)
+except ValueError:pass
+else:raise AssertionError('duplicate lines')

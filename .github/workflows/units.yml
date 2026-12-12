@@ -1,0 +1,38 @@
+name: Verified shared ice time
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '52 11 * * *'
+  push:
+    paths:
+      - 'scripts/build_units.py'
+      - '.github/workflows/units.yml'
+permissions:
+  contents: write
+concurrency:
+  group: shared-ice
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Validate and match MoneyPuck units
+        run: python3 scripts/build_units.py
+      - name: Publish snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/units.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh verified shared ice time"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

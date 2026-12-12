@@ -50,3 +50,7 @@ Selectable cumulative team comparison through equal games, Cup seasons, goal sha
 Reused salary rows and extracted the existing teammate comparison calculation. The ledger replays promotions, demotions, extensions, signings and hypothetical trades with player and pick movement. Only held, unconditional picks start as available. Changes can be undone or saved under a device-local name. Changed base rosters block accidental replay. Checked 48 rows and $100,336,666 of active AAV. Tested expiry boundaries, extension timing, invalid money, double trading, undo by replay and base isolation. Added WebKit save/reload coverage. Improvement pass clarified overage sign and required an outgoing trade asset.
 
 This is active AAV arithmetic. Full demotion relief is a scenario assumption. Unsupported LTIR, waivers, retention, buried charges, clauses, bonuses, buyouts, roster and trade compliance are listed in the UI. Reported standard-contract count and rows in the dated table differ. Do not infer official space or legal roster status from their sum.
+
+### Launch source review · shared ice
+
+MoneyPuck lists a noncommercial line download at https://moneypuck.com/data.htm. Added a separate daily collector for season 5v5 combinations, matching the official roster IDs and position groups and rejecting invalid or regressive samples. Tested fixture parsing and duplicates. Publish public results only after inspecting real collector output. This cannot establish starters, special teams or future lineups.
