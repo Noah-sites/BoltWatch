@@ -58,7 +58,15 @@ def collect(p,known,old):
     if not rows:
         return None
     totals={k:clean_stats(v) for k,v in raw.get("careerTotals",{}).items() if k in ("regularSeason","playoffs") and isinstance(v,dict)}
-    return {"id":id,"name":name,"position":p["pos"],"rows":rows,"nhlTotals":totals,"updated":dt.datetime.now(dt.timezone.utc).isoformat()}
+    # Keep only the year for season-age comparisons. Never infer a birthday.
+    birth=raw.get("birthDate")
+    try:
+        year=dt.date.fromisoformat(birth).year
+    except (TypeError,ValueError):
+        year=None
+    if old.get("id")==id and any(not any((r["season"],r["type"],r["league"],r["team"])==(x["season"],x["type"],x["league"],x["team"]) and r["gamesPlayed"]>=x["gamesPlayed"] for r in rows) for x in old.get("rows",[]) if x["league"]=="NHL"):
+        raise ValueError("NHL history regressed")
+    return {"id":id,"name":name,"birthYear":year,"position":p["pos"],"rows":rows,"nhlTotals":totals,"updated":dt.datetime.now(dt.timezone.utc).isoformat()}
 def main():
     roster=extract("index.html","INITIAL")
     known=extract("scripts/players.js","SAVED_NHL_PHOTO_IDS")

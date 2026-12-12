@@ -4,7 +4,7 @@
  const groups=[
   ['Home',[['Overview','index.html']]],
   ['Players',[['Roster Stats','index.html#roster'],['Compare','compare.html'],['Stock Watch','index.html#bw-trending'],['Watchlist','watchlist.html']]],
-  ['Team',[['Standings & Schedule','teams.html'],['Line Combos','lines.html'],['Injury Report','injuries.html'],['Game Center','game.html']]],
+  ['Team',[['Standings & Schedule','teams.html'],['Line Combos','lines.html'],['Injury Report','injuries.html'],['Game Center','game.html'],['Franchise','history.html']]],
   ['Analytics',[['Shot Maps','shot-maps.html'],['Predictions','predictions.html'],['Opponent Scouting','teams.html?view=opponent#schedule-body']]],
   ['Front Office',[['Salary Cap','cap.html'],['Draft Capital','draft-capital.html'],['Scouting','scouting.html']]],
   ['News',[['News & Rumors','news.html']]]

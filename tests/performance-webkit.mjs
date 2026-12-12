@@ -302,6 +302,13 @@ try {
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Game Center phone width');
  await page.setViewportSize(originalViewport);
+ await go('history.html');
+ await page.locator('#output svg').waitFor();
+ for(const v of ['records','players','pipeline','depth']){
+   await page.selectOption('#view',v);
+   await page.locator('#output table').first().waitFor();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Franchise '+v);
+ }
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
 } finally {await browser.close()}

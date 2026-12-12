@@ -7,7 +7,7 @@ import json
 import re
 
 ROOT=Path(".")
-PAGES=["game.html","index.html","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
+PAGES=["history.html","game.html","index.html","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
 NAV=["index.html","index.html#roster","watchlist.html","compare.html","shot-maps.html","predictions.html","teams.html","lines.html","injuries.html","cap.html","draft-capital.html","scouting.html","news.html"]
 
 class Page(HTMLParser):
