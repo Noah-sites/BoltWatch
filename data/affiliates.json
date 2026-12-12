@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-12T22:19:47+00:00",
+        "attempted": "2026-12-12T23:25:24+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T22:19:47+00:00",
+        "checked": "2026-12-12T23:25:24+00:00",
         "data": [
           {
             "a": 5,
@@ -214,10 +214,10 @@
           {
             "a": 2,
             "g": 1,
-            "gp": 17,
+            "gp": 18,
             "id": 10774,
             "name": "Andrew Bruder",
-            "pim": 6,
+            "pim": 8,
             "pm": -6,
             "pos": "F",
             "shpct": 5.0,
@@ -284,13 +284,13 @@
             "sog": 50
           },
           {
-            "gaa": 2.92,
-            "gp": 12,
+            "gaa": 2.87,
+            "gp": 13,
             "id": 11084,
             "name": "Scott Ratzlaff",
             "pos": "G",
             "so": 0,
-            "sv": 0.909,
+            "sv": 0.911,
             "w": 5
           },
           {
@@ -414,12 +414,12 @@
             "sog": 32
           }
         ],
-        "updated": "2026-12-12T06:13:32+00:00"
+        "updated": "2026-12-12T23:25:24+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-12T22:19:50+00:00",
+        "attempted": "2026-12-12T23:25:28+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T22:19:50+00:00",
+        "checked": "2026-12-12T23:25:28+00:00",
         "data": [
           {
             "against": 3,
@@ -653,15 +653,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 0,
             "date": "2026-12-12",
             "home": false,
             "id": 25829,
             "opponent": "Rapid City Rush",
             "result_type": "REG",
-            "score": null,
+            "score": 0,
             "start": "2026-12-12T23:05:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -1214,12 +1214,12 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-12T04:37:02+00:00"
+        "updated": "2026-12-12T23:25:28+00:00"
       },
       "standings": {
-        "attempted": "2026-12-12T22:19:49+00:00",
+        "attempted": "2026-12-12T23:25:26+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T22:19:49+00:00",
+        "checked": "2026-12-12T23:25:26+00:00",
         "data": {
           "division": "South",
           "ga": 71,
@@ -1239,9 +1239,9 @@
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-12T22:19:40+00:00",
+        "attempted": "2026-12-12T23:25:14+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T22:19:40+00:00",
+        "checked": "2026-12-12T23:25:14+00:00",
         "data": [
           {
             "a": 2,
@@ -1602,9 +1602,9 @@
         "updated": "2026-12-12T02:53:14+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-12T22:19:42+00:00",
+        "attempted": "2026-12-12T23:25:18+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T22:19:42+00:00",
+        "checked": "2026-12-12T23:25:18+00:00",
         "data": [
           {
             "against": 0,
@@ -2402,9 +2402,9 @@
         "updated": "2026-12-12T02:53:17+00:00"
       },
       "standings": {
-        "attempted": "2026-12-12T22:19:41+00:00",
+        "attempted": "2026-12-12T23:25:16+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T22:19:41+00:00",
+        "checked": "2026-12-12T23:25:16+00:00",
         "data": {
           "division": "North",
           "ga": 69,
