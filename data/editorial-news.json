@@ -1,8 +1,32 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-13T01:12:00Z",
+  "updated": "2026-12-13T13:12:00Z",
   "stories": [
+    {
+      "kind": "official",
+      "date": "2026-12-12",
+      "source": "Tampa Bay Lightning",
+      "title": "Grant Spada signs three-year entry-level contract",
+      "summary": "Tampa Bay signed the Guelph Storm defenseman to a three-year NHL entry-level deal.",
+      "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-sign-defenseman-grant-spada-to-a-three-year-entry-level-nhl-contract"
+    },
+    {
+      "kind": "official",
+      "date": "2026-12-12",
+      "source": "Syracuse Crunch",
+      "title": "Abruzzese leads Syracuse comeback against Belleville",
+      "summary": "Nick Abruzzese scored twice and added an assist in a 3–2 win. Ethan Gauthier had two points and Dominic James added two assists.",
+      "url": "https://syracusecrunch.com/news/2026/12/12/syracuse-crunch-crunch-rally-past-senators-3-2.aspx"
+    },
+    {
+      "kind": "official",
+      "date": "2026-12-12",
+      "source": "Rapid City Rush via OurSports Central",
+      "title": "Ratzlaff shuts out Rapid City",
+      "summary": "Scott Ratzlaff made 31 saves and Liam Valente scored on the power play as Orlando won 1–0.",
+      "url": "https://www.oursportscentral.com/services/releases/orlando-scores-lone-goal-on-teddy-bear-toss-night/n-6429868"
+    },
     {
       "kind": "reported",
       "date": "2026-12-12",
@@ -74,30 +98,6 @@
       "title": "Dominic James and Tristan Allard reassigned to Syracuse",
       "summary": "Both forwards return to the AHL affiliate after playing for Tampa Bay against Columbus.",
       "url": "https://syracusecrunch.com/news/2026/12/8/syracuse-crunch-weekly-release-vol-33-no-10.aspx"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-08",
-      "source": "NHL.com",
-      "title": "Mikheyev scores twice as Lightning fall in shootout",
-      "summary": "Tampa Bay rallied from two goals down in the third period but lost 3–2 to Columbus on Dec. 7. Victor Hedman returned and Tristan Allard made his NHL debut.",
-      "url": "https://www.nhl.com/bluejackets/news/columbus-blue-jackets-tampa-bay-lightning-game-recap-december-7-2026-x4237"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-07",
-      "source": "Tampa Bay Lightning",
-      "title": "Tristan Allard recalled from Syracuse",
-      "summary": "Tampa Bay brings the forward up from its AHL affiliate.",
-      "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-recall-forward-tristan-allard-from-ahl-syracuse-crunch-dec-7-2026"
-    },
-    {
-      "kind": "rumor",
-      "date": "2026-12-01",
-      "source": "Bleacher Report",
-      "title": "December trade board revisits Kucherov situation",
-      "summary": "Trade-market analysis discusses the winger's future after his October trade request; no completed trade is reported.",
-      "url": "https://bleacherreport.com/articles/25539073-br-nhl-trade-block-big-board-featuring-matvei-michkov-quinn-hughes-and-more-december-2026"
     }
   ]
 }
