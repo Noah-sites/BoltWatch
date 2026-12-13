@@ -5,21 +5,21 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-12T23:25:24+00:00",
+        "attempted": "2026-12-13T00:32:44+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T23:25:24+00:00",
+        "checked": "2026-12-13T00:32:44+00:00",
         "data": [
           {
             "a": 5,
             "g": 1,
-            "gp": 21,
+            "gp": 22,
             "id": 7432,
             "name": "Brennan Saulnier",
-            "pim": 47,
+            "pim": 49,
             "pm": -11,
             "pos": "F",
-            "shpct": 2.56,
-            "sog": 39
+            "shpct": 2.44,
+            "sog": 41
           },
           {
             "a": 4,
@@ -284,13 +284,13 @@
             "sog": 50
           },
           {
-            "gaa": 2.87,
+            "gaa": 2.83,
             "gp": 13,
             "id": 11084,
             "name": "Scott Ratzlaff",
             "pos": "G",
             "so": 0,
-            "sv": 0.911,
+            "sv": 0.912,
             "w": 5
           },
           {
@@ -414,12 +414,12 @@
             "sog": 32
           }
         ],
-        "updated": "2026-12-12T23:25:24+00:00"
+        "updated": "2026-12-13T00:32:44+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-12T23:25:28+00:00",
+        "attempted": "2026-12-13T00:32:48+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T23:25:28+00:00",
+        "checked": "2026-12-13T00:32:48+00:00",
         "data": [
           {
             "against": 3,
@@ -1217,9 +1217,9 @@
         "updated": "2026-12-12T23:25:28+00:00"
       },
       "standings": {
-        "attempted": "2026-12-12T23:25:26+00:00",
+        "attempted": "2026-12-13T00:32:45+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T23:25:26+00:00",
+        "checked": "2026-12-13T00:32:45+00:00",
         "data": {
           "division": "South",
           "ga": 71,
@@ -1239,9 +1239,9 @@
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-12T23:25:14+00:00",
+        "attempted": "2026-12-13T00:32:34+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T23:25:14+00:00",
+        "checked": "2026-12-13T00:32:34+00:00",
         "data": [
           {
             "a": 2,
@@ -1282,11 +1282,11 @@
           {
             "a": 2,
             "g": 0,
-            "gp": 15,
+            "gp": 16,
             "id": 6522,
             "name": "Steven Santini",
             "pim": 4,
-            "pm": 2,
+            "pm": 1,
             "pos": "D",
             "shpct": 0.0,
             "sog": 22
@@ -1303,7 +1303,7 @@
           },
           {
             "gaa": 3.15,
-            "gp": 11,
+            "gp": 12,
             "id": 8484,
             "name": "Olivier Rodrigue",
             "pos": "G",
@@ -1326,11 +1326,11 @@
           {
             "a": 2,
             "g": 0,
-            "gp": 12,
+            "gp": 13,
             "id": 8837,
             "name": "Shawn Element",
             "pim": 20,
-            "pm": -2,
+            "pm": -3,
             "pos": "LW",
             "shpct": 0.0,
             "sog": 11
@@ -1338,11 +1338,11 @@
           {
             "a": 6,
             "g": 1,
-            "gp": 19,
+            "gp": 20,
             "id": 8884,
             "name": "Matteo Pietroniro",
             "pim": 22,
-            "pm": 5,
+            "pm": 4,
             "pos": "D",
             "shpct": 4.76,
             "sog": 21
@@ -1374,11 +1374,11 @@
           {
             "a": 8,
             "g": 2,
-            "gp": 23,
+            "gp": 24,
             "id": 9032,
             "name": "Michael Callahan",
             "pim": 27,
-            "pm": 1,
+            "pm": 0,
             "pos": "D",
             "shpct": 5.41,
             "sog": 37
@@ -1434,11 +1434,11 @@
           {
             "a": 2,
             "g": 2,
-            "gp": 19,
+            "gp": 20,
             "id": 9754,
             "name": "Tristan Allard",
             "pim": 49,
-            "pm": -5,
+            "pm": -6,
             "pos": "C",
             "shpct": 8.33,
             "sog": 24
@@ -1446,11 +1446,11 @@
           {
             "a": 4,
             "g": 2,
-            "gp": 13,
+            "gp": 14,
             "id": 9896,
             "name": "Maxim Groshev",
             "pim": 10,
-            "pm": -3,
+            "pm": -4,
             "pos": "D",
             "shpct": 11.76,
             "sog": 17
@@ -1458,11 +1458,11 @@
           {
             "a": 3,
             "g": 3,
-            "gp": 19,
+            "gp": 20,
             "id": 9901,
             "name": "Gabriel Szturc",
             "pim": 18,
-            "pm": 3,
+            "pm": 2,
             "pos": "C",
             "shpct": 30.0,
             "sog": 10
@@ -1482,14 +1482,14 @@
           {
             "a": 0,
             "g": 1,
-            "gp": 3,
+            "gp": 4,
             "id": 10165,
             "name": "Milo Roelens",
             "pim": 0,
-            "pm": 0,
+            "pm": -1,
             "pos": "C",
-            "shpct": 20.0,
-            "sog": 5
+            "shpct": 16.67,
+            "sog": 6
           },
           {
             "a": 4,
@@ -1506,11 +1506,11 @@
           {
             "a": 0,
             "g": 1,
-            "gp": 14,
+            "gp": 15,
             "id": 10526,
             "name": "Cooper Flinton",
             "pim": 11,
-            "pm": 1,
+            "pm": 0,
             "pos": "LW",
             "shpct": 7.14,
             "sog": 14
@@ -1540,15 +1540,15 @@
           },
           {
             "a": 8,
-            "g": 3,
-            "gp": 22,
+            "g": 4,
+            "gp": 23,
             "id": 10607,
             "name": "Ethan Gauthier",
             "pim": 6,
             "pm": -6,
             "pos": "RW",
-            "shpct": 10.0,
-            "sog": 30
+            "shpct": 12.9,
+            "sog": 31
           },
           {
             "a": 7,
@@ -1565,11 +1565,11 @@
           {
             "a": 1,
             "g": 3,
-            "gp": 19,
+            "gp": 20,
             "id": 11025,
             "name": "Noah Steen",
             "pim": 19,
-            "pm": -3,
+            "pm": -4,
             "pos": "LW",
             "shpct": 27.27,
             "sog": 11
@@ -1599,12 +1599,12 @@
             "sog": 12
           }
         ],
-        "updated": "2026-12-12T02:53:14+00:00"
+        "updated": "2026-12-13T00:32:34+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-12T23:25:18+00:00",
+        "attempted": "2026-12-13T00:32:38+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T23:25:18+00:00",
+        "checked": "2026-12-13T00:32:38+00:00",
         "data": [
           {
             "against": 0,
@@ -1860,15 +1860,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 2,
             "date": "2026-12-12",
             "home": false,
             "id": 1029485,
             "opponent": "Belleville Senators",
             "result_type": "REG",
-            "score": null,
+            "score": 1,
             "start": "2026-12-13T00:00:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -2399,16 +2399,16 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-12T02:53:17+00:00"
+        "updated": "2026-12-13T00:32:38+00:00"
       },
       "standings": {
-        "attempted": "2026-12-12T23:25:16+00:00",
+        "attempted": "2026-12-13T00:32:35+00:00",
         "check_status": "ok",
-        "checked": "2026-12-12T23:25:16+00:00",
+        "checked": "2026-12-13T00:32:35+00:00",
         "data": {
           "division": "North",
-          "ga": 69,
-          "gf": 58,
+          "ga": 71,
+          "gf": 59,
           "gp": 23,
           "l": 10,
           "otl": 4,
@@ -2417,7 +2417,7 @@
           "sol": 0,
           "w": 9
         },
-        "updated": "2026-12-12T04:36:52+00:00"
+        "updated": "2026-12-13T00:32:35+00:00"
       },
       "team": "Syracuse Crunch"
     }
