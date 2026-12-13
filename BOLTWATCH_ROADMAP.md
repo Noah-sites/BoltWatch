@@ -59,13 +59,13 @@ MoneyPuck lists a noncommercial line download at https://moneypuck.com/data.htm.
 
 Collector job 150827047325 matched 44 observed 5v5 groups (24 forward trios, 20 pairs, zero unmatched). Feed commit 9e9d93a. Public Line Combos now separates those seasonal samples from dated projections. No special-teams claims from that download. WebKit run 49034821582 passed scenario save, reload, restore and undo.
 
-Added metadata, sitemap, original branded social image, local PNG downloads for players, finals and prospect comparisons, skip links, focus and reduced-motion rules, onboarding, issue feedback, independent attribution and About. Sixteen pages audited. Optional local counts store only per-page views, visible time and active days on a device. No sitewide visitor aggregation or outgoing telemetry. No paid services or secrets. Measure workflow compares paired WebKit cold navigations with external assets blocked, then reports independent public GET checks. Browser export and launch checks await Actions.
+Added metadata, sitemap, original branded social image, local PNG downloads for players, finals and prospect comparisons, skip links, focus and reduced-motion rules, onboarding, issue feedback, independent attribution and About. Sixteen pages audited. Optional local counts store only per-page views, visible time and active days on a device. No sitewide visitor aggregation or outgoing telemetry. No paid services or secrets. Measure workflow compares paired WebKit cold navigations with external assets blocked, then reports independent public GET checks. Browser export and public checks are recorded below.
 
 Source review: https://moneypuck.com/data.htm allows credited noncommercial downloads. Keep visible attribution. https://www.nhl.com/info/terms-of-service restricts unauthorized automated compilation. Verify rights for existing league feeds, affiliate data, NHL EDGE, OnIce, PuckPedia, editorial photos, logos and redistribution before wider or commercial use. Public access is not a blanket license. Do not add scraping or infer official affiliation.
 
 ## Next priorities
 
-1. Verify the serving origin and usage rights before promotion. Monitor staggered catch-up timestamps during active games. Obtain authorized clock, penalties, box score and shift inputs before extending live coverage.
+1. Confirm redistribution rights before promotion. Monitor staggered catch-up timestamps during active games. Obtain authorized clock, penalties, box score and shift inputs before extending live coverage.
 2. Reconcile missing historical seasons, contract-count differences and per-season comparability. Add independent historical advanced data before promoting any experimental rating.
 3. Test the daily game-to-watchlist journey with fans on physical iPad and iPhone hardware. Track corrections and repeat use only with an approved aggregate endpoint and privacy review.
 
@@ -74,3 +74,19 @@ Source review: https://moneypuck.com/data.htm allows credited noncommercial down
 2a66786 was served byte-for-byte by GitHub Pages for home, game, history, simulator, about and sitemap (run 49035246936). GitHub WebKit 49035246872 passed the iPad regression and PNG download. The contrast scan separately found two low-contrast BoltScore summaries, both from one light text rule. Changed it and added an expanded detail scan. Added a separate unmocked public WebKit check. The paired local benchmark measures time through a data-dependent selector check in five fresh browser contexts per build, holding feeds fixed and excluding remote media. It does not measure real visitor latency.
 
 Improved forecast expiry, news caching, postgame goal timing and score progression, injury scoring context and expected-vs-actual margins. Missing or ambiguous event times retain period grouping. Timelines require published timestamps. Current game results and any disputed scores still belong to the existing collector.
+
+## Final evidence · 12 December 2026 ET
+
+Main changes are 2d8bfb0, 4d955d5, a1b1a29, 4310767, a543582, 47ffd94, 2a66786 and 1b38fef. Collector commits 9e9d93a, 98c5a82 and bbf1c6b published real unit samples, verified career years and timed attempts. Latest audit uses bbf1c6b before this documentation update. Tracked blobs grew from 613 files / 33,631,686 bytes to 649 files / 33,882,381 bytes (+0.75%), including refreshed data and tests.
+
+| Page | Original DOM ready / data check, ms | Release DOM ready / data check, ms | Local HTML, CSS and JS gzip bytes before / after |
+| --- | --- | --- | --- |
+| Home | 191 / 305 | 190 / 310 | 117,892 / 124,997 |
+| Teams | 84 / 214 | 53 / 212 | 24,935 / 27,745 |
+| Predictions | 38 / 128 | 44 / 135 | 13,339 / 18,272 |
+
+[Paired benchmark and public checks](https://github.com/Noah-sites/BoltWatch/actions/runs/49060425449) compared a384967 with 1b38fef. Small timing changes varied across runs. Avoid speedup claims. All ten public file responses matched checkout bytes. Unmocked 390px WebKit checks rendered the archived game report, prospect comparison, GM controls, shared minutes and forecast selector on GitHub Pages without page-level overflow or uncaught errors. [Regression suite](https://github.com/Noah-sites/BoltWatch/actions/runs/49060425568) passed with 40 contrast states and zero flagged findings. This covers emulated WebKit, not physical devices or full accessibility certification.
+
+[Shot collection](https://github.com/Noah-sites/BoltWatch/actions/runs/49060425450) published 2,422 timed attempts including 183 goals across 30 of 31 finals. One attempted record lacked valid location or shooter data. Pittsburgh on Dec 12 had no shot coverage. Of 589 player games, 588 received grades. The November 19 Kucherov line shows one goal and zero shots, so it is excluded from grading. Current consistency check gives r = .666 across 18 skaters. Five original locks retained all pregame fields. Only two of six locks have settled, both misses. This is too little prospective evidence for a forecast quality claim.
+
+[Catch-up run](https://github.com/Noah-sites/BoltWatch/actions/runs/49047614159) refreshed the overdue NHL schedule while skipping recent affiliate data. A later NHL publication gap reached 105 minutes. A scheduled static site cannot promise a live clock. Until an authorized live event feed is in place, preserve dated scores and official links. Prioritize returning fan interviews, shareable postgame reports with source dates, and comparison of opt-in repeat usage after privacy and rights review.
