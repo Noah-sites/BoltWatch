@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-12T13:12:00Z",
+  "updated": "2026-12-13T01:12:00Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-12",
+      "source": "NHL.com",
+      "title": "Viel scores as Tampa Bay falls to Pittsburgh in shootout",
+      "summary": "Jeffrey Viel tied the game in the third period and Andrei Vasilevskiy stopped 21 shots. Pittsburgh won 2–1 in a shootout, extending Tampa Bay's winless streak to four games.",
+      "url": "https://www.nhl.com/news/pittsburgh-penguins-tampa-bay-lightning-game-recap-december-12-2026"
+    },
     {
       "kind": "official",
       "date": "2026-12-11",
@@ -82,14 +90,6 @@
       "title": "Tristan Allard recalled from Syracuse",
       "summary": "Tampa Bay brings the forward up from its AHL affiliate.",
       "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-recall-forward-tristan-allard-from-ahl-syracuse-crunch-dec-7-2026"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-07",
-      "source": "NHL.com",
-      "title": "Victor Hedman set to return against Columbus",
-      "summary": "The league reports that Hedman took part in the morning skate and is expected back following a lower-body injury.",
-      "url": "https://frontend.d3.nhle.com/news/nhl-status-report-news-and-notes-december-7-2026"
     },
     {
       "kind": "rumor",
