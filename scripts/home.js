@@ -50,16 +50,15 @@ async function sync(){if(document.documentElement.dataset.bwView!=='home')return
 function transactions(){const a=q('recent-moves')?.querySelector('a.source');if(!a)return;const u=a.getAttribute('href');if(!/^https:\/\//i.test(u||''))return;const d=a.querySelector('small')?.textContent.trim()||'';const copy=a.cloneNode(true);copy.querySelector('small')?.remove();const headline=copy.textContent.trim();if(!headline)return;q('bw-h-transaction-date').textContent='Transaction'+(d?' · '+d:'');q('bw-h-transaction-head').textContent=headline;q('bw-h-transaction-art').href=u;q('bw-h-transaction-link').href=u}
 async function editorialNews(){
  if(document.documentElement.dataset.bwView!=='home')return;
- for(const url of ['https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/data/editorial-news.json','data/editorial-news.json']){
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
-  try{const response=await fetch(url,{cache:'no-store',signal:ctl.signal});if(!response.ok)continue;const j=await response.json();if(j.schema!==1||!Array.isArray(j.stories))continue;
+ try{
+   const j=await BoltWatchData.load('editorial-news.json',x=>x?.schema===1&&Array.isArray(x.stories));
+   if(!j)return;
    const dest=q('bw-news-items'),seen=new Set(),current=q('bw-h-transaction-link')?.href,valid=[];
    for(const item of j.stories){if(!item||typeof item.title!=='string'||!item.title.trim()||typeof item.source!=='string'||!item.source.trim()||typeof item.url!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')||!Number.isFinite(Date.parse(item.date)))continue;let u;try{u=new URL(item.url)}catch{continue}if(u.protocol!=='https:'||u.username||u.password||u.href===current||seen.has(u.href))continue;seen.add(u.href);valid.push({...item,url:u.href})}
    valid.sort((a,b)=>b.date.localeCompare(a.date));dest.replaceChildren();if(valid.length){for(const item of valid.slice(0,6)){const a=document.createElement('a');a.className='bw-h-editorial-item';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';const meta=document.createElement('small');meta.textContent=item.date+' · '+item.source+(item.kind==='rumor'?' · Rumor / analysis':'');const title=document.createElement('strong');title.textContent=item.title;a.append(meta,title);if(typeof item.summary==='string'&&item.summary.trim()){const p=document.createElement('p');p.textContent=item.summary;a.append(p)}dest.append(a)}}else{const p=document.createElement('p');p.className='bw-h-editorial-empty';p.textContent=j.checked?'No additional recent news.':'No recent news available.';dest.append(p)}
-   if(j.checked&&Number.isFinite(Date.parse(j.checked))){const pill=q('bw-editorial-check');pill.textContent='News updated '+BoltWatchFeed.stamp(j.checked);pill.hidden=false}
+   if(j.checked&&Number.isFinite(Date.parse(j.checked))){const pill=q('bw-editorial-check');pill.textContent='News checked '+BoltWatchFeed.stamp(j.checked);pill.hidden=false}
    return;
-  }catch{}finally{clearTimeout(timer)}
- }
+  }catch{}
 }
 injuries();transactions();editorialNews();if(window.BoltWatchFeed){sync();BoltWatchFeed.watch(sync);window.addEventListener('hashchange',sync);BoltWatchFeed.watch(editorialNews);window.addEventListener('hashchange',editorialNews)}
 })();

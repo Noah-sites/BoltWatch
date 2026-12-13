@@ -29,5 +29,17 @@ window.BWGame=(()=>{
      return row?[{...row,name:p.name,id:p.id,pos:p.pos}]:[];
    });
  }
- return {final,live,featured,phase,forecast,attempts,lines};
+ function timeline(rows){
+   const goals=rows.filter(r=>r[7]==='GOAL');
+   if(!goals.length||goals.some(r=>!Number.isInteger(r[12])||r[12]<(r[8]-1)*1200||r[12]>Math.min(3900,r[8]*1200)))return null;
+   goals.sort((a,b)=>a[12]-b[12]);
+   if(goals.some((r,i)=>i&&r[12]===goals[i-1][12]))return null;
+   let own=0,other=0;
+   return goals.map(r=>{
+     const t=r[12]-(r[8]-1)*1200;
+     r[1]?own++:other++;
+     return {r,score:own+'–'+other,margin:own-other,time:'P'+r[8]+' · '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+   });
+ }
+ return {final,live,featured,phase,forecast,attempts,lines,timeline};
 })();

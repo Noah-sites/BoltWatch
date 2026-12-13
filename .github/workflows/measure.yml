@@ -31,10 +31,12 @@ jobs:
           python3 - <<'PY'
           from urllib.request import urlopen
           from pathlib import Path
-          for page in ['index.html','game.html','history.html','gm.html','about.html','sitemap.xml']:
+          for page in ['index.html','game.html','history.html','gm.html','about.html','sitemap.xml','scripts/game-model.js','scripts/game.js','styles/brand.css','scripts/predictions.js']:
               try:
                   with urlopen('https://noah-sites.github.io/BoltWatch/'+page,timeout=10) as r:
                       print('PUBLIC',page,r.status,'matches checkout',r.read()==Path(page).read_bytes())
               except OSError as error:
                   print('PUBLIC',page,str(error))
           PY
+      - name: Exercise public reports without request mocks
+        run: node tests/public-webkit.mjs

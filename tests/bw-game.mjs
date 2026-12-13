@@ -16,3 +16,7 @@ assert.equal(BWGame.featured([g,{state:'LIVE'}]).state,'LIVE');
 assert.equal(BWGame.attempts({...g,score:100},shots).length,0);
 assert.equal(BWGame.forecast(g,{archive:{[g.id]:{...g,probability:.9,recorded:g.start}}}).lock,null);
 console.log('Game joins checked',done.length,'finals,',Object.keys(shots.games).length,'shot maps');
+const goal=(period,time,side)=>[1,side,null,null,null,null,null,'GOAL',period,null,null,null,time];
+assert.equal(BWGame.timeline([goal(2,1210,true),goal(1,55,false)])[1].score,'1–1');
+assert.equal(BWGame.timeline([goal(2,10,false)]),null);
+assert.equal(BWGame.timeline([goal(1,55,true),goal(1,55,false)]),null);

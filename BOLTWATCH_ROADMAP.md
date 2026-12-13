@@ -68,3 +68,9 @@ Source review: https://moneypuck.com/data.htm allows credited noncommercial down
 1. Verify the serving origin and usage rights before promotion. Monitor staggered catch-up timestamps during active games. Obtain authorized clock, penalties, box score and shift inputs before extending live coverage.
 2. Reconcile missing historical seasons, contract-count differences and per-season comparability. Add independent historical advanced data before promoting any experimental rating.
 3. Test the daily game-to-watchlist journey with fans on physical iPad and iPhone hardware. Track corrections and repeat use only with an approved aggregate endpoint and privacy review.
+
+## Launch verification and improvement pass
+
+2a66786 was served byte-for-byte by GitHub Pages for home, game, history, simulator, about and sitemap (run 49035246936). GitHub WebKit 49035246872 passed the iPad regression and PNG download. The contrast scan separately found two low-contrast BoltScore summaries, both from one light text rule. Changed it and added an expanded detail scan. Added a separate unmocked public WebKit check. The paired local benchmark measures time through a data-dependent selector check in five fresh browser contexts per build, holding feeds fixed and excluding remote media. It does not measure real visitor latency.
+
+Improved forecast expiry, news caching, postgame goal timing and score progression, injury scoring context and expected-vs-actual margins. Missing or ambiguous event times retain period grouping. Timelines require published timestamps. Current game results and any disputed scores still belong to the existing collector.

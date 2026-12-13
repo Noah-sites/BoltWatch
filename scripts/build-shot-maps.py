@@ -135,7 +135,12 @@ def main():
             players[str(sid)]=name
         if goalie and gn:
             goalies[str(goalie)]=gn
-        rows.append([gid,team=="TBL",sid,goalie,round(x,2),round(y,2),round(xg,4) if xg is not None else None,event,period,strength,(r.get("shotType") or "").strip(),empty==1])
+        # Only publish elapsed game seconds consistent with the recorded period.
+        elapsed=integer(r,"time")
+        start=(period-1)*1200
+        if elapsed is None or not start<=elapsed<=start+(300 if period==4 else 1200):
+            elapsed=None
+        rows.append([gid,team=="TBL",sid,goalie,round(x,2),round(y,2),round(xg,4) if xg is not None else None,event,period,strength,(r.get("shotType") or "").strip(),empty==1,elapsed])
         coverage[gid]+=1
         if event=="GOAL":
             (goals_for if team=="TBL" else goals_against)[gid]+=1
@@ -160,16 +165,17 @@ def main():
     rows=[r for r in rows if str(r[0]) in valid_games]
     if len(valid_games)<max(1,int(.75*len(games))) or not rows:
         raise ValueError("Too few score-reconciled games")
+    print("Verified elapsed times",sum(r[12] is not None for r in rows),"of",len(rows))
     roster={str(p["id"]):p["name"] for p in nhl["players"]["data"]}
     players.update(roster);goalies.update({str(p["id"]):p["name"] for p in nhl["players"]["data"] if p["pos"]=="G"})
     doc={"schema":1,"season":SEASON,"source":"MoneyPuck","sourceUrl":"https://moneypuck.com/data.htm",
          "fetched":datetime.now(timezone.utc).isoformat(),"coordinateSystem":"shot-relative xCordAdjusted/yCordAdjusted; attacks right",
-         "fields":["game","forTBL","shooter","goalie","x","y","xg","event","period","strength","type","emptyNet"],
+         "fields":["game","forTBL","shooter","goalie","x","y","xg","event","period","strength","type","emptyNet","elapsedGameSeconds"],
          "games":valid_games,"completedGames":len(games),"players":players,"goalies":goalies,
          "shots":rows,"dropped":dict(dropped)}
     if OUT.exists():
         old=json.loads(OUT.read_text())
-        if old.get("season")==SEASON and len(valid_games)<len(old.get("games",{})):
+        if old.get("season")==SEASON and not old.get("games",{}).keys()<=valid_games.keys():
             raise ValueError("Shot coverage regressed; preserve published snapshot")
     tmp=OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc,separators=(",",":"),allow_nan=False)+"\n")

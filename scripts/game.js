@@ -22,8 +22,13 @@
    }else html+='<p>Matching team comparison unavailable.</p>';
    const [line,ir]=await Promise.all(['lines','injuries'].map(editorial));
    const monitors=[...ir?.querySelectorAll('#ir-body tr')||[]].map(r=>[r.querySelector('strong')?.textContent,r.dataset.status]);
-   const impact=players.filter(x=>x.pos!=='G'&&Number.isFinite(x.g+x.a)).sort((x,y)=>y.g+y.a-x.g-x.a);
+   const impact=players.filter(x=>x.pos!=='G'&&Number.isInteger(x.g)&&Number.isInteger(x.a)).sort((x,y)=>y.g+y.a-x.g-x.a);
    html+='<h3>Lightning scoring leaders</h3>'+table(['Player','GP','Points','Monitored status'],impact.slice(0,5).map(x=>[x.name,x.gp,x.g+x.a,monitors.find(r=>r[0]===x.name)?.[1]]));
+   const sidelined=impact.filter(x=>monitors.some(([name,status])=>name===x.name&&['IR','O'].includes(status)));
+   if(sidelined.length){
+     const total=impact.reduce((sum,x)=>sum+x.g,0),absent=sidelined.reduce((sum,x)=>sum+x.g,0);
+     html+='<p>Players listed out or on IR account for '+absent+' of '+total+' goals by listed Lightning skaters'+(total?' ('+pct(absent/total)+')':'')+'. This describes season scoring, not a projected loss of goals.</p>';
+   }
    html+='<p>'+e(ir?.getElementById('ir-date')?.textContent||'Injury snapshot unavailable')+'. A dash indicates no matched report. Availability can change before puck drop.</p>';
    const label=line?.querySelector('.game-banner')?.textContent||'',date=new Date(g.date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
    html+='<h3>Lineup outlook</h3>';
@@ -42,6 +47,12 @@
    const xg=list=>list.every(r=>Number.isFinite(r[6]))?list.reduce((s,r)=>s+r[6],0):null;
    const stat=side=>{const list=rows.filter(r=>r[1]===side);return [side?'TBL':g.opponent,list.filter(r=>r[7]==='GOAL').length,list.filter(r=>r[7]!=='MISS').length,list.length,num(xg(list))]};
    let html='<h2>Shot quality</h2>'+table(['Team','Goals','On net','Unblocked','xG'],[stat(true),stat(false)]);
+   const ownX=xg(rows.filter(r=>r[1])),otherX=xg(rows.filter(r=>!r[1]));
+   if(ownX!==null&&otherX!==null){
+     const margin=ownX-otherX,actual=stat(true)[1]-stat(false)[1];
+     const signed=v=>(v>0?'+':'')+num(v);
+     html+='<p>Tampa Bay finished with a '+signed(actual)+' goal margin against a '+signed(margin)+' expected margin, excluding shootout attempts.</p>';
+   }
    const periods=[...new Set(rows.map(r=>r[8]))].sort();
    html+='<p>Period pressure by unblocked attempts. Blue shows Tampa Bay, gold the opponent. Shootout attempts excluded.</p>';
    for(const n of periods){
@@ -55,10 +66,15 @@
    }
    const goals=rows.filter(r=>r[7]==='GOAL').sort((a,b)=>a[8]-b[8]);
    html+='</svg><p>Lightning attack right. White rings mark goals. <a href="https://moneypuck.com/data.htm">MoneyPuck</a> · '+stamp(doc.fetched)+'</p><h3>Scoring by period</h3>';
-   if(goals.length)html+=table(['Period','Team','Scorer','Strength','xG'],goals.map(r=>[r[8],r[1]?'TBL':g.opponent,doc.players?.[r[2]],r[9],num(r[6])]));
+   const timeline=BWGame.timeline(rows);
+   if(timeline){
+     html+=table(['Elapsed','TBL first','Scorer','Team','xG'],timeline.map(({r,time,score})=>[time,score,doc.players?.[r[2]],r[1]?'TBL':g.opponent,num(r[6])]));
+     const lead=timeline.filter((step,i)=>!i||timeline[i-1].margin===0).at(-1);
+     if(g.result_type!=='SO'&&lead)html+='<p>Last go-ahead goal · '+e(lead.time)+' · '+e(doc.players?.[lead.r[2]])+' ('+e(lead.score)+').</p>';
+   }else if(goals.length)html+=table(['Period','Team','Scorer','Strength','xG'],goals.map(r=>[r[8],r[1]?'TBL':g.opponent,doc.players?.[r[2]],r[9],num(r[6])]));
    const margins=periods.map(n=>[n,goals.filter(r=>r[8]===n).reduce((s,r)=>s+(r[1]?1:-1),0)]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
    if(margins[0][1])html+='<p>Largest scoring swing · '+e(margins[0][1]>0?'Tampa Bay':g.opponent)+' gained '+Math.abs(margins[0][1])+' in period '+e(margins[0][0])+'.</p>';
-   return html+'<p>Within-period timing and penalty events unavailable.</p>';
+   return html+(timeline?'<p>Elapsed period times. Penalty events unavailable.</p>':'<p>Within-period timing and penalty events unavailable.</p>');
  }
  async function report(g,players){
    const [shots,logs]=await Promise.all([load('shot-maps',d=>d.games&&Array.isArray(d.shots)&&d.source==='MoneyPuck'),load('game-logs',d=>d.players)]);

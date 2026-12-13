@@ -62,6 +62,10 @@ try{
  }
  await page.locator('#bw-trend-select').selectOption('game');
  await page.locator('[data-card-tab="career"]').click();
+ await page.locator('[data-card-tab="overview"]').click();
+ await page.locator('#detail .bw-grades summary').click();
+ await scan('Skater grade detail');
+ await page.locator('[data-card-tab="career"]').click();
  await page.setViewportSize({width:390,height:844});await scan('Skater mobile career');await page.locator('[data-card-tab="trends"]').click();await scan('Skater mobile trends');await page.setViewportSize({width:1024,height:1366});
  await page.locator('#close').click();await page.locator('#search').fill('Andrei Vasilevskiy');const g=page.locator('[data-sub="Goalies"]');if(await g.count())await g.click();await page.locator('button[data-player="Andrei Vasilevskiy"]').first().click();
  for(const tab of ['overview','trends','stats','career']){await page.locator('[data-card-tab="'+tab+'"]').click();await page.waitForTimeout(500);await scan('Goalie '+tab)}

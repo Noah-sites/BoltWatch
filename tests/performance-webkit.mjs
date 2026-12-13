@@ -286,12 +286,13 @@ try {
  await go('predictions.html');
  await page.locator('#pred-results').waitFor({state:'visible'});
  const pred=JSON.parse(fs.readFileSync('data/predictions.json','utf8'));
- assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(pred.upcoming[0].probability*100).toFixed(1)+'%','Published game forecast');
+ const future=pred.upcoming.filter(x=>Date.parse(x.start)>Date.now());
+ assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(future[0].probability*100).toFixed(1)+'%','Published game forecast');
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.locator('#pred-game .pred-stat').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1,'Prediction KPIs stack on phones');
  await page.setViewportSize(originalViewport);
- await page.locator('#pred-select').selectOption(String(pred.upcoming[1].id));
- assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(pred.upcoming[1].probability*100).toFixed(1)+'%','Forecast game selector');
+ await page.locator('#pred-select').selectOption(String(future[1].id));
+ assert.equal(await page.locator('#pred-game .pred-blue').textContent(),(future[1].probability*100).toFixed(1)+'%','Forecast game selector');
  assert.equal(await page.locator('#pred-player-rows tr').count(),pred.players.length,'Player projection count');
  await page.locator('#pred-sort').selectOption('goals');
  const projectedGoals=await page.locator('#pred-player-rows tr td:nth-child(5)').allTextContents();
