@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-14T01:12:00Z",
+  "updated": "2026-12-14T13:12:00Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-14",
+      "source": "NHL.com",
+      "title": "Point's four points power Lightning to 7–2 win in St. Louis",
+      "summary": "Tampa Bay ended its four-game winless run on Dec. 13. Brayden Point scored twice and added two assists, John Carlson and Gage Goncalves each had three points, and Dennis Hildeby made 16 saves.",
+      "url": "https://www.nhl.com/news/tampa-bay-lightning-st-louis-blues-game-recap-december-13-2026"
+    },
     {
       "kind": "reported",
       "date": "2026-12-13",
@@ -90,14 +98,6 @@
       "title": "Cooper expects Cernak back against Boston; Hagel and Kucherov remain out",
       "summary": "The coach said no other injured regulars would return Thursday and indicated a recall was likely. Wednesday practice combinations are not the expected game lineup.",
       "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/jon-cooper-gives-a-blunt-injury-update-on-nikita-kucherov"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-09",
-      "source": "Tampa Bay Hockey Insider",
-      "title": "Kucherov, Hagel and Cernak participate in practice",
-      "summary": "Tampa Bay tested revised forward lines and defensive pairs before facing Boston. Cirelli and O’Reilly did not skate; game availability remains unconfirmed.",
-      "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/nikita-kucherov-return-to-practice-forces-a-big-shift-in-the-lightning-lineup"
     }
   ]
 }
