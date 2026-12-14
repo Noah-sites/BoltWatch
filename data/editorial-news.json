@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-13T13:12:00Z",
+  "updated": "2026-12-14T01:12:00Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-13",
+      "source": "Hockey.com",
+      "title": "Gauthier nets hat trick in Syracuse's 8–3 win",
+      "summary": "Ethan Gauthier scored three goals against Toronto. Gauthier and Dominic James each recorded three points in the opening period, and Maxim Groshev reached 50 career AHL assists.",
+      "url": "https://www.hockey.com/news/gauthier-scores-three-as-crunch-end-four-game-winning-streak-73c4a7"
+    },
     {
       "kind": "official",
       "date": "2026-12-12",
@@ -90,14 +98,6 @@
       "title": "Kucherov, Hagel and Cernak participate in practice",
       "summary": "Tampa Bay tested revised forward lines and defensive pairs before facing Boston. Cirelli and O’Reilly did not skate; game availability remains unconfirmed.",
       "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/nikita-kucherov-return-to-practice-forces-a-big-shift-in-the-lightning-lineup"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-08",
-      "source": "Syracuse Crunch",
-      "title": "Dominic James and Tristan Allard reassigned to Syracuse",
-      "summary": "Both forwards return to the AHL affiliate after playing for Tampa Bay against Columbus.",
-      "url": "https://syracusecrunch.com/news/2026/12/8/syracuse-crunch-weekly-release-vol-33-no-10.aspx"
     }
   ]
 }
