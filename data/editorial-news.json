@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-14T13:12:00Z",
+  "updated": "2026-12-15T01:12:00Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-14",
+      "source": "Tampa Bay Lightning / Benjamin Pierce",
+      "title": "Hedman fills in at forward during injury shortage",
+      "summary": "Hedman played right wing alongside Zemgus Girgensons and Ilya Mikheyev against Pittsburgh on Saturday, remained at forward against St. Louis on Sunday and returned to defense on the penalty kill. His future deployment is not confirmed.",
+      "url": "https://www.nhl.com/lightning/news/victor-hedman-steps-up-to-make-forward-debut-for-tampa-bay"
+    },
     {
       "kind": "reported",
       "date": "2026-12-14",
@@ -90,14 +98,6 @@
       "title": "Shorthanded Lightning prepare for Boston",
       "summary": "Tampa Bay enters Thursday's matchup with four consecutive home losses and several injured forwards still unavailable. Lucas Mercuri has won 58.8% of his NHL faceoffs.",
       "url": "https://www.reuters.com/sports/nhl/short-handed-lightning-brace-visit-bruins--flm-2026-12-10/"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-09",
-      "source": "Tampa Bay Hockey Insider",
-      "title": "Cooper expects Cernak back against Boston; Hagel and Kucherov remain out",
-      "summary": "The coach said no other injured regulars would return Thursday and indicated a recall was likely. Wednesday practice combinations are not the expected game lineup.",
-      "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/jon-cooper-gives-a-blunt-injury-update-on-nikita-kucherov"
     }
   ]
 }
