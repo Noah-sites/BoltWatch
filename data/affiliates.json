@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-16T00:44:53+00:00",
+        "attempted": "2026-12-16T01:49:44+00:00",
         "check_status": "ok",
-        "checked": "2026-12-16T00:44:53+00:00",
+        "checked": "2026-12-16T01:49:44+00:00",
         "data": [
           {
             "a": 5,
@@ -34,16 +34,16 @@
             "sog": 50
           },
           {
-            "a": 8,
+            "a": 9,
             "g": 14,
             "gp": 23,
             "id": 7725,
             "name": "Aaron Luchuk",
             "pim": 2,
-            "pm": -5,
+            "pm": -4,
             "pos": "F",
-            "shpct": 23.73,
-            "sog": 59
+            "shpct": 22.95,
+            "sog": 61
           },
           {
             "gaa": 3.22,
@@ -238,11 +238,11 @@
           {
             "a": 3,
             "g": 1,
-            "gp": 22,
+            "gp": 23,
             "id": 10797,
             "name": "Ethan Szmagaj",
             "pim": 4,
-            "pm": 5,
+            "pm": 6,
             "pos": "D",
             "shpct": 4.0,
             "sog": 25
@@ -306,13 +306,13 @@
             "sog": 6
           },
           {
-            "a": 6,
+            "a": 7,
             "g": 2,
-            "gp": 22,
+            "gp": 23,
             "id": 11197,
             "name": "Lukas Sillinger",
             "pim": 4,
-            "pm": 0,
+            "pm": 1,
             "pos": "F",
             "shpct": 7.14,
             "sog": 28
@@ -336,7 +336,7 @@
             "id": 11309,
             "name": "Connor Eddy",
             "pim": 38,
-            "pm": 1,
+            "pm": 2,
             "pos": "F",
             "shpct": 7.14,
             "sog": 28
@@ -391,15 +391,15 @@
           },
           {
             "a": 3,
-            "g": 1,
-            "gp": 13,
+            "g": 2,
+            "gp": 14,
             "id": 11627,
             "name": "Maxim Strbak",
             "pim": 2,
-            "pm": 1,
+            "pm": 2,
             "pos": "D",
-            "shpct": 4.0,
-            "sog": 25
+            "shpct": 7.41,
+            "sog": 27
           },
           {
             "a": 3,
@@ -414,12 +414,12 @@
             "sog": 36
           }
         ],
-        "updated": "2026-12-16T00:39:25+00:00"
+        "updated": "2026-12-16T01:49:44+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-16T00:44:57+00:00",
+        "attempted": "2026-12-16T01:49:48+00:00",
         "check_status": "ok",
-        "checked": "2026-12-16T00:44:57+00:00",
+        "checked": "2026-12-16T01:49:48+00:00",
         "data": [
           {
             "against": 3,
@@ -670,7 +670,7 @@
             "id": 26089,
             "opponent": "Jacksonville Icemen",
             "result_type": "REG",
-            "score": 0,
+            "score": 1,
             "start": "2026-12-16T00:00:00+00:00",
             "state": "LIVE"
           },
@@ -1214,16 +1214,16 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-16T00:39:28+00:00"
+        "updated": "2026-12-16T01:49:48+00:00"
       },
       "standings": {
-        "attempted": "2026-12-16T00:44:55+00:00",
+        "attempted": "2026-12-16T01:49:46+00:00",
         "check_status": "ok",
-        "checked": "2026-12-16T00:44:55+00:00",
+        "checked": "2026-12-16T01:49:46+00:00",
         "data": {
           "division": "South",
           "ga": 72,
-          "gf": 53,
+          "gf": 54,
           "gp": 22,
           "l": 13,
           "otl": 1,
@@ -1232,16 +1232,16 @@
           "sol": 1,
           "w": 7
         },
-        "updated": "2026-12-16T00:39:26+00:00"
+        "updated": "2026-12-16T01:49:46+00:00"
       },
       "team": "Orlando Solar Bears"
     },
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-16T00:44:43+00:00",
+        "attempted": "2026-12-16T01:49:35+00:00",
         "check_status": "ok",
-        "checked": "2026-12-16T00:44:43+00:00",
+        "checked": "2026-12-16T01:49:35+00:00",
         "data": [
           {
             "a": 2,
@@ -1602,9 +1602,9 @@
         "updated": "2026-12-14T20:56:42+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-16T00:44:47+00:00",
+        "attempted": "2026-12-16T01:49:39+00:00",
         "check_status": "ok",
-        "checked": "2026-12-16T00:44:47+00:00",
+        "checked": "2026-12-16T01:49:39+00:00",
         "data": [
           {
             "against": 0,
@@ -2402,9 +2402,9 @@
         "updated": "2026-12-14T00:26:59+00:00"
       },
       "standings": {
-        "attempted": "2026-12-16T00:44:45+00:00",
+        "attempted": "2026-12-16T01:49:37+00:00",
         "check_status": "ok",
-        "checked": "2026-12-16T00:44:45+00:00",
+        "checked": "2026-12-16T01:49:37+00:00",
         "data": {
           "division": "North",
           "ga": 74,
