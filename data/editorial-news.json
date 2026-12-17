@@ -1,8 +1,32 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-15T01:12:00Z",
+  "updated": "2026-12-17T21:11:57Z",
   "stories": [
+    {
+      "kind": "official",
+      "date": "2026-12-17",
+      "source": "Tampa Bay Lightning",
+      "title": "Sogaard recalled from Syracuse",
+      "summary": "Tampa Bay recalled goaltender Mads Sogaard ahead of the Calgary game.",
+      "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-recall-g-mads-sogaard-from-ahl-syracuse-crunch-dec-17-2026"
+    },
+    {
+      "kind": "reported",
+      "date": "2026-12-17",
+      "source": "NHL.com",
+      "title": "Kucherov nearing return; Vasilevskiy out against Calgary",
+      "summary": "Jon Cooper anticipates Kucherov playing Thursday and indicated Vasilevskiy could return Saturday, although neither return is confirmed.",
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026"
+    },
+    {
+      "kind": "official",
+      "date": "2026-12-17",
+      "source": "Syracuse Crunch",
+      "title": "Crunch sign Henry Welsch to professional tryout",
+      "summary": "Syracuse added goaltender Henry Welsch on a PTO following Sogaard’s recall.",
+      "url": "https://syracusecrunch.com/news/2026/12/17/tampa-bay-lightning-recall-goaltender-mads-sogaard-from-syracuse-crunch.aspx"
+    },
     {
       "kind": "reported",
       "date": "2026-12-14",
@@ -74,30 +98,6 @@
       "title": "Cooper rules out injured forwards against Pittsburgh",
       "summary": "Anthony Cirelli returned to practice Friday, but Cooper said injured players would not return for Saturday’s game. Nikita Kucherov also remains unavailable.",
       "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/jon-cooper-confirms-no-injured-forwards-will-return-for-the-lightning-against-pittsburgh"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-11",
-      "source": "NHL.com",
-      "title": "Gourde scores in 5–1 loss to Boston",
-      "summary": "Boston won Dec. 10. Yanni Gourde scored Tampa Bay’s only goal, and Andrei Vasilevskiy made 26 saves.",
-      "url": "https://www.nhl.com/news/boston-bruins-tampa-bay-lightning-game-recap-december-10-2026"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-10",
-      "source": "Tampa Bay Lightning",
-      "title": "Jansen Harkins recalled from Syracuse",
-      "summary": "Tampa Bay brought the forward back from its AHL affiliate before the Boston game.",
-      "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-recall-forward-jansen-harkins-from-ahl-syracuse-crunch"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-10",
-      "source": "Reuters / Field Level Media",
-      "title": "Shorthanded Lightning prepare for Boston",
-      "summary": "Tampa Bay enters Thursday's matchup with four consecutive home losses and several injured forwards still unavailable. Lucas Mercuri has won 58.8% of his NHL faceoffs.",
-      "url": "https://www.reuters.com/sports/nhl/short-handed-lightning-brace-visit-bruins--flm-2026-12-10/"
     }
   ]
 }
