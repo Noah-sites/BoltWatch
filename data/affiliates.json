@@ -5,14 +5,14 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-18T02:48:20+00:00",
+        "attempted": "2026-12-18T03:47:52+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T02:48:20+00:00",
+        "checked": "2026-12-18T03:47:52+00:00",
         "data": [
           {
             "a": 5,
             "g": 1,
-            "gp": 23,
+            "gp": 24,
             "id": 7432,
             "name": "Brennan Saulnier",
             "pim": 49,
@@ -30,8 +30,8 @@
             "pim": 16,
             "pm": -4,
             "pos": "F",
-            "shpct": 7.84,
-            "sog": 51
+            "shpct": 7.55,
+            "sog": 53
           },
           {
             "a": 11,
@@ -42,8 +42,8 @@
             "pim": 2,
             "pm": -3,
             "pos": "F",
-            "shpct": 22.22,
-            "sog": 63
+            "shpct": 21.54,
+            "sog": 65
           },
           {
             "gaa": 3.22,
@@ -58,7 +58,7 @@
           {
             "a": 1,
             "g": 2,
-            "gp": 15,
+            "gp": 16,
             "id": 8284,
             "name": "Brandon Saigeon",
             "pim": 4,
@@ -113,7 +113,7 @@
             "pm": -4,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 15
+            "sog": 16
           },
           {
             "a": 3,
@@ -140,14 +140,14 @@
             "sog": 8
           },
           {
-            "gaa": 0.0,
+            "gaa": 0.9,
             "gp": 1,
             "id": 10486,
             "name": "Connor Ungar",
             "pos": "G",
             "so": 0,
-            "sv": 0.0,
-            "w": 0
+            "sv": 0.973,
+            "w": 1
           },
           {
             "a": 1,
@@ -194,8 +194,8 @@
             "pim": 13,
             "pm": -11,
             "pos": "F",
-            "shpct": 12.24,
-            "sog": 49
+            "shpct": 12.0,
+            "sog": 50
           },
           {
             "a": 1,
@@ -230,8 +230,8 @@
             "pim": 8,
             "pm": -6,
             "pos": "F",
-            "shpct": 4.76,
-            "sog": 21
+            "shpct": 4.55,
+            "sog": 22
           },
           {
             "a": 0,
@@ -248,7 +248,7 @@
           {
             "a": 4,
             "g": 1,
-            "gp": 23,
+            "gp": 24,
             "id": 10797,
             "name": "Ethan Szmagaj",
             "pim": 4,
@@ -279,7 +279,7 @@
             "pm": -3,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 25
+            "sog": 28
           },
           {
             "a": 7,
@@ -318,7 +318,7 @@
           {
             "a": 7,
             "g": 2,
-            "gp": 23,
+            "gp": 24,
             "id": 11197,
             "name": "Lukas Sillinger",
             "pim": 4,
@@ -336,8 +336,8 @@
             "pim": 6,
             "pm": 3,
             "pos": "F",
-            "shpct": 9.8,
-            "sog": 51
+            "shpct": 9.43,
+            "sog": 53
           },
           {
             "a": 5,
@@ -354,7 +354,7 @@
           {
             "a": 2,
             "g": 1,
-            "gp": 12,
+            "gp": 13,
             "id": 11310,
             "name": "Massimo Lombardi",
             "pim": 0,
@@ -385,7 +385,7 @@
             "pm": -3,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 30
+            "sog": 32
           },
           {
             "a": 0,
@@ -408,8 +408,8 @@
             "pim": 2,
             "pm": 3,
             "pos": "D",
-            "shpct": 7.41,
-            "sog": 27
+            "shpct": 7.14,
+            "sog": 28
           },
           {
             "a": 3,
@@ -424,12 +424,12 @@
             "sog": 36
           }
         ],
-        "updated": "2026-12-18T02:48:20+00:00"
+        "updated": "2026-12-18T03:47:52+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-18T02:48:22+00:00",
+        "attempted": "2026-12-18T03:47:56+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T02:48:22+00:00",
+        "checked": "2026-12-18T03:47:56+00:00",
         "data": [
           {
             "against": 3,
@@ -690,10 +690,10 @@
             "home": true,
             "id": 25848,
             "opponent": "Savannah Ghost Pirates",
-            "result_type": "REG",
-            "score": 1,
+            "result_type": "SO",
+            "score": 2,
             "start": "2026-12-18T00:00:00+00:00",
-            "state": "LIVE"
+            "state": "FINAL"
           },
           {
             "against": null,
@@ -1224,34 +1224,34 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-18T01:37:33+00:00"
+        "updated": "2026-12-18T03:47:56+00:00"
       },
       "standings": {
-        "attempted": "2026-12-18T02:48:21+00:00",
+        "attempted": "2026-12-18T03:47:53+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T02:48:21+00:00",
+        "checked": "2026-12-18T03:47:53+00:00",
         "data": {
           "division": "South",
           "ga": 73,
-          "gf": 56,
-          "gp": 23,
+          "gf": 57,
+          "gp": 24,
           "l": 13,
           "otl": 1,
-          "pts": 18,
+          "pts": 20,
           "rank": 5,
           "sol": 1,
-          "w": 8
+          "w": 9
         },
-        "updated": "2026-12-18T01:37:32+00:00"
+        "updated": "2026-12-18T03:47:53+00:00"
       },
       "team": "Orlando Solar Bears"
     },
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-18T02:48:12+00:00",
+        "attempted": "2026-12-18T03:47:42+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T02:48:12+00:00",
+        "checked": "2026-12-18T03:47:42+00:00",
         "data": [
           {
             "a": 2,
@@ -1612,9 +1612,9 @@
         "updated": "2026-12-17T02:47:28+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-18T02:48:15+00:00",
+        "attempted": "2026-12-18T03:47:46+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T02:48:15+00:00",
+        "checked": "2026-12-18T03:47:46+00:00",
         "data": [
           {
             "against": 0,
@@ -2412,9 +2412,9 @@
         "updated": "2026-12-17T02:47:31+00:00"
       },
       "standings": {
-        "attempted": "2026-12-18T02:48:13+00:00",
+        "attempted": "2026-12-18T03:47:43+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T02:48:13+00:00",
+        "checked": "2026-12-18T03:47:43+00:00",
         "data": {
           "division": "North",
           "ga": 78,
