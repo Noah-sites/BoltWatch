@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-17T23:53:19+00:00",
+        "attempted": "2026-12-18T00:57:01+00:00",
         "check_status": "ok",
-        "checked": "2026-12-17T23:53:19+00:00",
+        "checked": "2026-12-18T00:57:01+00:00",
         "data": [
           {
             "a": 5,
@@ -138,6 +138,16 @@
             "pos": "F",
             "shpct": 12.5,
             "sog": 8
+          },
+          {
+            "gaa": 0.0,
+            "gp": 1,
+            "id": 10486,
+            "name": "Connor Ungar",
+            "pos": "G",
+            "so": 0,
+            "sv": 0.0,
+            "w": 0
           },
           {
             "a": 1,
@@ -414,12 +424,12 @@
             "sog": 36
           }
         ],
-        "updated": "2026-12-16T15:42:45+00:00"
+        "updated": "2026-12-18T00:57:01+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-17T23:53:22+00:00",
+        "attempted": "2026-12-18T00:57:05+00:00",
         "check_status": "ok",
-        "checked": "2026-12-17T23:53:22+00:00",
+        "checked": "2026-12-18T00:57:05+00:00",
         "data": [
           {
             "against": 3,
@@ -675,15 +685,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 0,
             "date": "2026-12-17",
             "home": true,
             "id": 25848,
             "opponent": "Savannah Ghost Pirates",
             "result_type": "REG",
-            "score": null,
+            "score": 0,
             "start": "2026-12-18T00:00:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -1214,12 +1224,12 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-16T02:45:14+00:00"
+        "updated": "2026-12-18T00:57:05+00:00"
       },
       "standings": {
-        "attempted": "2026-12-17T23:53:20+00:00",
+        "attempted": "2026-12-18T00:57:03+00:00",
         "check_status": "ok",
-        "checked": "2026-12-17T23:53:20+00:00",
+        "checked": "2026-12-18T00:57:03+00:00",
         "data": {
           "division": "South",
           "ga": 72,
@@ -1239,9 +1249,9 @@
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-17T23:53:09+00:00",
+        "attempted": "2026-12-18T00:56:51+00:00",
         "check_status": "ok",
-        "checked": "2026-12-17T23:53:09+00:00",
+        "checked": "2026-12-18T00:56:51+00:00",
         "data": [
           {
             "a": 2,
@@ -1602,9 +1612,9 @@
         "updated": "2026-12-17T02:47:28+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-17T23:53:13+00:00",
+        "attempted": "2026-12-18T00:56:54+00:00",
         "check_status": "ok",
-        "checked": "2026-12-17T23:53:13+00:00",
+        "checked": "2026-12-18T00:56:54+00:00",
         "data": [
           {
             "against": 0,
@@ -2402,9 +2412,9 @@
         "updated": "2026-12-17T02:47:31+00:00"
       },
       "standings": {
-        "attempted": "2026-12-17T23:53:11+00:00",
+        "attempted": "2026-12-18T00:56:52+00:00",
         "check_status": "ok",
-        "checked": "2026-12-17T23:53:11+00:00",
+        "checked": "2026-12-18T00:56:52+00:00",
         "data": {
           "division": "North",
           "ga": 78,
