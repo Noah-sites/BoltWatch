@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-18T23:13:00+00:00",
+        "attempted": "2026-12-18T23:53:42+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T23:13:00+00:00",
+        "checked": "2026-12-18T23:53:42+00:00",
         "data": [
           {
             "a": 5,
@@ -295,7 +295,7 @@
           },
           {
             "gaa": 2.56,
-            "gp": 14,
+            "gp": 15,
             "id": 11084,
             "name": "Scott Ratzlaff",
             "pos": "G",
@@ -424,12 +424,12 @@
             "sog": 36
           }
         ],
-        "updated": "2026-12-18T03:47:52+00:00"
+        "updated": "2026-12-18T23:53:42+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-18T23:13:04+00:00",
+        "attempted": "2026-12-18T23:53:45+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T23:13:04+00:00",
+        "checked": "2026-12-18T23:53:45+00:00",
         "data": [
           {
             "against": 3,
@@ -696,15 +696,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 0,
             "date": "2026-12-18",
             "home": false,
             "id": 25857,
             "opponent": "Savannah Ghost Pirates",
             "result_type": "REG",
-            "score": null,
+            "score": 0,
             "start": "2026-12-19T00:00:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -1224,12 +1224,12 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-18T03:47:56+00:00"
+        "updated": "2026-12-18T23:53:45+00:00"
       },
       "standings": {
-        "attempted": "2026-12-18T23:13:02+00:00",
+        "attempted": "2026-12-18T23:53:44+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T23:13:02+00:00",
+        "checked": "2026-12-18T23:53:44+00:00",
         "data": {
           "division": "South",
           "ga": 73,
@@ -1249,9 +1249,9 @@
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-18T23:12:51+00:00",
+        "attempted": "2026-12-18T23:53:35+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T23:12:51+00:00",
+        "checked": "2026-12-18T23:53:35+00:00",
         "data": [
           {
             "a": 2,
@@ -1612,9 +1612,9 @@
         "updated": "2026-12-17T02:47:28+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-18T23:12:55+00:00",
+        "attempted": "2026-12-18T23:53:37+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T23:12:55+00:00",
+        "checked": "2026-12-18T23:53:37+00:00",
         "data": [
           {
             "against": 0,
@@ -2412,9 +2412,9 @@
         "updated": "2026-12-17T02:47:31+00:00"
       },
       "standings": {
-        "attempted": "2026-12-18T23:12:53+00:00",
+        "attempted": "2026-12-18T23:53:36+00:00",
         "check_status": "ok",
-        "checked": "2026-12-18T23:12:53+00:00",
+        "checked": "2026-12-18T23:53:36+00:00",
         "data": {
           "division": "North",
           "ga": 78,
