@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-18T02:50:36+00:00",
+    "attempted": "2026-12-18T03:15:43+00:00",
     "check_status": "ok",
-    "checked": "2026-12-18T02:50:36+00:00",
+    "checked": "2026-12-18T03:15:43+00:00",
     "data": [
       {
         "a": 4,
@@ -287,9 +287,9 @@
     "updated": "2026-12-16T15:57:30+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-18T02:50:36+00:00",
+    "attempted": "2026-12-18T03:15:43+00:00",
     "check_status": "ok",
-    "checked": "2026-12-18T02:50:36+00:00",
+    "checked": "2026-12-18T03:15:43+00:00",
     "data": [
       {
         "against": 5,
@@ -660,10 +660,10 @@
         "home": true,
         "id": 2026020552,
         "opponent": "Calgary Flames",
-        "result_type": null,
-        "score": 3,
+        "result_type": "OT",
+        "score": 4,
         "start": "2026-12-18T00:00:00Z",
-        "state": "CRIT"
+        "state": "FINAL"
       },
       {
         "against": null,
@@ -1216,25 +1216,25 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-18T02:50:36+00:00"
+    "updated": "2026-12-18T03:15:43+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-18T02:50:36+00:00",
+    "attempted": "2026-12-18T03:15:43+00:00",
     "check_status": "ok",
-    "checked": "2026-12-18T02:50:36+00:00",
+    "checked": "2026-12-18T03:15:43+00:00",
     "data": {
       "division": "Atlantic",
-      "ga": 101,
-      "gf": 104,
-      "gp": 33,
+      "ga": 104,
+      "gf": 108,
+      "gp": 34,
       "l": 11,
       "otl": 4,
-      "pts": 40,
+      "pts": 42,
       "rank": 3,
-      "w": 18
+      "w": 19
     },
-    "updated": "2026-12-16T03:09:17+00:00"
+    "updated": "2026-12-18T03:15:43+00:00"
   }
 }
