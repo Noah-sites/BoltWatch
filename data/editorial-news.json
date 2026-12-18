@@ -1,8 +1,24 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-17T21:11:57Z",
+  "updated": "2026-12-18T13:11:58Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-18",
+      "source": "NHL.com",
+      "title": "Kucherov returns; Vasilevskiy remains day to day",
+      "summary": "Kucherov played against Calgary after missing seven games. Vasilevskiy missed the game; Jon Cooper indicated a possible December 19 return, not confirmed.",
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026"
+    },
+    {
+      "kind": "reported",
+      "date": "2026-12-18",
+      "source": "Tampa Bay Lightning",
+      "title": "Girgensons completes comeback against Calgary",
+      "summary": "Tampa Bay won 4–3 in overtime on December 17 after Anthony Cirelli tied the game late in regulation.",
+      "url": "https://www.nhl.com/lightning/news/the-backcheck-tampa-bay-lightning-up-urgency-in-third-period-comeback-to-beat-calgary-flames"
+    },
     {
       "kind": "official",
       "date": "2026-12-17",
@@ -10,14 +26,6 @@
       "title": "Sogaard recalled from Syracuse",
       "summary": "Tampa Bay recalled goaltender Mads Sogaard ahead of the Calgary game.",
       "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-recall-g-mads-sogaard-from-ahl-syracuse-crunch-dec-17-2026"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-17",
-      "source": "NHL.com",
-      "title": "Kucherov nearing return; Vasilevskiy out against Calgary",
-      "summary": "Jon Cooper anticipates Kucherov playing Thursday and indicated Vasilevskiy could return Saturday, although neither return is confirmed.",
-      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026"
     },
     {
       "kind": "official",
@@ -90,14 +98,6 @@
       "title": "James extends goal streak to five games",
       "summary": "Dominic James and Nick Abruzzese each recorded a goal and an assist in Syracuse's 4–2 defeat to Utica.",
       "url": "https://syracusecrunch.com/news/2026/12/11/syracuse-crunch-crunch-fall-to-comets-4-2.aspx"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-11",
-      "source": "Tampa Bay Hockey Insider",
-      "title": "Cooper rules out injured forwards against Pittsburgh",
-      "summary": "Anthony Cirelli returned to practice Friday, but Cooper said injured players would not return for Saturday’s game. Nikita Kucherov also remains unavailable.",
-      "url": "https://www.tampabayhockeyinsider.com/nhl-team/tampa-bay-lightning/jon-cooper-confirms-no-injured-forwards-will-return-for-the-lightning-against-pittsburgh"
     }
   ]
 }
