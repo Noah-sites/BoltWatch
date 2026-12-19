@@ -45,3 +45,7 @@ main .team-code,main .team-tag{padding-inline:0;background:none}
  main .team-metrics small{font-size:12px}
  main .filter-row :is(select,button){min-height:38px}
 }
+
+@media (prefers-color-scheme: dark) {
+ .team-tag.orl{background:#2e2648;color:#d8c2ff}
+}

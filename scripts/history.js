@@ -20,9 +20,9 @@
    const path=(v,color,dash='')=>'<polyline '+dash+' stroke="'+color+'" fill="none" stroke-width="3" points="'+[0,...v].map((x,i)=>(40+560*i/n)+','+(174-152*(x-min)/(max-min))).join(' ')+'"/>';
    const grid=[.25,.5,.75].map(part=>{
      const y=174-152*part;
-     return '<path d="M40 '+y+'H600" stroke="#d4dfec"/>';
+     return '<path d="M40 '+y+'H600" stroke="var(--line)"/>';
    }).join('');
-   return '<div class="season-key"><span>2026–27</span><span>'+season+'</span></div><svg class="season-chart" viewBox="0 0 620 210" role="img" aria-label="'+label+' through '+n+' games. Solid line for 2026–27, dashed for '+season+'. End values are in the table.">'+grid+'<g fill="#445670" font-size="14"><text y="25">'+max+'</text><text y="174">'+min+'</text><text x="40" y="201">Start</text><text x="525" y="201">Game '+n+'</text></g><path d="M40 18V175H600" fill="none" stroke="#6583a5"/>'+path(b,'#984800','stroke-dasharray="7 4"')+path(a,'#064fae')+'</svg>';
+   return '<div class="season-key"><span>2026–27</span><span>'+season+'</span></div><svg class="season-chart" viewBox="0 0 620 210" role="img" aria-label="'+label+' through '+n+' games. Solid line for 2026–27, dashed for '+season+'. End values are in the table.">'+grid+'<g fill="var(--muted)" font-size="14"><text y="25">'+max+'</text><text y="174">'+min+'</text><text x="40" y="201">Start</text><text x="525" y="201">Game '+n+'</text></g><path d="M40 18V175H600" fill="none" stroke="#6583a5"/>'+path(b,'var(--bw-chart-secondary)','stroke-dasharray="7 4"')+path(a,'var(--bw-chart-primary)')+'</svg>';
  }
  async function seasons(t){
    const [d,n]=await Promise.all([archive(),nhl()]);

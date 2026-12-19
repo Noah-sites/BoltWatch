@@ -41,7 +41,7 @@
        const list=document.createElement('div');list.className='cap-peer-list';
        if(v.peers){v.peers.forEach(p=>{const line=document.createElement('div');line.textContent=p.name+' · '+money(p.hit);list.append(line)})}else list.textContent=v.reason||'No qualifying sample';
        detail.append(list);td.replaceChildren(detail);
-      }if(i===4&&v.estimate!=null)td.style.color=v.surplus>0?'#91ddbd':v.surplus<0?'#ffbeac':'var(--text)'});
+      }if(i===4&&v.estimate!=null)td.style.color=v.surplus>0?'var(--gain)':v.surplus<0?'var(--loss)':'var(--text)'});
     }
     for(const th of h.cells){if(th.dataset.key===key)th.setAttribute('aria-sort',dir===1?'ascending':'descending');else th.removeAttribute('aria-sort')}
    }

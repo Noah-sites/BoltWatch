@@ -25,7 +25,7 @@
 .cmp-table{width:100%;table-layout:fixed}.cmp-table th,.cmp-table td{padding:10px 5px;text-align:center;white-space:normal;overflow-wrap:anywhere}
 .cmp-table th:first-child,.cmp-table td:first-child{width:34%;text-align:left}.cmp-table td{font-variant-numeric:tabular-nums}
 .cmp-table td strong{font-size:15px}.cmp-table td small{font-size:10px;color:var(--muted)}
-.cmp-table .lead-a{color:var(--blue);background:var(--tint)}.cmp-table .lead-b{color:var(--ochre);background:#fcf1d8}
+.cmp-table .lead-a{color:var(--blue);background:var(--tint)}.cmp-table .lead-b{color:var(--ochre);background:var(--ochre-bg)}
 .cmp-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .cmp-section-head h2{margin:0}.cmp-range{max-width:100%}
 .cmp-status{min-height:18px;color:var(--muted);font-size:12px;margin:4px 0 10px;line-height:1.5}

@@ -84,3 +84,9 @@ Project HTML, JavaScript and CSS total 997,844 bytes compared with 963,944 at ba
 ### Limits and next review
 
 The site serves dated snapshots. JavaScript enables the interactive reports and automatic refreshes. Keep the 16 existing prospect assessments until further players have published reviews. Unmatched news leads use text. No third-party action photography was added. The game grades and forecasts remain experimental. Test on physical iPads and small phones, plus Chromium, before drawing wider browser conclusions. Prioritize the time to find a game, a player and the injury list in a reader test.
+
+## 2.0.1 · Automatic dark mode · December 19, 2026
+
+All 16 templates follow the system appearance, including changes while a report is open. Light mode keeps the 2.0 design. Dark mode restores the original page background (#07101f), panels (#0e1c30), rules (#23344b), type (#f0f5ff), muted type (#9aacc5) and links (#66b6ff). Shared CSS also controls inline chart colors. No theme preference is stored.
+
+Verified 72 dark and 36 light page captures, 10 dark no-script views and 12 additional dark reports in WebKit. The live theme switch preserved the open career tab, search term and contract table. The first dark scan caught the chart picker label. After correction, 45 states passed in both modes with zero reported contrast findings. The repository audit, data tests, analytics tests and WebKit interaction suite passed.

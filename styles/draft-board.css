@@ -10,8 +10,8 @@
 .draft-stack{display:grid;gap:5px;min-height:38px;align-content:center}
 .draft-pick{border:1px solid transparent;border-radius:var(--corner);display:flex;gap:3px;flex-wrap:wrap;align-items:center;justify-content:center;min-height:39px;width:100%;padding:5px 3px;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap}
 .draft-pick.held,.draft-legend .held i{background:var(--wash);color:var(--blue)}
-.draft-pick.outgoing,.draft-legend .outgoing i{background:#fceae9;color:var(--loss)}
-.draft-pick.conditional,.draft-legend .conditional i{background:#fcf1d8;color:var(--ochre)}
+.draft-pick.outgoing,.draft-legend .outgoing i{background:var(--loss-bg);color:var(--loss)}
+.draft-pick.conditional,.draft-legend .conditional i{background:var(--ochre-bg);color:var(--ochre)}
 .draft-pick.unconfirmed,.draft-legend .unconfirmed i{background:var(--line);color:var(--muted)}
 .draft-pick:hover,.draft-pick[aria-pressed=true]{border-color:currentColor}
 .draft-pick:focus-visible{outline:2px solid #8ec8ff;outline-offset:2px}

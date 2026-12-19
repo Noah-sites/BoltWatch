@@ -40,3 +40,8 @@ main.hub{max-width:1140px}
 .depth-key span::before,.depth-bar i{background:var(--blue)}
 .depth-key span+span::before,.depth-bar i+i{background:repeating-linear-gradient(-45deg,#864515 0 3px,#bb753f 3px 5px)}
 @media(max-width:600px){.depth-row{grid-template-columns:24px minmax(0,1fr) 105px;gap:8px;font-size:12px}.depth-key span{font-size:12px}}
+
+@media (prefers-color-scheme: dark) {
+ .hub h2{border-color:var(--heading-rule)}
+ .depth-key span+span::before,.depth-bar i+i{background:repeating-linear-gradient(-45deg,#b97d3d 0 3px,var(--bw-chart-secondary) 3px 5px)}
+}

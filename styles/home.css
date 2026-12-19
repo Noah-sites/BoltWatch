@@ -111,3 +111,8 @@ body>nav.bw-sticky-tabs:not(.bw-grouped) a{padding:12px;white-space:nowrap;color
  #bw-news-items:not(:has(figure))>.bw-wire button{grid-column:2;grid-row:1;justify-self:end}
 }
 @media(max-width:480px){#bw-news-items>a>h2,#bw-news-items>a>strong{text-wrap:pretty;font-size:clamp(27px,7.6vw,32px)}}
+
+@media (prefers-color-scheme: dark) {
+ #bw-news-items>a>p{color:#c6d8ed}
+ .bw-h-panel,.bw-h-story{border-top-color:var(--heading-rule)}
+}

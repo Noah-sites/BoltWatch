@@ -89,9 +89,9 @@
 @media(max-width:600px){#detail .bwpc-micro-grid{columns:1}#detail .bwpc-micro-group{display:block}}
 
 /* Report header, season strip and the five existing data views. */
-#detail.bwpc-dialog{max-width:780px;max-height:calc(100dvh - 32px);border:0;border-radius:3px;background:white;padding:0;scrollbar-width:thin}
+#detail.bwpc-dialog{max-width:780px;max-height:calc(100dvh - 32px);border:0;border-radius:3px;background:var(--panel);padding:0;scrollbar-width:thin}
 #detail.bwpc-dialog::backdrop{background:#06162cb5}
-#detail .bwpc{border:0;border-radius:0;background:white}
+#detail .bwpc{border:0;border-radius:0;background:var(--panel)}
 #detail .bwpc-head{background:var(--navy);padding:12px 16px 0;gap:15px;min-height:106px}
 #detail .bwpc-head .mini-portrait{width:102px;height:105px;align-self:end}
 #detail .bwpc-identity h2{font:700 clamp(24px,3vw,32px)/1.07 var(--serif);letter-spacing:-.025em}
@@ -103,9 +103,9 @@
 #detail .bwpc-rating{border-radius:0;margin-bottom:12px}
 #detail .bwpc-strip{background:var(--tint);padding:12px 5px}
 #detail .bwpc-strip strong{font-size:19px}
-#detail .bwpc-tabs{background:white}
+#detail .bwpc-tabs{background:var(--panel)}
 #detail .bwpc-tabs button{font-size:13px;min-height:44px}
-#detail .bwpc-tabs button[aria-selected=true]{border-color:var(--accent);color:var(--blue);background:white}
+#detail .bwpc-tabs button[aria-selected=true]{border-color:var(--accent);color:var(--blue);background:var(--panel)}
 #detail .bwpc-caption,#detail .bwpc-foot small{font-size:12px}
 #detail .bwpc-panel{padding:16px}
 #detail .bwpc-tile{padding-block:8px}
@@ -138,4 +138,32 @@
  #detail .bwpc-tabs button{font-size:12px;padding-inline:6px}
  #detail .bwpc-tile small{font-size:11px}
  #detail .bwpc-tile span{font-size:10px}
+}
+
+@media (prefers-color-scheme: dark) {
+ #detail .bwpc,#detail .bwpc h3,#detail .bwpc-strip strong,#detail .bwpc-foot,
+ #detail .bwpc-history-table :is(th,td),#detail .bwcareer-title h3{color:var(--text)}
+ #detail .bwpc-strip,#detail .bwpc-strip>div,#detail .bwpc-tabs,
+ #detail .bwpc-body>section+section,#detail .bwpc-foot,#detail .bwpc-history-table :is(th,td){border-color:var(--line)}
+ #detail .bwpc-tabs button:not([aria-selected=true]),#detail .bwpc-caption,
+ #detail .bwpc-tile span,#detail .bwpc-strip small,#detail .bwpc-foot small,
+ #detail .bwpc-overview-fallback,#detail .bwcareer-empty,#detail .bwcareer-source{color:var(--muted)}
+ #detail .bwpc :is(.bwpc-caption,.bwpc-foot,.bwpc-hockey-context,.bwcareer-source) a,
+ #detail .bwpc-foot strong span,#detail #bwpc-history a{color:var(--blue)}
+ #detail .bwpc-tile{border-color:var(--line);color:var(--text)!important}
+ #detail .bwpc-tile strong{background:var(--tint);color:var(--text)}
+ #detail .bwpc-tile.middle strong,#detail .bwpc-rating.middle{background:var(--wash);color:var(--text)}
+ #detail .bwpc-tile.low strong,#detail .bwpc-rating.low{background:var(--loss-bg);color:var(--loss)}
+ #detail .bwcareer-switch,#detail .bwcareer-scroll{border-color:var(--line);background:var(--tint)}
+ #detail .bwcareer-switch button:not([aria-pressed=true]){color:var(--text)}
+ #detail .bwcareer-table :is(td,th){background:var(--panel);border-color:var(--line);color:var(--text)}
+ #detail .bwcareer-table thead th,#detail .bwcareer-table tbody tr:nth-child(even) td{background:var(--tint);color:var(--text)}
+ #detail .bwcareer-table tfoot :is(th,td),#detail .bwcareer-table tbody .bwcareer-current td{background:var(--wash)}
+ #detail .bwcareer-table .bwcareer-key{color:var(--blue)}
+ #detail #bwpc-panel-stats,#detail #bwpc-panel-stats .linecard{background:var(--panel);border-color:var(--line);color:var(--text)}
+ #detail #bwpc-panel-stats .linecard>b,#detail #bwpc-panel-stats .detailgrid b{color:var(--text)}
+ #detail #bwpc-panel-stats .linecard .linecard{border-color:var(--line)}
+ #detail #bwpc-panel-stats .detailgrid>div,#detail #bwpc-panel-stats .btn{background:var(--tint);border-color:var(--line);color:var(--text)}
+ #detail #bwpc-panel-stats .sub,#detail #bwpc-panel-stats .detailgrid small,#detail #bwpc-panel-stats .notice{color:var(--muted)}
+ #detail #bwpc-panel-stats a,#detail #bwpc-panel-stats .notice a{color:var(--blue)}
 }
