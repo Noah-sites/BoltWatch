@@ -19,7 +19,7 @@
     function attempt(i) {
       if (i >= urls.length || !img.isConnected) return;
       const url = urls[i];
-      if (img.src === url && img.complete && img.naturalWidth && !img.hidden) return;
+      if (img.src === new URL(url,document.baseURI).href && img.complete && img.naturalWidth && !img.hidden) return;
       const test = new Image();
       test.onload = () => {
         if (!img.isConnected || pending.get(img) !== entry) return;
@@ -55,20 +55,22 @@
   }
   async function loadManifests(){
     const manifestRev = Date.now().toString(36);
-    const combined = {};
-    for (const folder of ['player-cutouts','player-headshots']) {
-      for (const base of ['',raw]) {
+    // Display bundled portraits before asking for newer entries. Load both
+    // manifests together and keep the headshot override order deterministic.
+    for (const base of ['',raw]) {
+      const maps = await Promise.all(['player-cutouts','player-headshots'].map(async folder=>{
         try {
           const r = await fetch(base+'assets/'+folder+'/manifest.json?v='+manifestRev,{cache:'no-cache'});
-          if (!r.ok) continue;
+          if (!r.ok) return {};
           const data = await r.json();
           if (data && typeof data==='object' && !Array.isArray(data))
-            Object.assign(combined,Object.fromEntries(Object.entries(data).filter(([k,v])=>typeof v==='string' && valid.test(v))));
+            return Object.fromEntries(Object.entries(data).filter(([k,v])=>typeof v==='string' && valid.test(v)));
         } catch {}
-      }
+        return {};
+      }));
+      manifest = Object.assign(manifest || {},...maps);
+      scan(document.body);
     }
-    manifest = combined;
-    scan(document.body);
   }
   window.addEventListener('hashchange',start);
   start();

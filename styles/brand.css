@@ -99,7 +99,8 @@ body .bw-independent { padding: 22px var(--gutter); margin: 0 auto; border-top: 
 #bw-home{display:none}
 html[data-bw-view="home"] #bw-home{display:block}
 html[data-bw-view="home"] #roster,html[data-bw-view="home"] main>.layout,html[data-bw-view="home"] main>.footer,html[data-bw-view="home"] #settings-menu{display:none!important}
-html[data-bw-view="home"] main{max-width:1180px}
+html[data-bw-view="home"],html:not([data-bw-view]):has(#bw-home):not(:has(#roster:target,#stat-key:target)){--measure:1240px}
+html:has(main.hub){--measure:1140px}
 @supports selector(html:has(#roster:target)){
 html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #bw-home{display:block}
 html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #roster,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) main:has(#bw-home)>.layout,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) main:has(#bw-home)>.footer,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #settings-menu{display:none!important}
@@ -208,3 +209,16 @@ body main :is(.sm-panel,.pred-panel,.cap-panel,.ir-panel,.team-card,.franchise-p
  main :is(.standings,.schedule,.sm-table,.pred-table) tr>:first-child:not([colspan]){max-width:132px;white-space:normal;overflow-wrap:anywhere}
  main :is(.standings,.schedule,.sm-table,.pred-table) :is(th,td){padding:10px 8px}
 }
+
+/* Keep a plain disclosure symbol on mobile browsers that use emoji markers. */
+main details:not(#weekly)>summary,dialog details>summary{list-style:none;cursor:pointer}
+main details:not(#weekly)>summary::-webkit-details-marker,dialog details>summary::-webkit-details-marker{display:none}
+main details:not(#weekly)>summary:not(.native-name)::before,dialog details>summary::before{
+ content:"";display:inline-block;width:6px;height:6px;margin:0 9px 2px 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)
+}
+main details[open]:not(#weekly)>summary::before,dialog details[open]>summary::before{transform:rotate(45deg);margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){
+ html:focus-within{scroll-behavior:auto}
+ *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
+}
+body main .saved-edition{color:var(--navy);font-size:14px;line-height:1.5;padding:10px 12px;background:var(--tint);border-left:3px solid var(--blue);margin:8px 0 16px}

@@ -94,3 +94,5 @@ Main changes are 2d8bfb0, 4d955d5, a1b1a29, 4310767, a543582, 47ffd94, 2a66786 a
 ## BoltWatch 2.0
 
 See [the redesign record](BOLTWATCH_2_OVERHAUL.md) for the page inventory, release candidates and validation. The data ownership and compatibility rules in AGENTS.md continue to apply.
+
+Released the redesign in seven steps. The [release record](BOLTWATCH_2_OVERHAUL.md) includes the visual review and paired performance tests. Next, test the navigation with returning readers, collect rights-cleared photography for more leads and check the phone tables on physical devices. Retain the published data dates and prioritize refresh reliability.

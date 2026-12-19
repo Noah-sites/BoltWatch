@@ -55,3 +55,32 @@ Verified rc.5 at [982a2bc](https://github.com/Noah-sites/BoltWatch/commit/982a2b
 ## 2.0 rc.6 · Reporting and recurring features
 
 The Weekly Bolt uses seven Eastern calendar days of completed NHL results and sourced news, excluding rumors. Added links to reports and Postgame Grades, the 16 published prospects in this edition of BoltWatch 20, The Pipeline, The Cap Outlook and Milestone Tracker. Added a chart of signed depth by position. No new scoring rules, contracts, predictions or reporting. Inspected 27 renders. Restored the standouts description after a regression test caught its absence. The repeat suite passed, including 40 contrast states. New tests/editorial.mjs exercises Eastern midnight, unsafe and duplicate links, rumor separation, final scores, scouting and depth counts.
+
+Verified rc.6 at [97b35d6](https://github.com/Noah-sites/BoltWatch/commit/97b35d6d36ee35edfffcdb709b0577799b656c5a).
+
+## 2.0 release · BoltWatch 2.0
+
+The footer on every page now shows BoltWatch 2.0. Aligned the masthead with its content, unified disclosure arrows, refreshed stylesheet and script cache keys, honored reduced motion, and loaded the local portrait manifests before remote updates. Marked the saved team and roster dates above the static data. Removed indefinite loading messages when scripts are disabled. The homepage identifies its four-player injury preview and links to all five records.
+
+### Release checks
+
+- WebKit at 1920, 1440, 1024, 768, 390 and 360 pixels across all 16 pages, the roster route and one player report. All 108 captures fit the document with no uncaught errors. Wide data tables retain their own internal scroll.
+- Another 18 captures covered the weekly recap, prospect pair, organizational depth, postgame report, opponent scouting and records. All 34 no-script captures passed at 1440 and 390. With remote pictures blocked some affiliate photos were still resolving after 400 ms. All six settled roster renders had no visible broken images.
+- Matched navigation links, focus return, chart and metric changes, report downloads, watchlists, forecast and scoring checks, 34 finished games with 34 shot maps, 48 contract ledger rows, 31 historical seasons and 455 alumni. Data loader, feed checks, game joins, prospect and reminder views, new editorial regression, JavaScript syntax and repository audit passed. Forty sampled contrast states returned zero findings.
+- Verified all eight inline roster declarations against the initial revision. No collector, workflow, generated JSON or locked forecast was edited by the redesign. Automatic feed updates were retained. The first six commits passed GitHub Pages, Safari engine compatibility and roster snapshot checks.
+
+### Paired local performance
+
+Five cold WebKit trials per version at 1024 px using tests/measure.mjs. Median times in milliseconds from navigation to DOMContentLoaded and to the first test query finding a data element. External traffic blocked. Timing varies with the host. Transfer estimates sum individually gzipped HTML, directly referenced scripts and CSS at level six, excluding fonts, dynamic data and images.
+
+| View | DOM before → 2.0 | Data before → 2.0 | Gzip bytes before → 2.0 |
+| --- | --- | --- | --- |
+| Home | 814 → 407 | 1118 → 659 | 125,105 → 129,564 |
+| Standings and schedule | 91 → 42 | 813 → 542 | 27,745 → 30,194 |
+| Predictions | 33 → 35 | 697 → 367 | 18,272 → 20,706 |
+
+Project HTML, JavaScript and CSS total 997,844 bytes compared with 963,944 at baseline. No new external library. These local measurements cannot predict a fan's network or device speed.
+
+### Limits and next review
+
+The site serves dated snapshots. JavaScript enables the interactive reports and automatic refreshes. Keep the 16 existing prospect assessments until further players have published reviews. Unmatched news leads use text. No third-party action photography was added. The game grades and forecasts remain experimental. Test on physical iPads and small phones, plus Chromium, before drawing wider browser conclusions. Prioritize the time to find a game, a player and the injury list in a reader test.

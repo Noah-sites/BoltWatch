@@ -27,7 +27,7 @@ try{
  assert.equal(await p.locator('.weekly-results a').count(),1);
  assert.equal(await p.locator('.weekly-results a').getAttribute('href'),'game.html?id=1');
  assert.match(await p.locator('.weekly-results a').innerText(),/W 4–3 OT/);
- assert.equal(await p.locator('#news-list a').count(),4);
+ assert.equal(await p.locator('#news-list a').count(),3);
  await p.click('[data-filter="rumor"]');
  assert.equal(await p.locator('#news-list h2').innerText(),'Unconfirmed');
  assert.ok(!await p.locator('#digest').isVisible());

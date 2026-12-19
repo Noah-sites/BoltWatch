@@ -26,9 +26,9 @@
    return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
  }
  function clean(rows){
-   const seen=new Set();
+   const seen=new Set(),cutoff=today();
    return rows.filter(x=>{
-     if(!x||typeof x.title!=='string'||!x.title.trim()||typeof x.source!=='string'||!x.source.trim()||!validDate(x.date))return false;
+     if(!x||typeof x.title!=='string'||!x.title.trim()||typeof x.source!=='string'||!x.source.trim()||!validDate(x.date)||x.date>cutoff)return false;
      try{
        const u=new URL(x.url);
        u.hash='';

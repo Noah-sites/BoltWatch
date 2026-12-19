@@ -51,7 +51,11 @@ function leaders(feed){
  lastLeaders=updated;stamps['NHL player stats']=feed.updated;
  const note=q('bw-h-leaders-date');if(note)note.textContent='NHL season totals · '+BoltWatchFeed.stamp(feed.updated);
 }
-function injuries(){const report=q('injury-report');if(!report)return;const rows=[...report.querySelectorAll('.injury-card')].slice(0,4).map(card=>{const name=card.querySelector('.injury-name')?.firstChild?.textContent?.trim(),status=card.querySelector('.injury-status')?.textContent?.trim();return name&&status?'<div>'+esc(name)+' <b'+(status==='DtD'?' class="bw-h-dtd"':'')+'>'+esc(status)+'</b></div>':''}).filter(Boolean);if(rows.length)q('bw-h-injlist').innerHTML=rows.join('');const meta=report.querySelector('.injury-meta')?.textContent?.split('·')[0]?.trim();if(meta)q('bw-h-injury-date').textContent='Availability report · '+meta;}
+function injuries(){const report=q('injury-report');if(!report)return;const rows=[...report.querySelectorAll('.injury-card')].slice(0,4).map(card=>{const name=card.querySelector('.injury-name')?.firstChild?.textContent?.trim(),status=card.querySelector('.injury-status')?.textContent?.trim();return name&&status?'<div>'+esc(name)+' <b'+(status==='DtD'?' class="bw-h-dtd"':'')+'>'+esc(status)+'</b></div>':''}).filter(Boolean);if(rows.length)q('bw-h-injlist').innerHTML=rows.join('');const meta=report.querySelector('.injury-meta')?.textContent?.split('·')[0]?.trim();if(meta){
+ const total=report.querySelectorAll('.injury-card').length;
+ const count=total>rows.length?rows.length+' of '+total+' players':total+' monitored';
+ q('bw-h-injury-date').textContent=count+' · '+meta;
+}}
 async function sync(){if(document.documentElement.dataset.bwView!=='home')return;try{const j=await BoltWatchFeed.load();leaders(j.players);standing(j.standings,'TBL');schedule(j.schedule)}catch{}try{const j=await BoltWatchAffiliates.load();for(const c of ['SYR','ORL'])standing(j.teams?.[c]?.standings,c)}catch{}const parts=Object.entries(stamps).filter(([,v])=>Number.isFinite(Date.parse(v)));if(parts.length){const el=q('bw-home-feed-date');el.textContent=parts.map(([k,v])=>k+' '+BoltWatchFeed.stamp(v)).join(' · ');el.hidden=false}}
 function transactions(){const a=q('recent-moves')?.querySelector('a.source');if(!a)return;const u=a.getAttribute('href');if(!/^https:\/\//i.test(u||''))return;const d=a.querySelector('small')?.textContent.trim()||'';const copy=a.cloneNode(true);copy.querySelector('small')?.remove();const headline=copy.textContent.trim();if(!headline)return;q('bw-h-transaction-date').textContent='Transaction'+(d?' · '+d:'');q('bw-h-transaction-head').textContent=headline;q('bw-h-transaction-art').href=u;q('bw-h-transaction-link').href=u}
 // A reviewed illustration belongs only to the story it was selected for.
@@ -98,8 +102,8 @@ async function editorialNews(){
    const j=await BoltWatchData.load('editorial-news.json',x=>x?.schema===1&&Array.isArray(x.stories));
    if(!j)return;
    const dest=q('bw-news-items'),seen=new Set(),headlines=new Set(),current=q('bw-h-transaction-link')?.href,valid=[];
-   for(const item of j.stories){if(!item||typeof item.title!=='string'||!item.title.trim()||typeof item.source!=='string'||!item.source.trim()||typeof item.url!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')||!Number.isFinite(Date.parse(item.date)))continue;let u;try{u=new URL(item.url)}catch{continue}if(u.protocol!=='https:'||u.username||u.password||u.href===current||seen.has(u.href))continue;const key=item.title.trim().toLowerCase();
-     if(headlines.has(key)||item.date>day(new Date())||key===q('bw-h-transaction-head').textContent.trim().toLowerCase())continue;
+   for(const item of j.stories){if(!item||typeof item.title!=='string'||!item.title.trim()||typeof item.source!=='string'||!item.source.trim()||typeof item.url!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')||!Number.isFinite(Date.parse(item.date)))continue;let u;try{u=new URL(item.url);u.hash=''}catch{continue}if(u.protocol!=='https:'||u.username||u.password||u.href===current||seen.has(u.href))continue;const key=item.title.trim().toLowerCase();
+     if(headlines.has(key)||item.date>day(new Date())||new Date(item.date).toISOString().slice(0,10)!==item.date||key===q('bw-h-transaction-head').textContent.trim().toLowerCase())continue;
      headlines.add(key);seen.add(u.href);valid.push({...item,url:u.href})}
    valid.sort((a,b)=>b.date.localeCompare(a.date));
    const items=valid.slice(0,6),lead=items.findIndex(x=>x.kind!=='rumor');
