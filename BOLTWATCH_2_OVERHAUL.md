@@ -31,3 +31,9 @@ Verified rc.1 at [f646c8e](https://github.com/Noah-sites/BoltWatch/commit/f646c8
 ## 2.0 rc.2 · Home
 
 Put the score strip and actual reporting first. The selected Dec 18 story uses its two reviewed NHL cutouts, with text-only treatment for unmatched stories. Keep up to six stories and label rumors separately. The dated fallback uses the published Dec 18 NHL and affiliate snapshots, plus the canonical four injury rows. Checked desktop, tablet, 390 and 360 layouts and no-script routes. Two rapid reload diagnostics exposed an interrupted offscreen portrait manifest request. Deferred the roster observer until a roster route opens. Both blocked-remote and fixture-backed reload cases then passed, including deduplication and rumor isolation. Static, model and WebKit iPad tests passed. No feed changes.
+
+Verified rc.2 at [c40c227](https://github.com/Noah-sites/BoltWatch/commit/c40c2278f15a89b315ca5906644048e2ae9fb2bd).
+
+## 2.0 rc.3 · Navigation
+
+Removed the permanent second row and grouped 18 destinations under six headings. Added keyboard opening, Escape and focus return, current-link status, direct shortcuts and a phone menu. Existing static links remain, with additional no-script destinations in the footer. Distinguished roster settings from the site menu. Corrected the initial active link during parsing. Inspected 20 layouts, tested Home to Roster, routes, menu and loaded portraits at 1024, 768, 390 and 360. Static checks, loader and model tests and WebKit iPad passed.

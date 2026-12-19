@@ -12,13 +12,97 @@
  const el=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label)n.textContent=label;return n};
  const page=()=>location.pathname.split('/').pop()||'index.html';
  const route=()=>{const p=page(),h=location.hash,v=new URLSearchParams(location.search).get('view');if(p==='index.html')return h==='#bw-trending'?[1,2]:h==='#roster'||h==='#stat-key'?[1,v==='watchlist'?3:0]:[0,0];if(p==='teams.html')return v==='opponent'?[3,2]:[2,0];if(p==='scouting.html')return [4,2];for(let g=1;g<groups.length;g++)for(let t=0;t<groups[g][1].length;t++)if(groups[g][1][t][1]===p)return [g,t];return [0,0]};
- if(['about.html','news.html'].includes(page()))groups[5][1].push(['About','about.html']);
- const primary=el('div','bw-nav-primary'),secondary=el('div','bw-nav-secondary');secondary.id='bw-nav-secondary';
- nav.classList.add('bw-grouped');nav.replaceChildren(primary,secondary);
- let selected=route()[0];
- const controls=groups.map(([name,items],i)=>{const a=el('a','bw-nav-group',name);a.href=items[0][1];if(items.length>1){a.setAttribute('aria-controls',secondary.id);a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();selected=i;paint()})}primary.append(a);return a});
- function paint(){const [g,t]=route();controls.forEach((a,i)=>{a.classList.toggle('bw-nav-selected',i===selected);a.classList.toggle('bw-nav-current',i===g);if(groups[i][1].length>1)a.setAttribute('aria-expanded',String(i===selected));if(i===g&&groups[i][1].length===1)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});secondary.replaceChildren(...groups[selected][1].map(([label,href],i)=>{const a=el('a','bw-nav-child',label);a.href=href;if(selected===g&&i===t)a.setAttribute('aria-current','page');return a}));}
- function sync(){selected=route()[0];paint();if(page()==='scouting.html'&&location.hash==='#draft-capital'){location.replace('draft-capital.html'+location.hash);return}if(page()==='index.html'&&location.hash==='#roster'){const watch=new URLSearchParams(location.search).get('view')==='watchlist',btn=document.querySelector('#tabs [data-tab="'+(watch?'Watchlist':'All players')+'"]');if(btn&&!btn.classList.contains('active'))btn.click()}}
+ if(page()==='about.html')groups[5][1].push(['About','about.html']);
+ const compact=matchMedia('(max-width: 760px)');
+ const primary=el('div','bw-nav-primary');
+ const toggle=el('button','bw-menu','Menu');
+ toggle.type='button';
+ nav.id='bw-navigation';
+ toggle.setAttribute('aria-controls',nav.id);
+ document.querySelector('body>header>div').append(toggle);
+ nav.classList.add('bw-grouped');
+ nav.replaceChildren(primary);
+ const controls=[],panels=[];
+ groups.forEach(([label,items],i)=>{
+   const section=el('div','bw-nav-section'),control=el('a','bw-nav-group',label);
+   control.href=items[0][1];
+   section.append(control);
+   controls.push(control);
+   if(items.length>1){
+     const panel=el('div','bw-nav-secondary');
+     panel.id='bw-section-'+i;
+     panels[i]=panel;
+     control.setAttribute('aria-controls',panel.id);
+     for(const [text,url] of items){
+       const a=el('a','bw-nav-child',text);
+       a.href=url;
+       a.addEventListener('click',()=>close(false));
+       panel.append(a);
+     }
+     control.addEventListener('click',event=>{
+       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+       event.preventDefault();
+       choose(selected===i?-1:i);
+     });
+     control.addEventListener('keydown',event=>{
+       if(event.key==='ArrowDown'||event.key===' '){
+         event.preventDefault();
+         choose(i);
+         panel.firstElementChild.focus();
+       }
+     });
+     section.append(panel);
+   }else control.addEventListener('click',()=>close(false));
+   primary.append(section);
+ });
+ const shortcuts=el('div','bw-shortcuts');
+ for(const [text,url] of [['Game Center','game.html'],['Watchlist','watchlist.html']]){
+   const a=el('a','bw-direct',text);a.href=url;shortcuts.append(a);
+ }
+ primary.append(shortcuts);
+ let selected=-1;
+ function choose(i){
+   selected=i;
+   panels.forEach((panel,index)=>{
+     controls[index].setAttribute('aria-expanded',String(i===index));
+     panel.hidden=i!==index;
+   });
+ }
+ function close(restore){
+   const last=selected;
+   choose(-1);
+   const open=nav.classList.contains('is-open');
+   nav.classList.remove('is-open');
+   toggle.textContent='Menu';
+   toggle.setAttribute('aria-expanded','false');
+   if(restore){
+     if(open)toggle.focus();
+     else if(last!==-1)controls[last].focus();
+   }
+ }
+ toggle.addEventListener('click',()=>{
+   if(nav.classList.contains('is-open'))return close(true);
+   const settings=document.getElementById('settings-menu');
+   if(settings)settings.open=false;
+   toggle.textContent='Close';
+   toggle.setAttribute('aria-expanded','true');
+   nav.classList.add('is-open');
+   choose(route()[0]);
+   controls[0].focus({preventScroll:true});
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true)});
+ function outside(e){if(!nav.contains(e.target)&&!toggle.contains(e.target))close(false)}
+ document.addEventListener('pointerdown',outside);
+ document.addEventListener('focusin',outside);
+ compact.addEventListener('change',()=>close(false));
+ function paint(){
+   close(false);
+   const [g,t]=route();
+   nav.querySelectorAll('[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+   controls.forEach((a,i)=>a.classList.toggle('bw-nav-current',i===g));
+   (panels[g]?.children[t]||controls[g]).setAttribute('aria-current','page');
+ }
+ function sync(){paint();if(page()==='scouting.html'&&location.hash==='#draft-capital'){location.replace('draft-capital.html'+location.hash);return}if(page()==='index.html'&&location.hash==='#roster'){const watch=new URLSearchParams(location.search).get('view')==='watchlist',btn=document.querySelector('#tabs [data-tab="'+(watch?'Watchlist':'All players')+'"]');if(btn&&!btn.classList.contains('active'))btn.click()}}
  paint();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
 })();

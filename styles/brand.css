@@ -49,7 +49,7 @@ header .bw-header-brand { display: flex; flex: none; align-items: center; height
 header .bw-header-brand img { width: 189px; height: auto; display: block }
 body > header .season { margin-left: auto; color: #dae8fc; letter-spacing: .015em; font-size: 13px; font-weight: 500 }
 header .season span { padding-left: 18px; margin-left: 16px; border-left: 1px solid #60779c; color: #fff; font-weight: 700 }
-body > header .menu-trigger { color: var(--text); background: #fff }
+body > header .menu-trigger { width: auto; min-height: 36px; padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--text); background: #fff }
 body > header .menu-popover { color: var(--text); background: white }
 body > header .site-nav, body > nav.bw-sticky-tabs { background: var(--navy) }
 body main:not(.hub) { max-width: var(--measure); padding-inline: var(--gutter) }
@@ -105,19 +105,55 @@ html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #bw-home{dis
 html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #roster,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) main:has(#bw-home)>.layout,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) main:has(#bw-home)>.footer,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #settings-menu{display:none!important}
 }
 #bw-home{padding-top:18px}
-/* Two-level navigation: preserve the original sticky container and brand treatment. */
-body>nav.bw-sticky-tabs.bw-grouped,header nav.site-nav.bw-grouped{display:flex;flex-direction:column;gap:0;padding:0;overflow:visible;align-items:stretch;min-width:0}
-.site-nav.bw-grouped .bw-nav-primary,.site-nav.bw-grouped .bw-nav-secondary{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;align-items:stretch;padding:0 max(12px,calc((100% - 1380px)/2));min-width:0}
-.site-nav.bw-grouped .bw-nav-secondary{background:#102239;border-top:1px solid #233b56}
-body>nav.bw-sticky-tabs.bw-grouped a,header nav.site-nav.bw-grouped a{display:block;flex:none;white-space:nowrap;font:650 12px/1.3 var(--bw-display-font);margin:0;border:0;border-bottom:2px solid transparent;padding:10px 13px;color:#b5c7dc;background:none;text-decoration:none}
-body>nav.bw-sticky-tabs.bw-grouped .bw-nav-primary a.bw-nav-selected,header nav.site-nav.bw-grouped .bw-nav-primary a.bw-nav-selected{background:#214771;color:#fff;border-bottom-color:#75bcff}
-body>nav.bw-sticky-tabs.bw-grouped .bw-nav-child[aria-current="page"],header nav.site-nav.bw-grouped .bw-nav-child[aria-current="page"]{color:#fff;border-bottom-color:#75bcff}
-.site-nav.bw-grouped a.bw-nav-current{font-weight:750}
-body>nav.bw-sticky-tabs.bw-grouped a:hover,header nav.site-nav.bw-grouped a:hover{background:#193652;color:#fff}
-.site-nav.bw-grouped a:focus-visible{outline:2px solid #83c6ff;outline-offset:-3px}
-#roster,#bw-trending,#draft-capital,#schedule-body{scroll-margin-top:160px}
-@media(max-width:600px){body>nav.bw-sticky-tabs.bw-grouped a,header nav.site-nav.bw-grouped a{padding:9px 10px;font-size:11px}}
-
+/* Static links remain usable without JavaScript. */
+body nav.site-nav:not(.bw-grouped){display:flex;overflow-x:auto;padding-inline:var(--gutter);background:var(--navy)}
+body nav.site-nav:not(.bw-grouped) a{white-space:nowrap;padding:12px;color:white;background:transparent}
+body nav.site-nav.bw-grouped{
+ display:block;overflow:visible;margin:0;padding:0;background:var(--panel);border-block:1px solid var(--line);box-shadow:none;
+}
+.bw-nav-primary,.bw-shortcuts{display:flex;align-items:stretch;gap:clamp(12px,2.2vw,32px)}
+.bw-nav-primary{max-width:var(--measure);margin:auto;padding-inline:var(--gutter)}
+.bw-shortcuts{margin-left:auto;gap:18px}
+.bw-nav-section{position:relative}
+body nav.site-nav.bw-grouped a{
+ display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:44px;
+ margin:0;padding:2px 0 0;background:transparent;color:var(--text);border:0;
+ border-radius:0;border-bottom:3px solid transparent;text-decoration:none;font:650 14px/1.25 var(--bw-display-font)
+}
+body nav.site-nav.bw-grouped .bw-direct{color:var(--blue);font-size:13px}
+.bw-nav-group[aria-expanded]::after{content:"";width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
+.bw-nav-group[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+body nav.site-nav.bw-grouped :is(.bw-nav-current,a:hover,a[aria-expanded=true]){color:var(--blue);border-bottom-color:var(--accent)}
+.bw-nav-secondary{position:absolute;top:100%;left:-14px;min-width:224px;background:white;padding:6px 0;border:1px solid var(--line);box-shadow:0 9px 18px #0717391a;z-index:5}
+.bw-nav-secondary[hidden]{display:none}
+body nav.site-nav.bw-grouped .bw-nav-child{padding:9px 15px;min-height:42px;font-size:14px;border:0;white-space:nowrap}
+body nav.site-nav.bw-grouped .bw-nav-child:is(:hover,[aria-current]){background:var(--wash);color:var(--blue)}
+body nav.site-nav.bw-grouped a:focus-visible{outline-offset:-3px}
+.bw-menu{display:none}
+#roster,#bw-trending,#draft-capital,#schedule-body,#bw-main{scroll-margin-top:112px}
+@media(max-width:920px){.bw-shortcuts{display:none}}
+@media(max-width:760px){
+ .bw-menu{
+  display:flex;gap:9px;align-items:center;justify-content:center;margin-left:auto;min-height:44px;
+  color:#fff;background:none;border:0;font-size:14px;font-weight:700;padding:0 1px 0 8px
+ }
+ .bw-menu::before{content:"";width:17px;height:2px;background:currentColor;box-shadow:0 5px,0 -5px}
+ body>header .season{display:none}
+ body>header .settings-menu{margin-left:auto}
+ .settings-menu+.bw-menu{margin-left:0}
+ html[data-bw-view="home"] .settings-menu+.bw-menu{margin-left:auto}
+ body nav.site-nav.bw-grouped{
+   display:none;position:fixed;top:58px;left:0;right:0;max-height:calc(100dvh - 58px);overflow-y:auto;
+   overscroll-behavior:contain;box-shadow:0 14px 28px #0316322e;z-index:55
+ }
+ body nav.site-nav.bw-grouped.is-open{display:block}
+ .bw-nav-primary{display:block;padding-block:4px 14px}
+ body nav.site-nav.bw-grouped .bw-nav-group{min-height:47px;border-bottom:1px solid var(--line);font-size:16px;justify-content:space-between;padding:4px}
+ .bw-nav-secondary{position:static;box-shadow:none;border:0;padding:0;background:var(--tint)}
+ body nav.site-nav.bw-grouped .bw-nav-child{padding-left:20px;min-height:44px}
+ #roster,#bw-trending,#draft-capital,#schedule-body,#bw-main{scroll-margin-top:65px}
+}
+@media(max-width:640px){body nav.site-nav.bw-grouped{top:50px;max-height:calc(100dvh - 50px)}}
 .bw-feed-status{margin:2rem auto;padding:1rem 0;border-top:1px solid #8194ab;font-size:.85rem;line-height:1.65}
 .bw-feed-status summary{cursor:pointer;font-weight:700}
 .bw-feed-status span{display:block;white-space:normal}
@@ -134,3 +170,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,
 /* The league supplies reverse crests with transparent backgrounds. */
 main img[src*="/logos/nhl/svg/"][src*="_dark.svg"] { background-color: var(--navy); border-radius: 2px }
 .bwt-panel { --text: #f3f8ff; --muted: #c1d1e5; --bw-chart-surface: #18334f; --bw-chart-positive: #91ddbd; --bw-chart-negative: #ffb7aa; --tint: #0c1c2e; color-scheme: dark }
+
+@media(max-width:760px){
+ body>header .menu-popover{right:-78px;max-width:calc(100vw - 36px)}
+ body>header>div:first-child{gap:10px}
+ body>header .settings-menu{margin-left:auto}
+}
+@media(max-width:380px){header .bw-header-brand img{width:138px}}

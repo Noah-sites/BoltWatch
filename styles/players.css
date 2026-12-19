@@ -147,7 +147,7 @@ main:not(.advanced-layout){max-width:1118px}
 
 .stat-key summary{font-size:19px;font-weight:700;cursor:pointer}.stat-key dl{margin:14px 0 0}.stat-key dt{font-size:12px;font-weight:700;color:var(--blue);margin:10px 0 2px}.stat-key dd{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
 .native-tabs label[for="native-rookies"]{display:none}#native-nhl:checked ~ .subtabs label[for="native-rookies"]{display:inline-block}#native-rookies:checked ~ .native-tabs label[for="native-rookies"]{color:var(--text);border-bottom-color:var(--blue);background:var(--tint)}#native-nhl:checked ~ #native-rookies:checked ~ .scroll .fallback-row:not(.rookie){display:none}
-.site-nav{display:flex;gap:6px;padding:0 max(14px,calc((100% - 1380px)/2));border-bottom:1px solid var(--line);background:#091529;overflow-x:auto}.site-nav a{color:var(--muted);font-size:13px;font-weight:650;white-space:nowrap;padding:12px 15px;border-bottom:3px solid transparent;text-decoration:none}.site-nav a[aria-current="page"]{color:var(--text);border-bottom-color:#66b6ff}.site-nav a:hover{color:var(--text);background:var(--tint)}
+
 
 .possession-source{display:block;margin-top:5px}.panel.js-only .scroll.advanced-wide table{min-width:1400px}
 
@@ -157,12 +157,12 @@ header>div{height:48px;min-height:48px;gap:10px}
 header .logo{width:30px;height:30px;border-radius:var(--corner);font-size:11px;flex-shrink:0}
 header .brand{font-size:18px}
 header .season{font-size:10px}
-header .site-nav{display:flex;gap:6px;margin:0;justify-content:flex-start;padding:0 max(14px,calc((100% - 1380px)/2));overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);border-bottom:0;background:#091529}
-header .site-nav::-webkit-scrollbar{display:none}
-header .site-nav a{flex:none;white-space:nowrap;font-size:12px;font-weight:700;border-radius:0;padding:9px 14px 8px;color:var(--muted);border-bottom:2px solid transparent;text-decoration:none;background:none}
-header .site-nav a[aria-current="page"]{color:var(--text);border-bottom-color:var(--blue);background:var(--tint)}
-header .site-nav a:hover{color:var(--text);background:var(--tint)}
-@media(max-width:600px){header>div{height:46px;min-height:46px;gap:8px}header .season{font-size:9px;letter-spacing:0}header .site-nav a{padding:9px 12px 8px}}
+
+
+
+
+
+@media(max-width:600px){header>div{height:46px;min-height:46px;gap:8px}header .season{font-size:9px;letter-spacing:0}}
 @media(max-width:360px){header .season{display:none}header .settings-menu{margin-left:auto}}
 
 /* Phase 1: information density and statistical leader strip. */
