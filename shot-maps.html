@@ -1,18 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#061e44"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#091529"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BoltWatch · Shot Maps</title><link rel="stylesheet" href="styles/teams.css?v=2.0.1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="styles/brand.css?v=2.0.1"><link rel="stylesheet" href="styles/shot-maps.css?v=2.0">
-<meta name="description" content="Filter Lightning shot locations, outcomes and MoneyPuck.com expected goals by game and situation.">
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#061e44"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#091529"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BoltWatch · Shot Maps</title><link rel="stylesheet" href="styles/teams.css?v=2.0.1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="styles/brand.css?v=2.0.1"><link rel="stylesheet" href="styles/shot-maps.css?v=density1">
+<meta name="description" content="Explore Tampa Bay shot locations, shot density and expected goal heatmaps by player, game and situation.">
 <link rel="canonical" href="https://noah-sites.github.io/BoltWatch/shot-maps.html">
 <link rel="icon" href="assets/boltwatch-radar.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BoltWatch">
-<meta property="og:title" content="BoltWatch · Shot Maps"><meta property="og:description" content="Filter Lightning shot locations, outcomes and MoneyPuck.com expected goals by game and situation.">
+<meta property="og:title" content="BoltWatch · Shot Maps"><meta property="og:description" content="Explore Tampa Bay shot locations, shot density and expected goal heatmaps by player, game and situation.">
 <meta property="og:url" content="https://noah-sites.github.io/BoltWatch/shot-maps.html"><meta property="og:image" content="https://noah-sites.github.io/BoltWatch/assets/boltwatch-share.png">
 <meta property="og:image:alt" content="BoltWatch · Independent Tampa Bay hockey analysis">
 <meta name="twitter:card" content="summary_large_image">
 <noscript><style>#sm-status{display:none!important}</style></noscript></head>
 <body><a href="#bw-main" class="bw-skip">Skip to content</a><header><div><a class="bw-header-brand" href="index.html" aria-label="BoltWatch home"><img src="assets/boltwatch-radar.svg?v=2" alt="BoltWatch" width="244" height="42"></a><div class="season">Independent Tampa Bay hockey <span>2026–27</span></div></div><nav class="site-nav" aria-label="Site navigation"><a href="index.html">Home</a><a href="index.html#roster">Roster Stats</a><a href="watchlist.html">Watchlist</a><a href="compare.html">Compare</a><a href="shot-maps.html" aria-current="page">Shot Maps</a><a href="predictions.html">Predictions</a><a href="teams.html">Standings &amp; Schedule</a><a href="lines.html">Line Combos</a><a href="injuries.html">Injury Report</a><a href="cap.html">Salary Cap</a><a href="draft-capital.html">Draft Capital</a><a href="scouting.html">Scouting</a><a href="news.html">News &amp; Rumors</a></nav></header>
-<main id="bw-main" tabindex="-1"><section class="hero"><div class="kicker">Tampa Bay · Shot locations</div><h1>Shot maps</h1><div class="sub">Where Tampa Bay shoots and what it gives up at the other end.</div></section><p class="sm-status" id="sm-status" role="status">Loading verified shot data…</p><div id="sm-results" hidden><section class="sm-panel"><div class="sm-switch" role="group" aria-label="Shot perspective"><button type="button" data-sm-mode="offense" aria-pressed="true">Lightning offense</button><button type="button" data-sm-mode="defense" aria-pressed="false">Lightning defense</button><button type="button" data-sm-mode="goalie" aria-pressed="false">Goalies</button></div>
-<div class="sm-controls"><label id="sm-player-label">Player<select id="sm-player"></select></label><label>Game<select id="sm-game"></select></label><label>Strength<select id="sm-strength"></select></label><label>Outcome<select id="sm-outcome"><option value="">All attempts</option><option value="onnet">On goal</option><option value="GOAL">Goals</option><option value="SHOT">Saved</option><option value="MISS">Missed</option><option value="danger">High danger (xG ≥ 20%)</option></select></label><label>Period<select id="sm-period"><option value="">All periods</option><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">Overtime</option></select></label></div>
-<div class="sm-kpis"><div><small>ATTEMPTS</small><strong id="sm-count">—</strong></div><div><small>ON GOAL</small><strong id="sm-onnet">—</strong></div><div><small>GOALS</small><strong id="sm-goals">—</strong></div><div><small>EXPECTED GOALS</small><strong id="sm-xg">—</strong></div></div>
-<div class="sm-switch" role="group" aria-label="Map type"><button type="button" data-sm-view="dots" aria-pressed="true">Shot locations</button><button type="button" data-sm-view="heat" aria-pressed="false">Density heat map</button></div><div class="sm-switch" role="group" aria-label="Rink zoom"><button type="button" data-sm-zoom="full" aria-pressed="true">Full rink</button><button type="button" data-sm-zoom="zone" aria-pressed="false">Attacking zone</button></div><p class="sm-note" id="sm-direction"></p><div id="sm-rink" class="sm-rink"></div><div id="sm-key" class="sm-key"></div><p id="sm-heat-note" class="sm-note"></p><p class="sm-note">Shot-relative rink coordinates and expected goals: <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a>. Blocked attempts are not included.</p><div class="sm-detail" id="sm-detail" aria-live="polite"></div></section>
-<section class="sm-panel"><h2>Shot events</h2><p class="sm-note" id="sm-table-note"></p><div class="sm-scroll" role="region" tabindex="0" aria-label="Shot events"><table class="sm-table"><thead><tr><th scope="col">Shooter</th><th scope="col">Game date</th><th scope="col">Outcome</th><th scope="col">Strength</th><th scope="col">xG</th></tr></thead><tbody id="sm-rows"></tbody></table></div></section></div><noscript><p>Shot maps require JavaScript.</p></noscript><footer class="sm-source">Source: <a href="https://moneypuck.com/data.htm">MoneyPuck.com shot data</a> · <a href="https://www.nhl.com/lightning/schedule">NHL schedule</a>. Unofficial, noncommercial visualization. Only completed, score-reconciled games are shown. Shootouts and blocked shots are excluded. Shot probability is a model estimate, not a certainty. Strength denotes the numbers of skaters on ice; empty-net situations may include six attackers.</footer></main><script src="scripts/data-loader.js?v=2"></script><script src="scripts/shot-maps.js?v=2.0"></script><script src="scripts/nhl-feed.js?v=health2"></script><script src="scripts/navigation.js?v=2.0"></script><footer class="bw-independent"><noscript><a href="game.html">Game Center</a> · <a href="history.html">Franchise</a> · <a href="gm.html">Roster simulator</a> · </noscript><a href="about.html">About BoltWatch</a> · Independent fan site · BoltWatch 2.0.1 · <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a> · <a href="https://github.com/Noah-sites/BoltWatch/issues/new?title=BoltWatch%20feedback">Feedback</a></footer>
+<main id="bw-main" tabindex="-1"><section class="hero sm-head">
+<h1>Shot maps</h1>
+<p class="sm-status" id="sm-status" role="status">Loading verified shot data…</p>
+</section>
+<div id="sm-results" hidden>
+<section class="sm-panel">
+<div class="sm-top">
+<div class="sm-switch" role="group" aria-label="Shot perspective"><button type="button" data-sm-mode="offense" aria-pressed="true">Lightning offense</button><button type="button" data-sm-mode="defense" aria-pressed="false">Lightning defense</button><button type="button" data-sm-mode="goalie" aria-pressed="false">Goalies</button></div>
+<div class="sm-kpis"><div><small>ATTEMPTS</small><strong id="sm-count">—</strong></div><div><small>ON GOAL</small><strong id="sm-onnet">—</strong></div><div><small>GOALS</small><strong id="sm-goals">—</strong></div><div><small><span class="sm-wide">EXPECTED GOALS</span><abbr title="Expected goals">xG</abbr></small><strong id="sm-xg">—</strong></div></div>
+</div>
+<div class="sm-browser">
+<div class="sm-filters">
+<button id="sm-filter-toggle" aria-controls="sm-filters" aria-expanded="false" type="button">Filters <span id="sm-filter-summary"></span></button>
+<div id="sm-filters" class="sm-controls"><label id="sm-player-label">Player<select id="sm-player"></select></label><label>Game<select id="sm-game"></select></label><label>Strength<select id="sm-strength"></select></label><label>Outcome<select id="sm-outcome"><option value="">All attempts</option><option value="onnet">On goal</option><option value="GOAL">Goals</option><option value="SHOT">Saved</option><option value="MISS">Missed</option><option value="danger">High danger (xG ≥ 20%)</option></select></label><label>Period<select id="sm-period"><option value="">All periods</option><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">Overtime</option></select></label></div>
+</div>
+<div class="sm-map">
+<div class="sm-toolbar">
+ <div class="sm-switch" role="group" aria-label="Map type">
+  <button type="button" data-sm-view="heat" aria-pressed="true">Shot density</button>
+  <button type="button" data-sm-view="xg" aria-pressed="false">xG density</button>
+  <button type="button" data-sm-view="dots" aria-pressed="false">Shot locations</button>
+ </div>
+ <div class="sm-switch" role="group" aria-label="Rink zoom">
+  <button type="button" data-sm-zoom="zone" aria-pressed="true">Attacking zone</button>
+  <button type="button" data-sm-zoom="full" aria-pressed="false">Full rink</button>
+ </div>
+</div>
+<div class="sm-figure is-zone" id="sm-figure">
+ <div id="sm-rink" class="sm-rink">
+  <div id="sm-surface" class="sm-surface">
+   <canvas id="sm-density" width="400" height="170" aria-hidden="true"></canvas>
+  </div>
+ </div>
+ <div class="sm-caption">
+  <div>
+   <h2 id="sm-heading">Shot density</h2>
+   <div id="sm-key" class="sm-key"></div>
+   <p id="sm-heat-note" class="sm-note"></p>
+  </div>
+  <div id="sm-smoothing" class="sm-smoothing">
+   <label for="sm-radius">Smoothing <output for="sm-radius" id="sm-radius-value">3.1 ft</output></label>
+   <input id="sm-radius" type="range" min="1.5" max="6.5" step="0.1" value="3.1" aria-valuetext="3.1 feet">
+   <div class="sm-ends" aria-hidden="true"><span>More detail</span><span>Smoother</span></div>
+  </div>
+  <div class="sm-context">
+   <p class="sm-note" id="sm-direction"></p>
+   <div class="sm-detail" id="sm-detail" aria-live="polite"></div>
+  </div>
+ </div>
+</div>
+<p class="sm-note sm-credit">Shot locations and expected goals from <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a>. Blocked attempts are excluded. <span id="sm-fetched"></span></p>
+</div>
+</div>
+</section>
+<section class="sm-panel"><h2>Shot events</h2><p class="sm-note" id="sm-table-note"></p><div class="sm-scroll" role="region" tabindex="0" aria-label="Shot events"><table class="sm-table"><thead><tr><th scope="col">Shooter</th><th scope="col">Game date</th><th scope="col">Outcome</th><th scope="col">Strength</th><th scope="col">xG</th></tr></thead><tbody id="sm-rows"></tbody></table></div></section></div><noscript><p>Shot maps require JavaScript.</p></noscript><footer class="sm-source">Source: <a href="https://moneypuck.com/data.htm">MoneyPuck.com shot data</a> · <a href="https://www.nhl.com/lightning/schedule">NHL schedule</a>. Unofficial, noncommercial visualization. Only completed, score-reconciled games are shown. Shootouts and blocked shots are excluded. Shot probability is a model estimate, not a certainty. Strength denotes the numbers of skaters on ice; empty-net situations may include six attackers.</footer></main><script src="scripts/data-loader.js?v=2"></script><script src="scripts/shot-density.js?v=density1"></script><script src="scripts/shot-maps.js?v=density1"></script><script src="scripts/nhl-feed.js?v=health2"></script><script src="scripts/navigation.js?v=2.0"></script><footer class="bw-independent"><noscript><a href="game.html">Game Center</a> · <a href="history.html">Franchise</a> · <a href="gm.html">Roster simulator</a> · </noscript><a href="about.html">About BoltWatch</a> · Independent fan site · BoltWatch 2.0.1 · <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a> · <a href="https://github.com/Noah-sites/BoltWatch/issues/new?title=BoltWatch%20feedback">Feedback</a></footer>
 <script defer src="scripts/visits.js"></script></body></html>

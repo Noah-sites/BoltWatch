@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const window = {};
+vm.runInNewContext(readFileSync('scripts/shot-density.js','utf8'),{window});
+const {field} = window.BWShotDensity;
+const shot = (x,y,xg) => [0,true,0,0,x,y,xg];
+const index = (x,y) => Math.floor((42.5-y)*2)*400 + Math.floor((100+x)*2);
+const a = shot(74,12,.1), b = shot(74,-12,.4);
+const upper = index(74,12), lower = index(74,-12);
+const volume = field([a,b],false,3.1);
+const xg = field([a,b],true,3.1);
+assert.equal(volume.values[upper],volume.values[lower]);
+assert.equal(volume.values[upper],volume.peak);
+assert.equal(xg.values[lower],xg.peak);
+assert.equal(xg.values[lower],4*xg.values[upper],'xG scales contribution without changing orientation');
+assert.equal(field([a,a],false,3.1).peak,2*volume.peak,'Repeated attempts accumulate');
+assert.equal(field([shot(20,12,null)],true,3.1).peak,0,'Missing xG contributes no weight');
+assert.ok(field([shot(20,12,null)],false,3.1).peak>0,'Attempt density includes shots lacking xG');
+assert.equal(field([],false,3.1).peak,0);
+const rebound = index(80,12);
+assert.ok(field([a],false,6.5).values[rebound]>volume.values[rebound]);
+assert.ok(volume.values[rebound]>field([a],false,1.5).values[rebound]);
+const longShot=field([shot(-65,2,.01)],false,3.1);
+assert.equal(longShot.values[index(-65,2)],longShot.peak);
+assert.equal(longShot.values[index(65,2)],0,'Do not reflect long shots');
+console.log('Shot density, xG weighting, orientation, smoothing and missing data passed');
