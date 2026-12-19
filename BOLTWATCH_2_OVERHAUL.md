@@ -43,3 +43,9 @@ Verified rc.3 at [43b42d9](https://github.com/Noah-sites/BoltWatch/commit/43b42d
 ## 2.0 rc.4 · Stats, charts and game reports
 
 Denser roster columns, sticky sort rows and first columns, keyboard-scrollable table regions, compact contract metrics, labeled shot keys and distinguishable season lines. Injury rows stack below 780px. The lineup banner now names the Dec 17 Calgary warmups already cited below it, correcting a leftover Pittsburgh heading. PP2 and PK remain dated Dec 15 projections. No change to math, sorting or source records. Checked 20 renders and 4 phone refinements. WebKit regression, models and static checks passed, with zero findings in 40 contrast states. The next wave addresses slow or unavailable remote portraits.
+
+Verified rc.4 at [1a4b441](https://github.com/Noah-sites/BoltWatch/commit/1a4b44199446811518bd8e22faded91b45c77c7e).
+
+## 2.0 rc.5 · Player profiles and scouting reports
+
+Reworked the player header, tabs, career and trend links. Prefer the stored NHL portraits and keep credited fallbacks. The phone scouting report opens beneath the selected row and returns to the rankings. Tested selection, starring and search at 390 and 1024 and inspected 16 layouts. One shared close-button color failed in 16 states. A dark button surface brought the repeat 40-state scan to zero findings. All static, model and iPad WebKit tests passed.

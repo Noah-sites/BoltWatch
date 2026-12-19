@@ -28,3 +28,61 @@ header .head{max-width:1180px;padding:0 24px;flex-wrap:nowrap}header .season{mar
 
 /* Draft Capital: responsive summary and locally scrollable ledger. */
 .draft-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:12px 0}.draft-cards>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--corner);padding:12px;display:grid;gap:5px;min-width:0}.draft-cards strong,.draft-cards b{color:var(--text)}.draft-cards b{font-size:17px}.draft-scroll{overflow-x:auto;max-width:100%;margin:10px 0}.draft-table{border-collapse:collapse;width:100%;font-size:12px;color:var(--text)}.draft-table th,.draft-table td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.draft-table th{color:var(--muted)}.draft-table td:last-child{min-width:110px}.draft-table td{overflow-wrap:anywhere}#draft-year{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:7px;border-radius:var(--corner)}#draft-history{margin:12px 0}
+
+/* Ranked list and the selected report share one source and one photo credit. */
+body:has(#players) main{padding-top:0}
+#tiles{gap:0;border-block:1px solid var(--line);margin:6px 0 16px}
+#tiles .tile{border:0;border-right:1px solid var(--line);border-bottom:3px solid transparent;background:none;border-radius:0;padding:12px}
+#tiles .tile:last-child{border-right:0}
+#tiles .tile.active{border-bottom-color:var(--accent);background:var(--wash)}
+#tiles .symbol{display:none}
+#tiles .count{font:700 22px/1 var(--bw-display-font)}
+.workspace{grid-template-columns:minmax(0,1.38fr) minmax(330px,1fr);gap:26px}
+#players{gap:0;border-top:2px solid var(--navy)}
+#players .player{border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:125px}
+#players .player.selected{background:#eaf2fc;box-shadow:inset 3px 0 var(--accent)}
+#players .player:hover{background:var(--tint)}
+#players .rankno{background:none;border:0;width:54px;font:700 24px/1 var(--serif);color:var(--text)}
+#players .body{padding:14px 42px 13px 13px}
+#players .pname{font:700 19px/1.18 var(--bw-display-font);border:0;background:none;text-align:left;padding:0;letter-spacing:-.035em}
+#players .meta,#players .projection{font-size:12px;line-height:1.4}
+#players .stat small{font-size:11px}
+#players .stats{border:0;gap:clamp(9px,1.5vw,24px)}
+#players .save{width:40px;height:42px;right:1px;top:4px}
+.workspace .portrait{width:105px;min-height:90px}
+#detail.panel{scroll-margin-top:115px;border:0;border-top:3px solid var(--accent);border-radius:0;top:114px;max-height:calc(100dvh - 126px);overflow-y:auto;overscroll-behavior:contain;padding:0 16px 15px}
+#detail .scout-id{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;background:var(--navy);color:white;margin:0 -16px;padding:14px 16px 0}
+#detail .scout-id>div:last-child{padding:0 0 15px;min-width:0}
+#detail .scout-id .portrait{height:112px;align-self:end}
+#detail .scout-id .initials{color:white}
+#detail .scout-id .eyebrow,#detail .scout-id .meta{color:#d6e7ff;font-size:12px;line-height:1.4}
+#detail .scout-id h2{font:700 clamp(23px,2.4vw,32px)/1.1 var(--serif);letter-spacing:-.028em;margin:6px 0;overflow-wrap:anywhere}
+#detail .scouting-note{background:none;border:0;padding:6px 0}
+#detail .scouting-note strong{font-size:18px}
+#detail .scouting-note p{font:16px/1.55 var(--serif);color:var(--text)}
+#detail .metricgrid{gap:0;border-block:1px solid var(--line)}
+#detail .metric{border:0;border-radius:0;padding:8px}
+#detail .source{font-size:12px;line-height:1.6}
+#scout-back{display:none}
+@media(max-width:950px){
+ .workspace{grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:14px}
+ .workspace .portrait{width:72px}
+ #players .rankno{width:34px;font-size:17px}
+ #players .pname{font-size:16px}
+ #players .stats{gap:9px}
+}
+@media(max-width:760px){
+ .workspace{grid-template-columns:1fr}
+ #tiles .tile{padding:9px 5px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;text-align:center}
+ #tiles .count{font-size:18px;margin:0}
+ #players .player{min-height:110px}
+ #players .body{padding:12px 29px 12px 6px}
+ #players .stats{margin-top:6px}
+ #players .stat b{font-size:14px}
+ #players .save{width:32px}
+ #players .meta{font-size:11px}
+ #detail.panel{position:static;max-height:none;overflow:visible;scroll-margin-top:60px;border-bottom:3px solid var(--navy);margin-bottom:16px}
+ #detail .scout-id{grid-template-columns:80px 1fr}
+ #detail .scout-id .portrait{width:90px}
+ #scout-back{display:inline-block;background:none;border:0;padding:13px 0;color:var(--blue);font-weight:650}
+}
