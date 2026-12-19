@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-19T01:54:29+00:00",
+        "attempted": "2026-12-19T02:44:49+00:00",
         "check_status": "ok",
-        "checked": "2026-12-19T01:54:29+00:00",
+        "checked": "2026-12-19T02:44:49+00:00",
         "data": [
           {
             "a": 5,
@@ -22,28 +22,28 @@
             "sog": 43
           },
           {
-            "a": 5,
+            "a": 6,
             "g": 4,
             "gp": 25,
             "id": 7708,
             "name": "Tyler Bird",
-            "pim": 16,
+            "pim": 18,
             "pm": -5,
             "pos": "F",
-            "shpct": 7.27,
-            "sog": 55
+            "shpct": 7.14,
+            "sog": 56
           },
           {
             "a": 11,
-            "g": 14,
+            "g": 16,
             "gp": 25,
             "id": 7725,
             "name": "Aaron Luchuk",
             "pim": 2,
-            "pm": -5,
+            "pm": -4,
             "pos": "F",
-            "shpct": 21.21,
-            "sog": 66
+            "shpct": 23.19,
+            "sog": 69
           },
           {
             "gaa": 3.22,
@@ -200,14 +200,14 @@
           {
             "a": 1,
             "g": 0,
-            "gp": 11,
+            "gp": 12,
             "id": 10716,
             "name": "Nathan Dunkley",
-            "pim": 10,
+            "pim": 12,
             "pm": -6,
             "pos": "F",
             "shpct": 0.0,
-            "sog": 14
+            "sog": 16
           },
           {
             "a": 2,
@@ -252,7 +252,7 @@
             "id": 10797,
             "name": "Ethan Szmagaj",
             "pim": 4,
-            "pm": 5,
+            "pm": 4,
             "pos": "D",
             "shpct": 3.7,
             "sog": 27
@@ -318,7 +318,7 @@
           {
             "a": 7,
             "g": 2,
-            "gp": 24,
+            "gp": 25,
             "id": 11197,
             "name": "Lukas Sillinger",
             "pim": 4,
@@ -328,7 +328,7 @@
             "sog": 28
           },
           {
-            "a": 11,
+            "a": 12,
             "g": 5,
             "gp": 25,
             "id": 11265,
@@ -354,14 +354,14 @@
           {
             "a": 2,
             "g": 1,
-            "gp": 13,
+            "gp": 14,
             "id": 11310,
             "name": "Massimo Lombardi",
             "pim": 0,
             "pm": 0,
             "pos": "F",
-            "shpct": 7.14,
-            "sog": 14
+            "shpct": 6.67,
+            "sog": 15
           },
           {
             "a": 0,
@@ -378,14 +378,14 @@
           {
             "a": 1,
             "g": 0,
-            "gp": 14,
+            "gp": 15,
             "id": 11411,
             "name": "Jarod Crespo",
             "pim": 15,
             "pm": -3,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 32
+            "sog": 34
           },
           {
             "a": 0,
@@ -394,7 +394,7 @@
             "id": 11416,
             "name": "Colton Kammerer",
             "pim": 6,
-            "pm": -1,
+            "pm": -2,
             "pos": "D",
             "shpct": 20.0,
             "sog": 5
@@ -406,10 +406,10 @@
             "id": 11627,
             "name": "Maxim Strbak",
             "pim": 2,
-            "pm": 1,
+            "pm": 0,
             "pos": "D",
-            "shpct": 7.14,
-            "sog": 28
+            "shpct": 6.67,
+            "sog": 30
           },
           {
             "a": 3,
@@ -424,7 +424,7 @@
             "sog": 36
           },
           {
-            "a": 0,
+            "a": 1,
             "g": 0,
             "gp": 1,
             "id": 11645,
@@ -433,15 +433,15 @@
             "pm": 0,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 2
+            "sog": 3
           }
         ],
-        "updated": "2026-12-19T01:54:29+00:00"
+        "updated": "2026-12-19T02:44:49+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-19T01:54:33+00:00",
+        "attempted": "2026-12-19T02:44:53+00:00",
         "check_status": "ok",
-        "checked": "2026-12-19T01:54:33+00:00",
+        "checked": "2026-12-19T02:44:53+00:00",
         "data": [
           {
             "against": 3,
@@ -708,13 +708,13 @@
             "state": "FINAL"
           },
           {
-            "against": 4,
+            "against": 5,
             "date": "2026-12-18",
             "home": false,
             "id": 25857,
             "opponent": "Savannah Ghost Pirates",
             "result_type": "REG",
-            "score": 0,
+            "score": 2,
             "start": "2026-12-19T00:00:00+00:00",
             "state": "LIVE"
           },
@@ -1236,34 +1236,34 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-19T01:54:33+00:00"
+        "updated": "2026-12-19T02:44:53+00:00"
       },
       "standings": {
-        "attempted": "2026-12-19T01:54:31+00:00",
+        "attempted": "2026-12-19T02:44:51+00:00",
         "check_status": "ok",
-        "checked": "2026-12-19T01:54:31+00:00",
+        "checked": "2026-12-19T02:44:51+00:00",
         "data": {
           "division": "South",
-          "ga": 77,
-          "gf": 57,
+          "ga": 78,
+          "gf": 59,
           "gp": 24,
           "l": 13,
           "otl": 1,
           "pts": 20,
-          "rank": 5,
+          "rank": 6,
           "sol": 1,
           "w": 9
         },
-        "updated": "2026-12-19T01:54:31+00:00"
+        "updated": "2026-12-19T02:44:51+00:00"
       },
       "team": "Orlando Solar Bears"
     },
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-19T01:54:20+00:00",
+        "attempted": "2026-12-19T02:44:40+00:00",
         "check_status": "ok",
-        "checked": "2026-12-19T01:54:20+00:00",
+        "checked": "2026-12-19T02:44:40+00:00",
         "data": [
           {
             "a": 2,
@@ -1324,13 +1324,13 @@
             "w": 7
           },
           {
-            "gaa": 3.1,
+            "gaa": 3.01,
             "gp": 14,
             "id": 8484,
             "name": "Olivier Rodrigue",
             "pos": "G",
             "so": 0,
-            "sv": 0.878,
+            "sv": 0.879,
             "w": 4
           },
           {
@@ -1351,7 +1351,7 @@
             "gp": 16,
             "id": 8837,
             "name": "Shawn Element",
-            "pim": 20,
+            "pim": 22,
             "pm": -3,
             "pos": "LW",
             "shpct": 0.0,
@@ -1363,11 +1363,11 @@
             "gp": 23,
             "id": 8884,
             "name": "Matteo Pietroniro",
-            "pim": 37,
+            "pim": 39,
             "pm": 6,
             "pos": "D",
-            "shpct": 3.7,
-            "sog": 27
+            "shpct": 3.45,
+            "sog": 29
           },
           {
             "a": 1,
@@ -1411,23 +1411,23 @@
             "gp": 26,
             "id": 9079,
             "name": "Tommy Miller",
-            "pim": 14,
+            "pim": 16,
             "pm": 4,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 17
+            "sog": 18
           },
           {
             "a": 1,
             "g": 3,
-            "gp": 19,
+            "gp": 20,
             "id": 9381,
             "name": "Elliot Desnoyers",
             "pim": 12,
             "pm": -3,
             "pos": "LW",
-            "shpct": 10.0,
-            "sog": 30
+            "shpct": 9.38,
+            "sog": 32
           },
           {
             "a": 19,
@@ -1466,9 +1466,9 @@
             "sog": 28
           },
           {
-            "a": 6,
+            "a": 7,
             "g": 2,
-            "gp": 16,
+            "gp": 17,
             "id": 9896,
             "name": "Maxim Groshev",
             "pim": 10,
@@ -1526,7 +1526,7 @@
             "sog": 9
           },
           {
-            "a": 0,
+            "a": 1,
             "g": 2,
             "gp": 18,
             "id": 10526,
@@ -1534,8 +1534,8 @@
             "pim": 13,
             "pm": -1,
             "pos": "LW",
-            "shpct": 11.76,
-            "sog": 17
+            "shpct": 10.0,
+            "sog": 20
           },
           {
             "a": 1,
@@ -1578,7 +1578,7 @@
             "gp": 16,
             "id": 10903,
             "name": "Dominic James",
-            "pim": 2,
+            "pim": 4,
             "pm": 3,
             "pos": "C",
             "shpct": 17.39,
@@ -1590,11 +1590,11 @@
             "gp": 23,
             "id": 11025,
             "name": "Noah Steen",
-            "pim": 28,
+            "pim": 30,
             "pm": -3,
             "pos": "LW",
-            "shpct": 28.57,
-            "sog": 14
+            "shpct": 26.67,
+            "sog": 15
           },
           {
             "a": 2,
@@ -1610,23 +1610,23 @@
           },
           {
             "a": 2,
-            "g": 2,
+            "g": 3,
             "gp": 18,
             "id": 11358,
             "name": "Tomas Kralovic",
             "pim": 41,
             "pm": 0,
             "pos": "D",
-            "shpct": 11.11,
-            "sog": 18
+            "shpct": 15.79,
+            "sog": 19
           }
         ],
-        "updated": "2026-12-19T01:54:20+00:00"
+        "updated": "2026-12-19T02:44:40+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-19T01:54:23+00:00",
+        "attempted": "2026-12-19T02:44:43+00:00",
         "check_status": "ok",
-        "checked": "2026-12-19T01:54:23+00:00",
+        "checked": "2026-12-19T02:44:43+00:00",
         "data": [
           {
             "against": 0,
@@ -1921,9 +1921,9 @@
             "id": 1029524,
             "opponent": "Cleveland Monsters",
             "result_type": "REG",
-            "score": 5,
+            "score": 6,
             "start": "2026-12-19T00:00:00+00:00",
-            "state": "LIVE"
+            "state": "FINAL"
           },
           {
             "against": null,
@@ -2421,16 +2421,16 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-19T01:54:23+00:00"
+        "updated": "2026-12-19T02:44:43+00:00"
       },
       "standings": {
-        "attempted": "2026-12-19T01:54:21+00:00",
+        "attempted": "2026-12-19T02:44:41+00:00",
         "check_status": "ok",
-        "checked": "2026-12-19T01:54:21+00:00",
+        "checked": "2026-12-19T02:44:41+00:00",
         "data": {
           "division": "North",
           "ga": 79,
-          "gf": 75,
+          "gf": 76,
           "gp": 26,
           "l": 11,
           "otl": 4,
@@ -2439,7 +2439,7 @@
           "sol": 0,
           "w": 11
         },
-        "updated": "2026-12-19T01:54:21+00:00"
+        "updated": "2026-12-19T02:44:41+00:00"
       },
       "team": "Syracuse Crunch"
     }
