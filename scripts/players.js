@@ -1,7 +1,19 @@
 let data=JSON.parse(JSON.stringify(INITIAL)),tab='All players',sort='pts',desc=true,sortActive=false,stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem('boltwatch-stars')||'[]'))}catch{};
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), isProspect=p=>!!(p.draft||p.development), isNHL=p=>p.lines.some(l=>l.league==='NHL'), pts=l=>l.g==null||l.a==null?null:l.g+l.a, fmt=x=>x==null?'—':x, rate=l=>l.gp&&pts(l)!=null?(pts(l)/l.gp).toFixed(2):'—';
-// Injury labels use the same dated report shown in the sidebar; no independent status list.
-function rosterInjury(name){const normName=s=>String(s).replace(/[’‘]/g,"'").trim();const labels={IR:'Injured reserve',O:'Out',DtD:'Day-to-day'};const report=$('injury-report');if(!report)return '';for(const card of report.querySelectorAll('.injury-card')){const who=card.querySelector('.injury-name'),status=card.querySelector('.injury-status')?.textContent.trim();if(who&&normName(who.firstChild?.textContent)===normName(name)&&Object.prototype.hasOwnProperty.call(labels,status)){return ' <small class="roster-injury '+status.toLowerCase()+'" title="'+labels[status]+' · see dated injury report" aria-label="'+labels[status]+'">'+status+'</small>'}}return ''}
+// Roster badges, the homepage and Stock Watch share the dated report in index.html.
+const injuryKey=name=>String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ').toLowerCase();
+const injuryLabels={IR:'Injured reserve',O:'Out',DtD:'Day-to-day'};
+const reportedInjuries=new Map();
+for(const card of document.querySelectorAll('#injury-report .injury-card')){
+ const name=card.querySelector('.injury-name')?.firstChild?.textContent.trim();
+ const status=card.querySelector('.injury-status')?.textContent.trim();
+ if(name&&Object.hasOwn(injuryLabels,status))reportedInjuries.set(injuryKey(name),{name,status});
+}
+function rosterInjury(name){
+ const status=reportedInjuries.get(injuryKey(name))?.status;
+ if(!status)return '';
+ return ' <small class="roster-injury '+status.toLowerCase()+'" title="'+injuryLabels[status]+' · see dated injury report" aria-label="'+injuryLabels[status]+'">'+status+'</small>';
+}
 const pmFormat=v=>Number.isInteger(v)?(v>0?'+'+v:String(v)):'—';
 function livePlusMinus(x,l){if(Number.isInteger(x.pm))return x.pm;return l?.gp===x.gp&&l?.g===x.g&&l?.a===x.a&&Number.isInteger(l.pm)?l.pm:null}
 const tabs=['All players','NHL','Prospects','Watchlist'];

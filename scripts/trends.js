@@ -13,6 +13,26 @@ window.BoltWatchTrends=(()=>{
  };
  const dates=entry=>{const seen=new Set();return (Array.isArray(entry?.games)?entry.games:[]).filter(g=>g&&Number.isInteger(g.gameId)&&typeof g.gameDate==='string'&&g.teamAbbrev==='TBL'&&!seen.has(g.gameId)&&(seen.add(g.gameId),true)).sort((a,b)=>a.gameDate.localeCompare(b.gameDate)||a.gameId-b.gameId)};
 
+ // NHL logs record appearances, including games interrupted by injury. Retain these
+ // player ID / game ID pairs after a return. Never infer injury from low minutes.
+ const injuryGames=new Set([
+  '8482929/2026020024', // Lilleberg https://www.dailyfaceoff.com/players/news/emil-lilleberg/37940
+  '8475167/2026020167', // Hedman https://www.nhl.com/news/tampa-bay-lightning-utah-mammoth-game-preview-october-24-2026
+  '8476878/2026020177', // Girgensons https://www.cbssports.com/fantasy/hockey/news/lightnings-zemgus-girgensons-hurt-in-saturdays-game/
+  '8478010/2026020280', // Point https://www.cbssports.com/fantasy/hockey/news/lightnings-brayden-point-wont-return-to-sundays-game/
+  '8478416/2026020293', // Cernak https://www.dailyfaceoff.com/news/tampa-bay-lightning-anthony-cirelli-erik-cernak-out-columbus-blue-jackets-nhl
+  '8478519/2026020293', // Cirelli https://thehockeynews.com/nhl/tampa-bay-lightning/latest-news/lightning-without-cirelli-cernak-and-gourde-against-blue-jackets
+  '8483447/2026020316', // Geekie https://sports.yahoo.com/videos/lightning-injury-conor-geekie-ahead-005910079.html
+  '8476878/2026020334', // Girgensons https://www.dailyfaceoff.com/news/tampa-bay-lightning-zemgus-girgensons-leaves-game-nhl-injury-news
+  '8480995/2026020388', // Holmberg https://www.dailyfaceoff.com/news/tampa-bay-lightning-pontus-holmberg-out-month-lower-body-injury-nhl
+  '8475167/2026020404', // Hedman https://www.nhl.com/lightning/news/tampa-bay-lightning-florida-panthers-game-preview-november-28-2026
+  '8476453/2026020416', // Kucherov https://www.sportsnet.ca/nhl/article/lightnings-kucherov-leaves-vs-panthers-with-apparent-injury/
+  '8484770/2026020445', // O’Reilly https://www.nhl.com/news/tampa-bay-lightning-montreal-canadiens-game-recap-december-2-2026
+  '8482929/2026020469', // Lilleberg https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026-x2831
+  '8476883/2026020540', // Vasilevskiy https://www.nhl.com/lightning/news/topic/the-backcheck/the-backcheck-early-deficit-ends-with-lightning-loss-in-pittsburgh-dec-15-2026
+ ]);
+ const stockGames=(id,rows)=>rows.filter(g=>toi(g)!==0&&!injuryGames.has(id+'/'+g.gameId));
+
  function stockScore(recent,prior,pos){
   if(!Array.isArray(recent)||!Array.isArray(prior)||recent.length<5||recent.length!==prior.length)return null;
   const avg=(rows,k)=>rows.every(g=>typeof g[k]==="number"&&Number.isFinite(g[k]))?rows.reduce((s,g)=>s+g[k],0)/rows.length:null;
@@ -26,11 +46,12 @@ window.BoltWatchTrends=(()=>{
  function stockSeries(rows,pos,win){
   return rows.map((g,i)=>({v:i+1>=2*win?stockScore(rows.slice(i+1-win,i+1),rows.slice(i+1-2*win,i+1-win),pos):null}));
 }
- function stockMarkup(rows,pos,win){
+ function stockMarkup(rows,pos,win,paused){
   const values=stockSeries(rows,pos,win),last=values.at(-1)?.v,prev=values.at(-2)?.v;
   const change=finite(last)&&finite(prev)?last-prev:null;
   const label=pos==='G'?'Save percentage 80%, goals-against rate 20%':pos==='D'?'Goals 20%, assists 35%, shots 30%, plus/minus 15%':'Goals 35%, assists 35%, shots 20%, plus/minus 10%';
-  return '<h3>Stock Watch</h3><p class="bwt-note">Recent '+win+' games vs the preceding '+win+' appearances. 50 = neutral; above 50 = improving form. This is not an ability rating or a league percentile.</p><div class="bwt-kpis"><div><small>FORM INDEX</small><strong>'+ (finite(last)?last.toFixed(1):'—')+'</strong></div><div><small>LAST GAME CHANGE</small><strong class="'+(change>0?'bwt-up':change<0?'bwt-down':'')+'">'+(finite(change)?signed(change):'—')+'</strong></div><div><small>WINDOW</small><strong>'+win+'</strong></div></div><div class="bwt-chart">'+(values.some(x=>finite(x.v))?chart(values,{labels:rows.map(g=>dateLabel(g.gameDate)),baseline:50,lower:0,upper:100}):'<p class="bwt-note">A minimum of '+(2*win)+' appearances with complete required statistics is needed.</p>')+'</div><p class="bwt-note">'+label+'. Plus/minus is team-influenced, not an isolated defensive measure. Model v1; historical values are reconstructed from published Tampa Bay logs.</p>';
+  const status=paused?'<p class="bwt-note">Stock Watch paused while on the injury report.'+(rows.length?' Last eligible game was '+esc(dateLabel(rows.at(-1).gameDate))+'.':'')+'</p>':'';
+  return '<h3>Stock Watch</h3>'+status+'<p class="bwt-note">Last '+win+' games vs the preceding '+win+'. Games missed or left due to injury don’t count. 50 = neutral. Above 50 indicates improving form.</p><div class="bwt-kpis"><div><small>FORM INDEX</small><strong>'+ (finite(last)?last.toFixed(1):'—')+'</strong></div><div><small>LAST GAME CHANGE</small><strong class="'+(change>0?'bwt-up':change<0?'bwt-down':'')+'">'+(finite(change)?signed(change):'—')+'</strong></div><div><small>WINDOW</small><strong>'+win+'</strong></div></div><div class="bwt-chart">'+(values.some(x=>finite(x.v))?chart(values,{labels:rows.map(g=>dateLabel(g.gameDate)),baseline:50,lower:0,upper:100}):'<p class="bwt-note">A minimum of '+(2*win)+' appearances with complete required statistics is needed.</p>')+'</div><p class="bwt-note">'+label+'. Plus/minus is team-influenced, not an isolated defensive measure. Model v1 uses published Tampa Bay logs.</p>';
  }
  const defs={skaters:[['points','Points / GP'],['goals','Goals / GP'],['assists','Assists / GP'],['shots','Shots / GP']],goalies:[['sv','Save %'],['gaa','GAA'],['saves','Saves / GP'],['shotsAgainst','Shots against / GP']]};
  const fmt=(v,key)=>finite(v)?v.toFixed(key==='sv'?1:2)+(key==='sv'?'%':''):'—', signed=v=>(v>0?'+':'')+v.toFixed(2);
@@ -73,8 +94,10 @@ window.BoltWatchTrends=(()=>{
   root.innerHTML='<h3>Stock Watch</h3><p class="bwt-note">Loading game logs…</p>';
   let win=5;
   BoltWatchPerformance.snapshot().then(j=>{
-   if(!root.isConnected)return;const rows=dates(j?.players?.[id]);
-   function paint(){root.innerHTML='<label class="bwt-picker">Window <select aria-label="Stock Watch window">'+[5,10,20].map(n=>'<option value="'+n+'"'+(n===win?' selected':'')+'>'+n+' games</option>').join('')+'</select></label>'+stockMarkup(rows,p.pos,win);root.querySelector('select').onchange=e=>{win=Number(e.target.value);paint()}}
+   if(!root.isConnected)return;
+   const rows=stockGames(id,dates(j?.players?.[id]));
+   const paused=reportedInjuries.has(injuryKey(p.name));
+   function paint(){root.innerHTML='<label class="bwt-picker">Window <select aria-label="Stock Watch window">'+[5,10,20].map(n=>'<option value="'+n+'"'+(n===win?' selected':'')+'>'+n+' games</option>').join('')+'</select></label>'+stockMarkup(rows,p.pos,win,paused);root.querySelector('select').onchange=e=>{win=Number(e.target.value);paint()}}
    paint();
   }).catch(()=>{if(root.isConnected)root.querySelector('.bwt-note').textContent='Game logs unavailable.'});
  }
@@ -91,7 +114,12 @@ window.BoltWatchTrends=(()=>{
   const root=$('bw-trending');if(!root||!homeData)return;
   const [nhl,logs]=homeData,goalie=homeMode==='goalies',key=goalie?'sv':'points',form=homeMetric==='form';
   const candidates=(nhl.players?.data||[]).filter(p=>goalie?p.pos==='G':p.pos!=='G').flatMap(p=>{
-   const rows=dates(logs.players?.[p.id]);if(rows.length<homeWin*2||rows.length!==p.gp||(!goalie&&(sum(rows,'goals')!==p.g||sum(rows,'assists')!==p.a)))return [];
+   if(reportedInjuries.has(injuryKey(p.name)))return [];
+   // Validate official totals before removing interrupted games from both windows and the season rate.
+   const all=dates(logs.players?.[p.id]);
+   if(all.length!==p.gp||(!goalie&&(sum(all,'goals')!==p.g||sum(all,'assists')!==p.a)))return [];
+   const rows=stockGames(p.id,all);
+   if(rows.length<homeWin*2)return [];
    const series=form?stockSeries(rows,p.pos,homeWin).slice(-10).map(x=>x.v):rows.slice(-10).map(g=>rate([g],key));
    const base=form?50:rate(rows,key),last=form?series.at(-1):rate(rows.slice(-homeWin),key);
    return finite(base)&&finite(last)?[{name:p.name,base,last,delta:last-base,series}]:[];
@@ -105,7 +133,7 @@ window.BoltWatchTrends=(()=>{
    return '<svg class="bwt-spark" viewBox="0 0 60 24" aria-hidden="true">'+segments.map(x=>'<polyline points="'+x.join(' ')+'" fill="none" stroke="currentColor" stroke-width="1.6"/>').join('')+'</svg>';
   }
   const row=p=>'<div class="bwt-home-row"><div><strong>'+esc(p.name)+'</strong><small>'+(form?'Form index '+p.last.toFixed(1):fmt(p.last,key)+' recent · '+fmt(p.base,key)+' season')+'</small></div><span class="bwt-spark-wrap">'+spark(p.series)+'</span><b class="'+(p.delta>0?'bwt-up':p.delta<0?'bwt-down':'')+'">'+signed(p.delta)+(!form&&goalie?' pp':'')+'</b></div>';
-  root.innerHTML='<div class="bwt-home-controls"><select aria-label="Trend metric" id="bwt-home-metric"><option value="production">Production</option><option value="form">Form index</option></select><select aria-label="Trend player type" id="bwt-home-mode"><option value="skaters">Skaters</option><option value="goalies">Goalies</option></select><select aria-label="Trend window" id="bwt-home-win"><option value="5">Last 5</option><option value="10">Last 10</option></select></div><p class="bwt-note">'+(form?'Form index vs preceding window · 50 = neutral':(goalie?'Save percentage (percentage-point change)':'Points per game (absolute change)')+' vs season average')+'.</p>'+(!candidates.length?'<p class="bwt-note">No complete matching samples for this window.</p>':(hot.length?'<h4>Rising</h4>'+hot.map(row).join(''):'')+(cold.length?'<h4>Cooling</h4>'+cold.map(row).join(''):'')+(flat.length&&!hot.length&&!cold.length?'<h4>Steady</h4>'+flat.map(row).join(''):''))+'<p class="bwt-note">'+candidates.length+' qualifying NHL players · minimum '+homeWin*2+' games · matching Tampa Bay logs only. Not an ability rating.</p>';
+  root.innerHTML='<div class="bwt-home-controls"><select aria-label="Trend metric" id="bwt-home-metric"><option value="production">Production</option><option value="form">Form index</option></select><select aria-label="Trend player type" id="bwt-home-mode"><option value="skaters">Skaters</option><option value="goalies">Goalies</option></select><select aria-label="Trend window" id="bwt-home-win"><option value="5">Last 5</option><option value="10">Last 10</option></select></div><p class="bwt-note">'+(form?'Form index vs preceding window · 50 = neutral':(goalie?'Save percentage (percentage-point change)':'Points per game (absolute change)')+' vs season average')+'.</p>'+(!candidates.length?'<p class="bwt-note">No eligible players have enough matching games for this window.</p>':(hot.length?'<h4>Rising</h4>'+hot.map(row).join(''):'')+(cold.length?'<h4>Cooling</h4>'+cold.map(row).join(''):'')+(flat.length&&!hot.length&&!cold.length?'<h4>Steady</h4>'+flat.map(row).join(''):''))+'<p class="bwt-note">'+candidates.length+(candidates.length===1?' qualifying NHL player':' qualifying NHL players')+' · minimum '+homeWin*2+' games. Players on the injury report are paused. Games missed or left due to injury don’t count.</p>';
   for(const [id,value,set] of [['bwt-home-metric',homeMetric,v=>homeMetric=v],['bwt-home-mode',homeMode,v=>homeMode=v],['bwt-home-win',String(homeWin),v=>homeWin=Number(v)]]){const control=$(id);control.value=value;control.onchange=e=>{set(e.target.value);homePaint()}}
  }
  async function home(){const root=$('bw-trending');if(!root||document.documentElement.dataset.bwView!=='home'||homeBusy)return;homeBusy=true;try{const [n,l]=await Promise.all([BoltWatchFeed.load(),BoltWatchPerformance.snapshot()]);if(n&&l){homeData=[n,l];homePaint()}else if(!homeData)root.textContent='Trend data unavailable.'}catch{if(!homeData)root.textContent='Trend data unavailable.'}finally{homeBusy=false}}

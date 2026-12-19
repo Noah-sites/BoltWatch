@@ -87,6 +87,7 @@ This is a navigation guide, not instructions to run unrelated edits.
 ## Additional feature map
 - Compare: `compare.html`, `scripts/compare.js`, `styles/compare.css`.
 - Trends: `scripts/trends.js`, `styles/trends.css`, `data/game-logs.json`, `data/ovr-history.json`.
+- Stock Watch pauses players on the injury report. During injury updates, add confirmed in-game injury interruptions to `injuryGames` in `scripts/trends.js` with the NHL player ID, game ID and source URL. Keep the entry after the player returns. Low ice time alone is insufficient evidence. Match the homepage fallback to the four names ranked in `scripts/home.js`.
 - Shot Maps: `shot-maps.html`, `scripts/shot-maps.js`, `styles/shot-maps.css`, `scripts/build-shot-maps.py`, `data/shot-maps.json`.
 - Predictions: `predictions.html`, `scripts/predictions.js`, `styles/predictions.css`, `scripts/build-predictions.py`, `data/predictions.json`. Preserve locked pregame forecasts. Experimental models remain separate until validated.
 - `tests/audit-repo.py` verifies local references, unique static IDs, navigation, script order, manifests, and snapshot/forecast integrity. `tests/data-loader.mjs` validates cache behavior and failure recovery. Keep the browser regression and contrast audits as well.

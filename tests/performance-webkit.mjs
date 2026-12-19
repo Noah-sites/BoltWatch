@@ -6,6 +6,7 @@ const k=logs.players['8476453'];
 assert.ok(k?.games?.length>=10,'Kucherov game log exists');
 const browser=await webkit.launch({headless:true});
 try {
+ await injuryRegression(browser);
  const context=await browser.newContext({...devices['iPad (gen 7)'],viewport:{width:1024,height:1366}});
  const page=await context.newPage();
  const errors=[];
@@ -345,3 +346,42 @@ try {
  assert.deepEqual(errors,[],'No uncaught browser errors');
  console.log('PASS: WebKit iPad viewport, points, ranges, metric switch, tap, away label, goalie chart.');
 } finally {await browser.close()}
+
+// A fixed example keeps testing the return from IR after the live report changes.
+async function injuryRegression(browser){
+ const page=await browser.newPage();
+ const cards=[['Emil Lilleberg','IR',0],['Conor Geekie','IR',5],['Pontus Holmberg','IR',13],['Brandon Hagel','IR',25],['Andrei Vasilevskiy','DtD',0],['Sam O’Reilly','O',2]];
+ await page.setContent('<div id="bw-home"><div id="bw-h-injlist"></div><span id="bw-h-injury-date"></span><div id="bw-trending"></div></div><div id="stock"></div><div id="injury-report">'+cards.map(([name,status])=>'<div class="injury-card"><span class="injury-name">'+name+'<span>F</span></span><span class="injury-status">'+status+'</span></div>').join('')+'</div>');
+ await page.evaluate(cards=>{
+  window.SUPPLEMENT_SOURCES={};
+  window.INITIAL=cards.map(([name,,points])=>({name,lines:[{league:'NHL',gp:20,g:points,a:0}]}));
+ },cards);
+ await page.addScriptTag({path:'scripts/players.js'});
+ await page.addScriptTag({path:'scripts/home.js'});
+ const preview=await page.locator('#bw-h-injlist > div').evaluateAll(rows=>rows.map(r=>r.firstChild.textContent.trim()));
+ assert.deepEqual(preview,['Andrei Vasilevskiy','Brandon Hagel','Pontus Holmberg','Conor Geekie']);
+ assert.match(await page.locator('#bw-h-injury-date').textContent(),/4 of 6/);
+ await page.evaluate(()=>{
+  document.documentElement.dataset.bwView='home';
+  const games=Array.from({length:11},(_,i)=>({gameId:i===10?2026020388:100+i,gameDate:'2026-11-'+(15+i),teamAbbrev:'TBL',goals:i>=5&&i<10?1:0,assists:0,shots:2,plusMinus:0,toi:i===9?'0:45':'6:34',shotsAgainst:10,goalsAgainst:1}));
+  const players=[[8480995,'Pontus Holmberg','RW'],[8484770,"Sam O'Reilly",'C'],[8476883,'Andrei Vasilevskiy','G']].map(([id,name,pos])=>({id,name,pos,gp:11,g:5,a:0}));
+  window.BoltWatchFeed={load:async()=>({players:{data:players}}),watch(){}};
+  window.BoltWatchPerformance={snapshot:async()=>({players:Object.fromEntries(players.map(p=>[p.id,{games}]))})};
+ });
+ await page.addScriptTag({path:'scripts/trends.js'});
+ await page.locator('#bwt-home-mode').waitFor();
+ assert.equal(await page.locator('.bwt-home-row').count(),0,'IR and out players are paused, including curly apostrophe names');
+ await page.selectOption('#bwt-home-mode','goalies');
+ assert.equal(await page.locator('.bwt-home-row').count(),0,'Day-to-day goalie paused');
+ await page.evaluate(()=>BoltWatchTrends.stock(document.getElementById('stock'),{name:'Pontus Holmberg',pos:'RW'},8480995));
+ await page.locator('#stock select').waitFor();
+ assert.match(await page.locator('#stock').textContent(),/paused.*Nov 24/);
+ assert.equal(await page.locator('#stock .bwt-kpis strong').first().textContent(),'66.9','Card omits the injury game but keeps a short healthy appearance');
+ await page.evaluate(()=>reportedInjuries.delete(injuryKey('Pontus Holmberg')));
+ await page.selectOption('#bwt-home-mode','skaters');
+ assert.deepEqual(await page.locator('.bwt-home-row strong').allTextContents(),['Pontus Holmberg']);
+ assert.equal(await page.locator('.bwt-home-row small').textContent(),'1.00 recent · 0.50 season','Return uses five eligible games and ten for the baseline');
+ await page.selectOption('#bwt-home-metric','form');
+ assert.match(await page.locator('.bwt-home-row').textContent(),/Form index 66\.9/);
+ await page.close();
+}

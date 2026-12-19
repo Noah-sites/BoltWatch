@@ -48,14 +48,26 @@ function leaders(feed){
  for(const p of feed.data){if(p?.pos==='G')continue;if(!p||typeof p.name!=='string'||!p.name.trim()||!['C','RW','LW','D','F'].includes(p.pos)||!Number.isInteger(p.id)||!finite(p.gp)||!finite(p.g)||!finite(p.a)||ids.has(p.id))return;ids.add(p.id);if(p.gp>0)pool.push({...p,pts:p.g+p.a});}
  if(pool.length<10)return;
  dest.innerHTML=[['Points','pts'],['Goals','g'],['Assists','a']].map(([label,k])=>{const best=Math.max(...pool.map(p=>p[k])),names=pool.filter(p=>p[k]===best).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>esc(p.name)).join(' / ');return '<div class="bw-h-leader"><div class="bw-h-leader-info"><small>'+label+(pool.filter(p=>p[k]===best).length>1?' · Tied':'')+'</small><strong>'+names+'</strong></div><b>'+best+'</b></div>'}).join('');
+ injuries(feed.data);
  lastLeaders=updated;stamps['NHL player stats']=feed.updated;
  const note=q('bw-h-leaders-date');if(note)note.textContent='NHL season totals · '+BoltWatchFeed.stamp(feed.updated);
 }
-function injuries(){const report=q('injury-report');if(!report)return;const rows=[...report.querySelectorAll('.injury-card')].slice(0,4).map(card=>{const name=card.querySelector('.injury-name')?.firstChild?.textContent?.trim(),status=card.querySelector('.injury-status')?.textContent?.trim();return name&&status?'<div>'+esc(name)+' <b'+(status==='DtD'?' class="bw-h-dtd"':'')+'>'+esc(status)+'</b></div>':''}).filter(Boolean);if(rows.length)q('bw-h-injlist').innerHTML=rows.join('');const meta=report.querySelector('.injury-meta')?.textContent?.split('·')[0]?.trim();if(meta){
- const total=report.querySelectorAll('.injury-card').length;
- const count=total>rows.length?rows.length+' of '+total+' players':total+' monitored';
- q('bw-h-injury-date').textContent=count+' · '+meta;
-}}
+// Editorial priority protects the team's best-known names across positions and long absences.
+// Only the four-name preview uses this order. Break remaining ties with NHL totals.
+const headlinePlayers=['Nikita Kucherov','Andrei Vasilevskiy','Victor Hedman','Brayden Point','Brandon Hagel','Jake Guentzel','Anthony Cirelli'].map(injuryKey);
+function injuries(players){
+ const report=q('injury-report');if(!report)return;
+ const stats=new Map(players.filter(p=>p?.name).map(p=>[injuryKey(p.name),p]));
+ const ranked=Array.from(reportedInjuries,([key,card])=>{
+  const index=headlinePlayers.indexOf(key),p=stats.get(key);
+  return {...card,priority:index<0?headlinePlayers.length:index,points:finite(p?.g)&&finite(p?.a)?p.g+p.a:null,gp:p?.gp};
+ }).sort((a,b)=>a.priority-b.priority||(b.points??-1)-(a.points??-1)||(b.gp??-1)-(a.gp??-1)||a.name.localeCompare(b.name));
+ const rows=ranked.slice(0,4);
+ q('bw-h-injlist').innerHTML=rows.map(({name,status})=>'<div>'+esc(name)+' <b'+(status==='DtD'?' class="bw-h-dtd"':'')+'>'+esc(status)+'</b></div>').join('')||'<p class="bw-h-note">No injuries listed.</p>';
+ const meta=report.querySelector('.injury-meta')?.textContent?.split('·')[0]?.trim();
+ const count=ranked.length>rows.length?rows.length+' of '+ranked.length+' players':ranked.length+' monitored';
+ q('bw-h-injury-date').textContent=meta?count+' · '+meta:count;
+}
 async function sync(){if(document.documentElement.dataset.bwView!=='home')return;try{const j=await BoltWatchFeed.load();leaders(j.players);standing(j.standings,'TBL');schedule(j.schedule)}catch{}try{const j=await BoltWatchAffiliates.load();for(const c of ['SYR','ORL'])standing(j.teams?.[c]?.standings,c)}catch{}const parts=Object.entries(stamps).filter(([,v])=>Number.isFinite(Date.parse(v)));if(parts.length){const el=q('bw-home-feed-date');el.textContent=parts.map(([k,v])=>k+' '+BoltWatchFeed.stamp(v)).join(' · ');el.hidden=false}}
 function transactions(){const a=q('recent-moves')?.querySelector('a.source');if(!a)return;const u=a.getAttribute('href');if(!/^https:\/\//i.test(u||''))return;const d=a.querySelector('small')?.textContent.trim()||'';const copy=a.cloneNode(true);copy.querySelector('small')?.remove();const headline=copy.textContent.trim();if(!headline)return;q('bw-h-transaction-date').textContent='Transaction'+(d?' · '+d:'');q('bw-h-transaction-head').textContent=headline;q('bw-h-transaction-art').href=u;q('bw-h-transaction-link').href=u}
 // A reviewed illustration belongs only to the story it was selected for.
@@ -139,5 +151,6 @@ async function editorialNews(){
    return;
   }catch{}
 }
-injuries();transactions();editorialNews();if(window.BoltWatchFeed){sync();BoltWatchFeed.watch(sync);window.addEventListener('hashchange',sync);BoltWatchFeed.watch(editorialNews);window.addEventListener('hashchange',editorialNews)}
+injuries(INITIAL.map(p=>({name:p.name,...p.lines.find(l=>l.league==='NHL')})));
+transactions();editorialNews();if(window.BoltWatchFeed){sync();BoltWatchFeed.watch(sync);window.addEventListener('hashchange',sync);BoltWatchFeed.watch(editorialNews);window.addEventListener('hashchange',editorialNews)}
 })();
