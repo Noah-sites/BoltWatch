@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-19T23:12:33+00:00",
+    "attempted": "2026-12-19T23:33:47+00:00",
     "check_status": "ok",
-    "checked": "2026-12-19T23:12:33+00:00",
+    "checked": "2026-12-19T23:33:47+00:00",
     "data": [
       {
         "a": 4,
@@ -287,9 +287,9 @@
     "updated": "2026-12-18T03:50:10+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-19T23:12:33+00:00",
+    "attempted": "2026-12-19T23:33:47+00:00",
     "check_status": "ok",
-    "checked": "2026-12-19T23:12:33+00:00",
+    "checked": "2026-12-19T23:33:47+00:00",
     "data": [
       {
         "against": 5,
@@ -674,7 +674,7 @@
         "result_type": null,
         "score": null,
         "start": "2026-12-20T00:00:00Z",
-        "state": "FUT"
+        "state": "PRE"
       },
       {
         "against": null,
@@ -1216,14 +1216,14 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-18T03:50:10+00:00"
+    "updated": "2026-12-19T23:33:47+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-19T23:12:33+00:00",
+    "attempted": "2026-12-19T23:33:47+00:00",
     "check_status": "ok",
-    "checked": "2026-12-19T23:12:33+00:00",
+    "checked": "2026-12-19T23:33:47+00:00",
     "data": {
       "division": "Atlantic",
       "ga": 104,
