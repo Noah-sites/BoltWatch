@@ -9,32 +9,38 @@ const date=s=>new Date(s).toLocaleDateString('en-US',{timeZone:'America/New_York
 const time=s=>new Date(s).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
 const day=s=>new Date(s).toLocaleDateString('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
 const finite=n=>Number.isInteger(n)&&n>=0;
-const minGP={TBL:28,SYR:22,ORL:19};
-const savedSchedule=Date.parse('2026-12-06T00:00:00Z');let lastSchedule=savedSchedule;
+const minGP={TBL:34,SYR:27,ORL:25};
+const savedSchedule=Date.parse('2026-12-18T03:50:10Z');let lastSchedule=savedSchedule;
 const stamps={};
 function standing(feed,c){const x=feed?.data,sol=c==='TBL'?0:x?.sol;if(!x||!['rank','gp','w','l','otl','pts'].every(k=>finite(x[k]))||!finite(sol)||x.gp<minGP[c]||x.gp!==x.w+x.l+x.otl+sol||x.pts!==2*x.w+x.otl+sol||x.rank<1||x.rank>10)return;
 minGP[c]=x.gp;const row=q('bw-h-org-standing').rows[{TBL:0,SYR:1,ORL:2}[c]];row.cells[1].textContent=x.rank;row.cells[2].textContent=x.pts;
 const rec=[x.w,x.l,x.otl+sol].join('–');
-if(c==='TBL'){q('bw-h-summary').innerHTML='<strong>'+rec+'</strong> · '+x.rank+({1:'st',2:'nd',3:'rd'}[x.rank]||'th')+' in Atlantic Division · '+x.pts+' points';q('bw-h-rank').textContent='#'+x.rank;q('bw-h-points').textContent=x.pts;[x.w,x.l,x.otl,x.pts].forEach((v,i)=>q('bw-h-nhl-standing').rows[0].cells[i+1].textContent=v)}
+if(c==='TBL'){q('bw-h-summary').innerHTML='<strong>'+rec+'</strong> · '+x.rank+({1:'st',2:'nd',3:'rd'}[x.rank]||'th')+' Atlantic · '+x.pts+' pts';q('bw-h-rank').textContent='#'+x.rank;q('bw-h-points').textContent=x.pts;[x.w,x.l,x.otl,x.pts].forEach((v,i)=>q('bw-h-nhl-standing').rows[0].cells[i+1].textContent=v)}
 else q('bw-h-'+c+'-record').textContent=(c==='SYR'?'AHL':'ECHL')+' · '+rec;stamps[c+' standings']=feed.updated;}
-function game(g,first,isFinal){const c=code(g.opponent),result=isFinal?(g.score>g.against?'W ':g.result_type==='OT'?'OTL ':g.result_type==='SO'?'SOL ':'L ')+g.score+'–'+g.against:time(g.start);return '<div class="bw-h-game'+(first?' bw-h-next':'')+'"><div><div class="bw-h-opponent"><small>'+(g.home?'vs':'at')+'</small>'+crest(c,'bw-h-mini')+'<span>'+esc(g.opponent)+'</span></div><small class="bw-h-date">'+date(g.start)+'</small></div><b>'+esc(result)+(isFinal?'':'<small>ET</small>')+'</b></div>';}
+function game(g,first,isFinal){
+ const extra=['OT','SO'].includes(g.result_type)?' '+g.result_type:'';
+ const result=isFinal?(g.score>g.against?'W ':'L ')+g.score+'–'+g.against+extra:time(g.start)+' ET';
+ const row='<span class="bw-h-date">'+date(g.start)+'</span><span class="bw-h-opponent"><small>'+(g.home?'vs':'at')+'</small>'+crest(code(g.opponent),'bw-h-mini')+esc(g.opponent)+'</span><b>'+esc(result)+'</b>';
+ const cls='bw-h-game'+(first?' bw-h-next':'');
+ return Number.isInteger(g.id)?'<a class="'+cls+'" href="game.html?id='+g.id+'">'+row+'</a>':'<div class="'+cls+'">'+row+'</div>';
+}
 function schedule(feed){if(!Array.isArray(feed?.data)||feed.data.length<70||!Number.isFinite(Date.parse(feed.updated))||Date.parse(feed.updated)<lastSchedule)return;const all=feed.data.filter(g=>g.opponent&&Number.isFinite(Date.parse(g.start))).sort((a,b)=>a.start.localeCompare(b.start));if(all.length<70)return;
 const final=g=>['FINAL','OFF'].includes(g.state)&&finite(g.score)&&finite(g.against);
 const today=day(new Date());const upcoming=all.filter(g=>!final(g)&&!['PPD','CNCL','LIVE','CRIT'].includes(g.state)&&g.date>=today).slice(0,8);const last=all.filter(final).at(-1);
 q('bw-h-games').innerHTML=upcoming.length?upcoming.map((g,i)=>game(g,i===0,false)).join(''):'<p class="bw-h-note">No upcoming games in the published schedule.</p>';if(last)q('bw-h-last').innerHTML=game(last,false,true);
-const g=BWGame.featured(all);if(g){const c=code(g.opponent),other='<div>'+crest(c,'bw-h-matchlogo')+'<strong>'+esc(c||g.opponent)+'</strong></div>',tbl='<div>'+crest('TBL','bw-h-matchlogo')+'<strong>TBL</strong></div>';q('bw-h-matchteams').innerHTML=(g.home?other:tbl)+'<span>AT</span>'+(g.home?tbl:other);q('bw-h-match-label').textContent=date(g.start)+(g.home?' · Tampa, FL':' · Away');q('bw-h-matchtime').textContent=time(g.start)+' ET';q('bw-h-preview-date').textContent='Next matchup · '+date(g.start);q('bw-h-preview-head').textContent='Lightning '+(g.home?'host ':'visit ')+g.opponent;const phase=BWGame.phase(g),done=final(g),live=BWGame.live(g);
+const g=BWGame.featured(all);if(g){const c=code(g.opponent),other='<div>'+crest(c,'bw-h-matchlogo')+'<strong>'+esc(c||g.opponent)+'</strong></div>',tbl='<div>'+crest('TBL','bw-h-matchlogo')+'<strong>TBL</strong></div>';q('bw-h-matchteams').innerHTML=(g.home?other:tbl)+'<span>at</span>'+(g.home?tbl:other);q('bw-h-match-label').textContent=date(g.start)+(g.home?' · Tampa, FL':' · Away');q('bw-h-matchtime').textContent=time(g.start)+' ET';q('bw-h-preview-date').textContent='Next matchup · '+date(g.start);q('bw-h-preview-head').textContent='Lightning '+(g.home?'host ':'visit ')+g.opponent;const phase=BWGame.phase(g),done=final(g),live=BWGame.live(g);
  const copy=q('bw-h-preview-copy'),link=copy.nextElementSibling;
  link.href=q('bw-h-matchteams').closest('a').href='game.html?id='+g.id;
- link.textContent=done?'Read game report →':'Open Game Center →';
+ link.textContent=done?'Game report →':'Game Center →';
  q('bw-h-preview-date').textContent=phase+' · '+date(g.start);
  if(done||live){
    q('bw-h-matchtime').textContent=phase+' · TBL '+(g.score??'—')+'–'+(g.against??'—');
    q('bw-h-preview-head').textContent='Lightning '+(g.home?'vs. ':'at ')+g.opponent;
  }
- copy.textContent=(done?'Review the result, original forecast and available game stats. ':live?'Scores can be delayed. ':'Check the matchup and projected lineup. ')+(feed.checked?'Schedule checked '+BoltWatchFeed.stamp(feed.checked):'Check time unavailable.');}
+ copy.textContent=(live?'Scores may lag. ':'')+(feed.checked?'Checked '+BoltWatchFeed.stamp(feed.checked):'Check time unavailable');}
 lastSchedule=Date.parse(feed.updated);stamps['NHL schedule']=feed.updated;}
 // Rank from the dated NHL team snapshot, not the mutable roster or affiliate views.
-let lastLeaders=0;
+let lastLeaders=Date.parse('2026-12-18T03:50:10Z');
 function leaders(feed){
  const updated=Date.parse(feed?.updated),dest=q('bw-h-leaders');
  if(!dest||!Number.isFinite(updated)||updated<lastLeaders||!Array.isArray(feed.data)||feed.data.length<12)return;
@@ -48,14 +54,83 @@ function leaders(feed){
 function injuries(){const report=q('injury-report');if(!report)return;const rows=[...report.querySelectorAll('.injury-card')].slice(0,4).map(card=>{const name=card.querySelector('.injury-name')?.firstChild?.textContent?.trim(),status=card.querySelector('.injury-status')?.textContent?.trim();return name&&status?'<div>'+esc(name)+' <b'+(status==='DtD'?' class="bw-h-dtd"':'')+'>'+esc(status)+'</b></div>':''}).filter(Boolean);if(rows.length)q('bw-h-injlist').innerHTML=rows.join('');const meta=report.querySelector('.injury-meta')?.textContent?.split('·')[0]?.trim();if(meta)q('bw-h-injury-date').textContent='Availability report · '+meta;}
 async function sync(){if(document.documentElement.dataset.bwView!=='home')return;try{const j=await BoltWatchFeed.load();leaders(j.players);standing(j.standings,'TBL');schedule(j.schedule)}catch{}try{const j=await BoltWatchAffiliates.load();for(const c of ['SYR','ORL'])standing(j.teams?.[c]?.standings,c)}catch{}const parts=Object.entries(stamps).filter(([,v])=>Number.isFinite(Date.parse(v)));if(parts.length){const el=q('bw-home-feed-date');el.textContent=parts.map(([k,v])=>k+' '+BoltWatchFeed.stamp(v)).join(' · ');el.hidden=false}}
 function transactions(){const a=q('recent-moves')?.querySelector('a.source');if(!a)return;const u=a.getAttribute('href');if(!/^https:\/\//i.test(u||''))return;const d=a.querySelector('small')?.textContent.trim()||'';const copy=a.cloneNode(true);copy.querySelector('small')?.remove();const headline=copy.textContent.trim();if(!headline)return;q('bw-h-transaction-date').textContent='Transaction'+(d?' · '+d:'');q('bw-h-transaction-head').textContent=headline;q('bw-h-transaction-art').href=u;q('bw-h-transaction-link').href=u}
+// A reviewed illustration belongs only to the story it was selected for.
+// Without a matching URL, publication date and non-rumor tag, lead with type.
+function leadPortraits(item,anchor){
+ if(item.kind!=='reported'||item.date!=='2026-12-18'||item.url!=='https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026')return;
+ const art=document.createElement('figure');
+ art.className='bw-portraits';
+ for(const [player,path] of [['Nikita Kucherov','77f17127ac7c4f9374fc'],['Andrei Vasilevskiy','e9659054a1537078fa8d']]){
+   const img=new Image(320,320);
+   img.alt=player;
+   img.onerror=()=>art.remove();
+   img.src='assets/player-cutouts/'+path+'.png';
+   art.append(img);
+ }
+ const credit=document.createElement('figcaption');
+ credit.textContent='NHL / Tampa Bay Lightning';
+ art.append(credit);
+ anchor.prepend(art);
+}
+const kindLabel={official:'Official',reported:'Reported',rumor:'Rumor / analysis'};
+function story(item,lead){
+ const a=document.createElement('a');
+ a.className='bw-h-editorial-item';
+ a.href=item.url;
+ a.target='_blank';
+ a.rel='noopener noreferrer';
+ const meta=document.createElement('small'),kind=document.createElement('b');
+ kind.textContent=Object.hasOwn(kindLabel,item.kind)?kindLabel[item.kind]:'Reported';
+ if(item.kind==='rumor')kind.className='bw-rumor';
+ meta.append(kind,' · '+date(item.date+'T12:00:00Z')+' · '+item.source);
+ const title=document.createElement(lead?'h2':'h3');
+ title.textContent=item.title;
+ a.append(meta,title);
+ if(typeof item.summary==='string'&&item.summary.trim()){
+   const p=document.createElement('p');p.textContent=item.summary;a.append(p);
+ }
+ if(lead)leadPortraits(item,a);
+ return a;
+}
 async function editorialNews(){
  if(document.documentElement.dataset.bwView!=='home')return;
  try{
    const j=await BoltWatchData.load('editorial-news.json',x=>x?.schema===1&&Array.isArray(x.stories));
    if(!j)return;
-   const dest=q('bw-news-items'),seen=new Set(),current=q('bw-h-transaction-link')?.href,valid=[];
-   for(const item of j.stories){if(!item||typeof item.title!=='string'||!item.title.trim()||typeof item.source!=='string'||!item.source.trim()||typeof item.url!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')||!Number.isFinite(Date.parse(item.date)))continue;let u;try{u=new URL(item.url)}catch{continue}if(u.protocol!=='https:'||u.username||u.password||u.href===current||seen.has(u.href))continue;seen.add(u.href);valid.push({...item,url:u.href})}
-   valid.sort((a,b)=>b.date.localeCompare(a.date));dest.replaceChildren();if(valid.length){for(const item of valid.slice(0,6)){const a=document.createElement('a');a.className='bw-h-editorial-item';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';const meta=document.createElement('small');meta.textContent=item.date+' · '+item.source+(item.kind==='rumor'?' · Rumor / analysis':'');const title=document.createElement('strong');title.textContent=item.title;a.append(meta,title);if(typeof item.summary==='string'&&item.summary.trim()){const p=document.createElement('p');p.textContent=item.summary;a.append(p)}dest.append(a)}}else{const p=document.createElement('p');p.className='bw-h-editorial-empty';p.textContent=j.checked?'No additional recent news.':'No recent news available.';dest.append(p)}
+   const dest=q('bw-news-items'),seen=new Set(),headlines=new Set(),current=q('bw-h-transaction-link')?.href,valid=[];
+   for(const item of j.stories){if(!item||typeof item.title!=='string'||!item.title.trim()||typeof item.source!=='string'||!item.source.trim()||typeof item.url!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(item.date||'')||!Number.isFinite(Date.parse(item.date)))continue;let u;try{u=new URL(item.url)}catch{continue}if(u.protocol!=='https:'||u.username||u.password||u.href===current||seen.has(u.href))continue;const key=item.title.trim().toLowerCase();
+     if(headlines.has(key)||item.date>day(new Date())||key===q('bw-h-transaction-head').textContent.trim().toLowerCase())continue;
+     headlines.add(key);seen.add(u.href);valid.push({...item,url:u.href})}
+   valid.sort((a,b)=>b.date.localeCompare(a.date));
+   const items=valid.slice(0,6),lead=items.findIndex(x=>x.kind!=='rumor');
+   // A rumor may be newest, but never present it as the lead report.
+   const rail=document.createElement('div'),heading=document.createElement('h2');
+   rail.className='bw-wire';
+   heading.textContent='Latest news';
+   rail.append(heading);
+   if(items.length>1){
+     const toggle=document.createElement('button');
+     toggle.type='button';
+     toggle.textContent='Show summaries';
+     toggle.setAttribute('aria-expanded','false');
+     toggle.onclick=()=>{
+       const open=rail.classList.toggle('summaries');
+       toggle.textContent=open?'Hide summaries':'Show summaries';
+       toggle.setAttribute('aria-expanded',String(open));
+     };
+     rail.prepend(toggle);
+   }
+   const contents=[];
+   if(lead>=0)contents.push(story(items.splice(lead,1)[0],true));
+   for(const item of items)rail.append(story(item,false));
+   if(items.length)contents.push(rail);
+   if(!contents.length){
+     const p=document.createElement('p');
+     p.textContent='No additional reports available.';
+     contents.push(p);
+   }
+   dest.replaceChildren(...contents);
+   if(Number.isFinite(Date.parse(j.updated)))q('bw-home-news-date').textContent='News updated '+BoltWatchFeed.stamp(j.updated);
    if(j.checked&&Number.isFinite(Date.parse(j.checked))){const pill=q('bw-editorial-check');pill.textContent='News checked '+BoltWatchFeed.stamp(j.checked);pill.hidden=false}
    return;
   }catch{}

@@ -3,7 +3,6 @@
   const raw = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/main/';
   const published = 'https://raw.githubusercontent.com/Noah-sites/BoltWatch/b06a62237e4703cb7c97e64139a439925cbd226b/';
   const rev = 'cleanup3';
-  const manifestRev = Date.now().toString(36);
   let manifest = null;
   const pending = new WeakMap();
   const valid = /^assets\/player-(?:cutouts|headshots)\/[a-f0-9]{20}\.(?:png|webp)$|^assets\/player-headshots\/nhl-20262027-\d+\.png$/;
@@ -46,8 +45,16 @@
       else record.addedNodes.forEach(scan);
     }
   });
-  observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
-  (async()=>{
+  // Home and Roster share a document. Home uses its own reviewed lead image.
+  // Start observing when a portrait-consuming view is first opened.
+  function start(){
+    if(document.documentElement.dataset.bwView==='home')return;
+    window.removeEventListener('hashchange',start);
+    observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+    loadManifests();
+  }
+  async function loadManifests(){
+    const manifestRev = Date.now().toString(36);
     const combined = {};
     for (const folder of ['player-cutouts','player-headshots']) {
       for (const base of ['',raw]) {
@@ -62,5 +69,7 @@
     }
     manifest = combined;
     scan(document.body);
-  })();
+  }
+  window.addEventListener('hashchange',start);
+  start();
 })();

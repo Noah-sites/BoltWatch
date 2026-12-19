@@ -25,3 +25,9 @@ Keep all eight roster declarations, fallback table and scouting JSON, script ord
 ## 2.0 rc.1 · Visual system
 
 A custom vector wordmark, solid masthead, paper background, serif titles, numeric spacing and a shared semantic color palette replace metallic treatments. Kept the existing Libre Franklin request with system fallbacks and the independent footer. Updated chart series colors for the lighter surface. All 17 views rendered at 1024. A design scan caught the injury names and three dark chart variants inheriting light-surface colors. After correcting their scopes, the 40-state contrast scan returned zero findings, matching baseline. The static, loader, feed, model and iPad WebKit tests passed. Local regression runs use snapshots and block external requests. The public check is separate.
+
+Verified rc.1 at [f646c8e](https://github.com/Noah-sites/BoltWatch/commit/f646c8e246a3cb11c038b131ef387bc23ef0a599).
+
+## 2.0 rc.2 · Home
+
+Put the score strip and actual reporting first. The selected Dec 18 story uses its two reviewed NHL cutouts, with text-only treatment for unmatched stories. Keep up to six stories and label rumors separately. The dated fallback uses the published Dec 18 NHL and affiliate snapshots, plus the canonical four injury rows. Checked desktop, tablet, 390 and 360 layouts and no-script routes. Two rapid reload diagnostics exposed an interrupted offscreen portrait manifest request. Deferred the roster observer until a roster route opens. Both blocked-remote and fixture-backed reload cases then passed, including deduplication and rumor isolation. Static, model and WebKit iPad tests passed. No feed changes.
