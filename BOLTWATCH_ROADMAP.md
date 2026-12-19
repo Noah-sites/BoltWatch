@@ -90,3 +90,7 @@ Main changes are 2d8bfb0, 4d955d5, a1b1a29, 4310767, a543582, 47ffd94, 2a66786 a
 [Shot collection](https://github.com/Noah-sites/BoltWatch/actions/runs/49060425450) published 2,422 timed attempts including 183 goals across 30 of 31 finals. One attempted record lacked valid location or shooter data. Pittsburgh on Dec 12 had no shot coverage. Of 589 player games, 588 received grades. The November 19 Kucherov line shows one goal and zero shots, so it is excluded from grading. Current consistency check gives r = .666 across 18 skaters. Five original locks retained all pregame fields. Only two of six locks have settled, both misses. This is too little prospective evidence for a forecast quality claim.
 
 [Catch-up run](https://github.com/Noah-sites/BoltWatch/actions/runs/49047614159) refreshed the overdue NHL schedule while skipping recent affiliate data. A later NHL publication gap reached 105 minutes. A scheduled static site cannot promise a live clock. Until an authorized live event feed is in place, preserve dated scores and official links. Prioritize returning fan interviews, shareable postgame reports with source dates, and comparison of opt-in repeat usage after privacy and rights review.
+
+## BoltWatch 2.0
+
+See [the redesign record](BOLTWATCH_2_OVERHAUL.md) for the page inventory, release candidates and validation. The data ownership and compatibility rules in AGENTS.md continue to apply.

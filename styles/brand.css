@@ -1,19 +1,100 @@
-/* Shared Prospect Radar brand: compact, vector, no tagline. */
-header .bw-header-brand{display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none}
-header .bw-header-brand img{display:block;width:166px;height:auto;max-width:100%;object-fit:contain}
-header .bw-header-brand:focus-visible{outline:2px solid #5eb2ff;outline-offset:3px;border-radius:4px}
-@media(max-width:480px){header .bw-header-brand img{width:150px}}
-
-/* Display typography only: no inheritance into tables, charts or player cards. */
-:root{--bw-display-font:"Libre Franklin",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header .season,header .site-nav a,header .menu-popover h2,main>.hero>h1,main>.hero>.kicker,main>.hero>.sub,main>.heading h1,main>.heading .eyebrow,main>.heading .sub,main>.heading>.preview{font-family:var(--bw-display-font)}
-main>.hero>h1,main>.heading h1{font-weight:700;letter-spacing:-.015em}
-
-
-/* Shared data freshness footer and home / roster routing */
-.bw-update-footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start;border-top:1px solid var(--line,#23344b);padding:14px 0 24px;margin:12px 0 0;color:var(--muted,#9aacc5)}
-.bw-update-footer .pill,.bw-update-footer .preview,.bw-update-footer .status{display:inline-block;margin:0;padding:5px 9px;border:1px solid var(--line,#23344b);border-radius:999px;background:#13243c;color:var(--muted,#9aacc5);font-size:11px;line-height:1.45;letter-spacing:normal}
-.bw-update-footer [hidden]{display:none!important}
+/* BoltWatch. Shared type, color, layout and interaction primitives. */
+:root {
+  color-scheme: light;
+  --bg: #fafbfc;
+  --panel: #fff;
+  --text: #0b1c33;
+  --muted: #445670;
+  --line: #ccd5df;
+  --tint: #eff3f8;
+  --wash: #e0edff;
+  --navy: #061e44;
+  --blue: #064fae;
+  --accent: #0758cc;
+  --ochre: #884600;
+  --gain: #006444;
+  --loss: #a12832;
+  --corner: 3px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --measure: 1380px;
+  --bw-display-font: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --bw-chart-primary: var(--blue);
+  --bw-chart-secondary: #984800;
+  --bw-chart-positive: var(--gain);
+  --bw-chart-negative: var(--loss);
+  --bw-chart-surface: var(--tint);
+  --bw-chart-radius: 2px;
+  --bw-chart-padding: 16px;
+}
+body { font-family: var(--bw-display-font); -webkit-font-smoothing: antialiased }
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--navy);
+  border: 0;
+  box-shadow: none;
+}
+body > header > div:first-child {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-inline: auto;
+  max-width: var(--measure);
+  padding: 0 var(--gutter);
+}
+header .bw-header-brand { display: flex; flex: none; align-items: center; height: 100% }
+header .bw-header-brand img { width: 189px; height: auto; display: block }
+body > header .season { margin-left: auto; color: #dae8fc; letter-spacing: .015em; font-size: 13px; font-weight: 500 }
+header .season span { padding-left: 18px; margin-left: 16px; border-left: 1px solid #60779c; color: #fff; font-weight: 700 }
+body > header .menu-trigger { color: var(--text); background: #fff }
+body > header .menu-popover { color: var(--text); background: white }
+body > header .site-nav, body > nav.bw-sticky-tabs { background: var(--navy) }
+body main:not(.hub) { max-width: var(--measure); padding-inline: var(--gutter) }
+body main.hub { padding-inline: var(--gutter) }
+body main > :is(.heading,.hero,.ir-intro,.cap-intro) { padding-block: clamp(18px,2vw,28px) 20px }
+body main > :is(.heading,.hero,.ir-intro,.cap-intro) h1 {
+  color: var(--text);
+  font: 700 clamp(32px,4vw,48px)/1.08 var(--serif);
+  letter-spacing: -.04em;
+  margin: 5px 0 7px;
+  text-wrap: balance;
+}
+body main > :is(.heading,.hero,.ir-intro,.cap-intro) :is(.kicker,.eyebrow) {
+  text-transform: none;
+  color: var(--blue);
+  font: 700 13px/1.4 var(--bw-display-font);
+  letter-spacing: 0;
+}
+body main > :is(.heading,.hero,.ir-intro,.cap-intro) :is(.sub,p) {
+  color: var(--muted); font-size: 14px; line-height: 1.55; margin: 3px 0;
+}
+h2, h3 { letter-spacing: -.022em }
+a { text-underline-offset: .17em }
+input, select, button { font-family: inherit; accent-color: var(--blue) }
+body :is(input:not([type=checkbox],[type=radio]),select):not([type=range]) { border-color: #8799b0 }
+input::placeholder { color: #53637a; opacity: 1 }
+:where(button, summary, select) { cursor: pointer; touch-action: manipulation }
+.btn.primary { color: #fff; background: var(--blue); border-color: var(--blue) }
+table, time, output, .season { font-variant-numeric: tabular-nums }
+body .bw-update-footer { border-top: 1px solid var(--line); margin: 24px 0 0; padding: 16px 0; display: flex; flex-wrap: wrap; gap: 8px 20px }
+body .bw-update-footer :is(.pill,.preview,.status) { border: 0; padding: 0; margin: 0; background: transparent; color: var(--muted); font-size: 12px; line-height: 1.6 }
+body .bw-update-footer [hidden] { display: none !important }
+body .bw-independent { padding: 22px var(--gutter); margin: 0 auto; border-top: 1px solid var(--line); max-width: var(--measure); color: var(--muted); font-size: 13px; line-height: 2 }
+.bw-independent a,.bw-start a { color: var(--blue); font-weight: 650 }
+.bw-start { font-size: 13px; margin: 0 0 18px }
+.bw-start a { display: inline-block; padding: 6px 3px }
+.bwpc-dialog .perf-panel { --bw-chart-surface: #13283f }
+@media(max-width: 640px) {
+  body > header > div:first-child { height: 50px }
+  header .bw-header-brand img { width: 158px }
+  body > header .season { display: none }
+  header .settings-menu { margin-left: auto }
+  body main > :is(.heading,.hero,.ir-intro,.cap-intro) h1 { font-size: 32px }
+  body main > :is(.heading,.hero,.ir-intro,.cap-intro) { padding-bottom: 15px }
+}
 #roster{scroll-margin-top:110px}
 #bw-home{display:none}
 html[data-bw-view="home"] #bw-home{display:block}
@@ -24,22 +105,6 @@ html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #bw-home{dis
 html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #roster,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) main:has(#bw-home)>.layout,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) main:has(#bw-home)>.footer,html:not([data-bw-view]):not(:has(#roster:target,#stat-key:target)) #settings-menu{display:none!important}
 }
 #bw-home{padding-top:18px}
-/* Metallic Sports Network: approved brand-bar treatment; navigation remains navy. */
-body>header{
-  background:linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 49%,rgba(0,0,0,.12) 50%,rgba(0,0,0,0) 100%),linear-gradient(90deg,#102239 0%,#215b92 100%);
-  border-bottom-color:#3976af;
-  box-shadow:0 2px 12px #0003;
-}
-body>header .season{color:#c7def8}
-body>header .site-nav,body>nav.bw-sticky-tabs{background:#091529}
-
-/* Navigation groups keep every destination one tap away. */
-.site-nav a:is([href="compare.html"],[href="teams.html"],[href="scouting.html"]){border-left:1px solid #36526d;margin-left:5px;padding-left:17px}
-.site-nav a:focus-visible{outline:2px solid #83c6ff;outline-offset:-3px}
-
-/* Shared statistical graphics tokens. Keep chart-specific geometry in its own stylesheet. */
-:root{--bw-chart-primary:#70b9ff;--bw-chart-secondary:#efb45d;--bw-chart-positive:#91ddbd;--bw-chart-negative:#ffb7aa;--bw-chart-surface:#13283f;--bw-chart-radius:9px;--bw-chart-padding:14px}
-
 /* Two-level navigation: preserve the original sticky container and brand treatment. */
 body>nav.bw-sticky-tabs.bw-grouped,header nav.site-nav.bw-grouped{display:flex;flex-direction:column;gap:0;padding:0;overflow:visible;align-items:stretch;min-width:0}
 .site-nav.bw-grouped .bw-nav-primary,.site-nav.bw-grouped .bw-nav-secondary{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;align-items:stretch;padding:0 max(12px,calc((100% - 1380px)/2));min-width:0}
@@ -61,12 +126,11 @@ body>nav.bw-sticky-tabs.bw-grouped a:hover,header nav.site-nav.bw-grouped a:hove
 #detail .bw-grades p{color:#153553}
 #detail .bw-grades a{color:#074e95;text-decoration:underline}
 #detail .bw-grades :focus-visible{outline-color:#074e95}
-.bw-independent,.bw-start{max-width:1200px;margin:0 auto;padding:18px 14px;color:#b9c9dc;font-size:13px;text-align:center;line-height:1.9}
-.bw-independent a,.bw-start a{color:#94cfff;font-weight:650}
-.bw-start{padding:2px 0 12px;text-align:left}
-.bw-start a{display:inline-block;padding:5px 4px}
 .bw-skip{position:fixed;left:8px;top:6px;z-index:9999;padding:12px;background:#fff;color:#07101f;transform:translateY(-150%)}
 .bw-skip:focus{transform:none}
-a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #8ed1ff;outline-offset:2px}
-.bw-share{display:block;cursor:pointer;background:#14365a;color:#f4f9ff;padding:10px 14px;min-height:44px;border-radius:8px;font:600 14px var(--bw-display-font);border:1px solid #6596c9;margin:14px}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #095fc4;outline-offset:2px;box-shadow:0 0 0 2px white}
+.bw-share{display:block;cursor:pointer;background:#14365a;color:#f4f9ff;padding:10px 14px;min-height:44px;border-radius:var(--corner);font:600 14px var(--bw-display-font);border:1px solid #6596c9;margin:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition-duration:0s!important;animation-duration:.001ms!important;animation-iteration-count:1!important}}
+/* The league supplies reverse crests with transparent backgrounds. */
+main img[src*="/logos/nhl/svg/"][src*="_dark.svg"] { background-color: var(--navy); border-radius: 2px }
+.bwt-panel { --text: #f3f8ff; --muted: #c1d1e5; --bw-chart-surface: #18334f; --bw-chart-positive: #91ddbd; --bw-chart-negative: #ffb7aa; --tint: #0c1c2e; color-scheme: dark }

@@ -18,7 +18,7 @@
  function chart(a,b){
    const max=Math.max(1,...a,...b),min=Math.min(0,...a,...b),n=Math.max(a.length,b.length);
    const path=(v,color)=>'<polyline stroke="'+color+'" fill="none" stroke-width="3" points="'+[0,...v].map((x,i)=>(40+560*i/n)+','+(174-152*(x-min)/(max-min))).join(' ')+'"/>';
-   return '<svg viewBox="0 0 620 210" role="img" aria-label="Cumulative totals through each game. End values are in the table."><g fill="#c5d9f3" font-size="14"><text y="25">'+max+'</text><text y="174">'+min+'</text><text x="40" y="201">Start</text><text x="525" y="201">Game '+n+'</text></g><path d="M40 18V175H600" fill="none" stroke="#6583a5"/>'+path(b,'#eeab61')+path(a,'#52b5ff')+'</svg>';
+   return '<svg viewBox="0 0 620 210" role="img" aria-label="Cumulative totals through each game. End values are in the table."><g fill="#445670" font-size="14"><text y="25">'+max+'</text><text y="174">'+min+'</text><text x="40" y="201">Start</text><text x="525" y="201">Game '+n+'</text></g><path d="M40 18V175H600" fill="none" stroke="#6583a5"/>'+path(b,'#984800')+path(a,'#064fae')+'</svg>';
  }
  async function seasons(t){
    const [d,n]=await Promise.all([archive(),nhl()]);

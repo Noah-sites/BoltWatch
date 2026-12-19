@@ -106,3 +106,16 @@ html[data-bw-view="home"] #bw-home{padding-top:16px}
 /* Dedicated forecast beside the schedule. */
 #bw-home .bw-h-forecast-panel .pred-mini{margin:0;border-radius:0 0 8px 8px;background:transparent;padding:12px 10px;line-height:1.6}
 #bw-home .bw-h-forecast-panel .pred-mini strong{display:block;font-size:25px;line-height:1.15;margin:5px 0}
+
+:root{--bw-brand-height:58px}
+@media(max-width:640px){:root{--bw-brand-height:50px}}
+#bw-home-team .bw-h-teamhead{background:var(--navy);color:white;padding:14px var(--gutter)}
+#bw-home-team .bw-h-teamhead p,#bw-home-team .bw-h-teamhead strong{color:white}
+#bw-home-team{padding:0;max-width:none;background:var(--navy)}
+#bw-home-team .bw-h-teamhead{max-width:var(--measure);margin:auto}
+#bw-home{--bg:#fff;--panel:#fff;--text:#0b1c33;--muted:#445670}
+#bw-home :is(.bw-h-panel,.bw-h-story){border-radius:2px;box-shadow:none}
+#bw-home :is(.bw-h-matchart,.bw-h-newsart,.bw-h-next,.bw-h-highlight,.bw-h-rank,.bw-h-table thead){--text:white;--muted:#dbeaff;color:white;background:var(--navy)}
+#bw-home .bw-h-editorial-item:hover{background:var(--tint)}
+#bw-home .bw-h-injlist>div{color:white}
+#bw-home .bw-h-game,#bw-home .bw-h-table :is(td,th),#bw-home .bw-h-aff{border-bottom-color:var(--line)}
