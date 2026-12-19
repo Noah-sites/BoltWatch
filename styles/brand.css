@@ -177,3 +177,34 @@ main img[src*="/logos/nhl/svg/"][src*="_dark.svg"] { background-color: var(--nav
  body>header .settings-menu{margin-left:auto}
 }
 @media(max-width:380px){header .bw-header-brand img{width:138px}}
+
+/* Numeric tables and short comparative summaries. */
+:where(.scroll,.pred-scroll,.sm-scroll,.cap-scroll,.draft-board-scroll,.ir-scroll){scrollbar-width:thin;scrollbar-color:#8698af var(--tint);isolation:isolate}
+main :is(.standings,.schedule,.sm-table,.pred-table,.cap-table,.draft-board,.ir-table) thead th,
+.hub .scroll thead th,.hub .scroll thead th:first-child{
+ background:var(--tint);color:#293f59;font-size:12px;letter-spacing:.01em;text-transform:none;font-weight:700;
+ border-block:1px solid var(--line);vertical-align:middle
+}
+main :is(.standings,.schedule,.sm-table,.pred-table,.cap-table,.draft-board) tbody tr:is(:hover,:focus-within) td,
+.hub .scroll tbody tr:is(:hover,:focus-within)>*{background:var(--wash)}
+main :is(.standings,.schedule,.sm-table,.pred-table) tr>:first-child:not([colspan]){
+ position:sticky;left:0;z-index:1;background-color:var(--panel);box-shadow:1px 0 var(--line)
+}
+main :is(.standings,.schedule,.sm-table,.pred-table) thead tr>th:first-child{background:var(--tint);z-index:3}
+body main :is(.ir-counts,.cap-grid,.sm-kpis,.pred-stat){
+ gap:0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line);
+ font-variant-numeric:tabular-nums;align-items:stretch;background:white
+}
+body main :is(.ir-counts,.cap-grid,.sm-kpis,.pred-stat)>div{
+ background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:12px 16px
+}
+body main :is(.ir-counts,.cap-grid,.sm-kpis,.pred-stat)>div:first-child{border-left:0}
+body main :is(.ir-counts,.cap-grid,.sm-kpis,.pred-stat) small{font-size:12px;color:var(--muted);line-height:1.4}
+body main :is(.ir-counts,.cap-grid,.sm-kpis,.pred-stat) strong{font-weight:700;letter-spacing:-.035em}
+body main :is(.sm-panel,.pred-panel,.cap-panel,.ir-panel,.team-card,.franchise-panel){border-radius:0}
+@media(max-width:700px){
+ body main :is(.ir-counts,.cap-grid,.sm-kpis,.pred-stat)>div{border-width:0 0 1px 0;border-bottom:1px solid var(--line);padding:9px 8px}
+ body main :is(.ir-counts,.cap-grid,.sm-kpis)>div:nth-child(even){border-left:1px solid var(--line)}
+ main :is(.standings,.schedule,.sm-table,.pred-table) tr>:first-child:not([colspan]){max-width:132px;white-space:normal;overflow-wrap:anywhere}
+ main :is(.standings,.schedule,.sm-table,.pred-table) :is(th,td){padding:10px 8px}
+}

@@ -3,3 +3,25 @@ main{max-width:1380px;margin:auto;padding:0 20px 32px}.site-nav{scrollbar-width:
 .cap-sort-button{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;min-height:22px;touch-action:manipulation}.cap-sort-button:hover,.cap-sort-button:focus-visible{color:var(--text)}.cap-sort-button:focus-visible{outline:2px solid #66b6ff;outline-offset:4px;border-radius:2px}.cap-sort-arrow{display:inline-block;position:relative;flex:0 0 9px;width:9px;height:14px;color:var(--muted)}.cap-sort-arrow::before,.cap-sort-arrow::after{content:"";position:absolute;left:1px;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent}.cap-sort-arrow::before{top:2px;border-bottom:4px solid currentColor}.cap-sort-arrow::after{bottom:2px;border-top:4px solid currentColor}.cap-table th[aria-sort="ascending"] .cap-sort-arrow::after,.cap-table th[aria-sort="descending"] .cap-sort-arrow::before{display:none}.cap-table th[aria-sort="ascending"] .cap-sort-arrow::before{top:5px}.cap-table th[aria-sort="descending"] .cap-sort-arrow::after{bottom:5px}.cap-table th[aria-sort] .cap-sort-arrow,.cap-table th[aria-sort] .cap-sort-button{color:var(--blue)}.cap-table th:first-child .cap-sort-button,.cap-table th:nth-child(2) .cap-sort-button{justify-content:flex-start}.cap-table th:first-child{z-index:2}
 
 .cap-value-table{min-width:680px}.cap-value-table td:last-child{text-align:left;white-space:normal;min-width:110px}.cap-value-table summary{cursor:pointer;color:var(--blue)}.cap-peer-list{font-size:11px;line-height:1.5;max-width:220px;min-width:110px;margin:7px 0;overflow-wrap:anywhere}.cap-value-table th:first-child,.cap-value-table td:first-child{min-width:125px}
+
+.cap-grid .cap-card strong{font-size:clamp(21px,2.5vw,32px)}
+.cap-panel{border-inline:0}
+.cap-panel h2{font-size:18px;letter-spacing:-.02em}
+.cap-scroll{overflow:auto;max-height:70vh;scroll-padding:44px 0 0 175px}
+.cap-scroll .cap-table{border-spacing:0;border-collapse:separate;min-width:1040px}
+.cap-scroll .cap-value-table{min-width:680px}
+.cap-scroll .cap-table thead th{position:sticky;top:0;z-index:2}
+.cap-scroll .cap-table thead th:first-child{z-index:3}
+.cap-scroll .cap-table :is(th,td):first-child{box-shadow:1px 0 var(--line)}
+.cap-scroll .cap-table td{padding-block:10px;font-size:13px}
+.cap-scroll .cap-table thead :is(th[aria-sort=ascending],th[aria-sort=descending]){background:var(--wash)}
+.cap-controls :is(select,input){min-height:38px}
+.cap-panel .yearrow{font-size:13px;font-variant-numeric:tabular-nums}
+.cap-meter .track,.future .track,.future .track i{border-radius:0}
+@media(max-width:640px){
+ .cap-scroll .cap-table :is(th,td):first-child{white-space:normal;min-width:120px;max-width:138px}
+ .cap-scroll .cap-table td,.cap-scroll .cap-table th{padding-inline:8px}
+ .cap-controls{display:grid;grid-template-columns:auto 1fr}
+ .cap-controls input{grid-column:1/-1}
+ .cap-controls select{width:100%}
+}

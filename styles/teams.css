@@ -30,3 +30,18 @@ header .season{font-size:10px}
 .scout-open,#scout-close{font:inherit;font-size:11px;color:var(--blue);background:var(--wash);border:1px solid var(--line);border-radius:var(--corner);padding:6px 9px;cursor:pointer}.scout-open{display:block;margin-top:5px}.scout-report{scroll-margin-top:105px}.scout-report[hidden]{display:none}#scout-content{padding:0 14px 14px}.scout-report .panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.scout-compare{width:100%;table-layout:fixed}.scout-compare th,.scout-compare td{white-space:normal;text-align:center;overflow-wrap:anywhere}.scout-compare th:first-child{text-align:left}.scout-report a{color:var(--blue)}.scout-report p{line-height:1.6;font-size:12px;color:var(--muted)}
 
 .franchise-panel{scroll-margin-top:105px}.franchise-panel>summary{padding:14px;font-weight:700;cursor:pointer;color:var(--text)}#franchise-content{padding:0 14px 14px}#franchise-content p{font-size:12px;color:var(--muted);line-height:1.6}#franchise-content select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--corner);padding:7px;font:inherit}#franchise-content .scroll{margin:10px 0;max-height:420px;overflow:auto}#franchise-content table{min-width:460px}#franchise-content h3{font-size:15px;margin:16px 0 6px}.franchise-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.franchise-controls label{font-size:12px;color:var(--muted)}.franchise-controls button{font:inherit;background:var(--wash);color:var(--text);border:1px solid var(--line);border-radius:var(--corner);padding:7px;cursor:pointer}
+
+main .standings,main .schedule{border-collapse:separate;border-spacing:0}
+main .scroll:has(.schedule){max-height:69vh;overflow:auto;scroll-padding-top:44px}
+main .schedule thead th{position:sticky;top:0;z-index:2}
+main .team-card{border:0;border-top:3px solid var(--blue);border-bottom:1px solid var(--line);padding-inline:13px}
+main .team-metrics strong{font-size:clamp(21px,2vw,27px)}
+main .team-metrics .record{padding-top:0}
+main .team-code,main .team-tag{padding-inline:0;background:none}
+@media(max-width:540px){
+ main .cards{gap:12px}
+ main .team-card{padding:11px 0}
+ main .team-metrics{margin:8px 0}
+ main .team-metrics small{font-size:12px}
+ main .filter-row :is(select,button){min-height:38px}
+}

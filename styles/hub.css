@@ -18,3 +18,14 @@
 #units{padding:14px 0;margin:0 0 12px;border-block:1px solid #34465f;}
 #units th:first-child{min-width:155px;max-width:270px}
 #units summary{font-size:17px;color:var(--blue)}
+
+main.hub{max-width:1140px}
+.hub .scroll :is(th,td){padding-block:9px}
+.hub .scroll thead th:first-child{z-index:2}
+.hub .scroll table{border-spacing:0;border-collapse:separate}
+.hub .lead{font-family:var(--serif);line-height:1.15;letter-spacing:-.035em}
+.hub h2{border-top:2px solid var(--text);padding-top:14px;letter-spacing:-.025em}
+.hub .season-chart{max-width:820px;margin:18px 0 24px}
+.season-key{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-size:14px;font-weight:650}
+.season-key span::before{content:"";display:inline-block;width:26px;border-top:3px solid var(--blue);vertical-align:middle;margin-right:8px}
+.season-key span+span::before{border-top:3px dashed var(--bw-chart-secondary)}

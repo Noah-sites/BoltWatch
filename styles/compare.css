@@ -34,3 +34,5 @@
 .cmp-source a{margin-right:9px}
 @media(max-width:760px){.cmp-grid{grid-template-columns:1fr}.cmp-player{padding:10px 10px 0}.cmp-panel{padding:12px}.cmp-portrait{height:104px}}
 @media(max-width:480px){.cmp-picks{gap:8px}.cmp-identity{grid-template-columns:1fr;gap:0}.cmp-portrait{height:92px}.cmp-info{text-align:center;padding:6px 0 12px}.cmp-info h2{font-size:15px}.cmp-player select{font-size:12px;padding:8px}.cmp-table th,.cmp-table td{padding:9px 4px;font-size:12px}.cmp-table td strong{font-size:14px}.cmp-controls{gap:6px}.cmp-modes button,.cmp-swap{padding:7px 9px}}
+#cmp-radar .cmp-legend span+span::before{background:transparent;border-top:2px dashed var(--accent);height:3px;width:18px;border-radius:0}
+#cmp-radar [data-cmp-series="1"]{stroke-dasharray:6 3}

@@ -15,10 +15,14 @@
    if(items.some(([k])=>String(k)===String(start)))s.value=start;
    return s;
  }
- function chart(a,b){
+ function chart(a,b,label,season){
    const max=Math.max(1,...a,...b),min=Math.min(0,...a,...b),n=Math.max(a.length,b.length);
-   const path=(v,color)=>'<polyline stroke="'+color+'" fill="none" stroke-width="3" points="'+[0,...v].map((x,i)=>(40+560*i/n)+','+(174-152*(x-min)/(max-min))).join(' ')+'"/>';
-   return '<svg viewBox="0 0 620 210" role="img" aria-label="Cumulative totals through each game. End values are in the table."><g fill="#445670" font-size="14"><text y="25">'+max+'</text><text y="174">'+min+'</text><text x="40" y="201">Start</text><text x="525" y="201">Game '+n+'</text></g><path d="M40 18V175H600" fill="none" stroke="#6583a5"/>'+path(b,'#984800')+path(a,'#064fae')+'</svg>';
+   const path=(v,color,dash='')=>'<polyline '+dash+' stroke="'+color+'" fill="none" stroke-width="3" points="'+[0,...v].map((x,i)=>(40+560*i/n)+','+(174-152*(x-min)/(max-min))).join(' ')+'"/>';
+   const grid=[.25,.5,.75].map(part=>{
+     const y=174-152*part;
+     return '<path d="M40 '+y+'H600" stroke="#d4dfec"/>';
+   }).join('');
+   return '<div class="season-key"><span>2026–27</span><span>'+season+'</span></div><svg class="season-chart" viewBox="0 0 620 210" role="img" aria-label="'+label+' through '+n+' games. Solid line for 2026–27, dashed for '+season+'. End values are in the table.">'+grid+'<g fill="#445670" font-size="14"><text y="25">'+max+'</text><text y="174">'+min+'</text><text x="40" y="201">Start</text><text x="525" y="201">Game '+n+'</text></g><path d="M40 18V175H600" fill="none" stroke="#6583a5"/>'+path(b,'#984800','stroke-dasharray="7 4"')+path(a,'#064fae')+'</svg>';
  }
  async function seasons(t){
    const [d,n]=await Promise.all([archive(),nhl()]);
@@ -40,7 +44,7 @@
        const sample=list.slice(0,count),gf=cumulative(sample,'goals').at(-1),ga=gf-cumulative(sample,'margin').at(-1);
        return [name,count,cumulative(sample,'wins').at(-1),gf,ga,num(gf/(gf+ga)*100,1)+'%'];
      };
-     render('<h2>Through '+count+' games</h2><p>Blue · 2026–27 &nbsp; Gold · '+year(y)+'</p>'+chart(line(current),line(prior))+table(['Season','GP','Wins','GF','GA','Goal share'],[row('2026–27',current),row(year(y),prior)])+'<p>Goal share puts scoring in the context of both teams in these games. No league-wide era adjustment. Final scores include shootout decisions. NHL schedule checked '+stamp(n.schedule.checked)+'.</p><a href="teams.html#franchise-history">Archived rosters and season results</a>');
+     render('<h2>'+e(metric.selectedOptions[0].textContent)+' through '+count+' games</h2>'+chart(line(current),line(prior),e(metric.selectedOptions[0].textContent),year(y))+table(['Season','GP','Wins','GF','GA','Goal share'],[row('2026–27',current),row(year(y),prior)])+'<p>Goal share puts scoring in the context of both teams in these games. No league-wide era adjustment. Final scores include shootout decisions. NHL schedule checked '+stamp(n.schedule.checked)+'.</p><a href="teams.html#franchise-history">Archived rosters and season results</a>');
    }
    filters.onchange=draw;await draw();return true;
  }

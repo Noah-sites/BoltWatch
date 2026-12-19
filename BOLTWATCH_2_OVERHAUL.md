@@ -37,3 +37,9 @@ Verified rc.2 at [c40c227](https://github.com/Noah-sites/BoltWatch/commit/c40c22
 ## 2.0 rc.3 · Navigation
 
 Removed the permanent second row and grouped 18 destinations under six headings. Added keyboard opening, Escape and focus return, current-link status, direct shortcuts and a phone menu. Existing static links remain, with additional no-script destinations in the footer. Distinguished roster settings from the site menu. Corrected the initial active link during parsing. Inspected 20 layouts, tested Home to Roster, routes, menu and loaded portraits at 1024, 768, 390 and 360. Static checks, loader and model tests and WebKit iPad passed.
+
+Verified rc.3 at [43b42d9](https://github.com/Noah-sites/BoltWatch/commit/43b42d9ed34172ca2b64b13a655c6220dfc80abb).
+
+## 2.0 rc.4 · Stats, charts and game reports
+
+Denser roster columns, sticky sort rows and first columns, keyboard-scrollable table regions, compact contract metrics, labeled shot keys and distinguishable season lines. Injury rows stack below 780px. The lineup banner now names the Dec 17 Calgary warmups already cited below it, correcting a leftover Pittsburgh heading. PP2 and PK remain dated Dec 15 projections. No change to math, sorting or source records. Checked 20 renders and 4 phone refinements. WebKit regression, models and static checks passed, with zero findings in 40 contrast states. The next wave addresses slow or unavailable remote portraits.
