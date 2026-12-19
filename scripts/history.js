@@ -55,9 +55,9 @@
    function draw(){
      const all=ranks(a.alumni,n.players.data,key.value);
      const rows=all.filter((x,i)=>i<10||x.before&&x.before>x.now&&x.now<=50);
-     render('<h2>Recorded leaders</h2><p>'+a.seasons.length+' of '+a.expected+' historical seasons plus this year. '+(a.seasons.length<a.expected?'Partial rankings only. Missing '+Array.from({length:34},(_,i)=>1992+i).filter(y=>y!==2004&&!a.seasons.some(s=>s.year===y)).map(year).join(', ')+'. ':'')+'<a href="https://records.nhl.com/tbl">Official franchise records</a></p><p>Top ten and climbers into or within the top 50. Movement since the end of 2025–26, with ties sharing rank. NHL totals updated '+stamp(n.players.updated)+'.</p>'+
+     render('<p><a href="#milestones">Jump to Milestone Tracker ↓</a></p><h2>Recorded leaders</h2><p>'+a.seasons.length+' of '+a.expected+' historical seasons plus this year. '+(a.seasons.length<a.expected?'Partial rankings only. Missing '+Array.from({length:34},(_,i)=>1992+i).filter(y=>y!==2004&&!a.seasons.some(s=>s.year===y)).map(year).join(', ')+'. ':'')+'<a href="https://records.nhl.com/tbl">Official franchise records</a></p><p>Top ten and climbers into or within the top 50. Movement since the end of 2025–26, with ties sharing rank. NHL totals updated '+stamp(n.players.updated)+'.</p>'+
        table(['Player','Now','Previous','Total'],rows.map(r=>[r.name,r.now,r.before,r.total]))+
-       '<h2>Within ten of a milestone</h2><p>Regular season only. Pace dates assume every remaining scheduled game and the current Tampa rate, after at least ten appearances. Career totals have their own dates. No estimate beyond the published schedule. Goalie dates assume a start every game.</p>'+
+       '<h2 id="milestones">Milestone Tracker</h2><p>Players within ten of a regular-season milestone. Pace dates assume every remaining scheduled game and the current Tampa rate, after at least ten appearances. Career totals have their own dates. No estimate beyond the published schedule. Goalie dates assume a start every game.</p>'+
        table(['Player','Scope','Now','Target','To go','Pace date','As of'],milestones(n,c)));
    }
    filters.onchange=draw;draw();return true;
@@ -99,7 +99,7 @@
      const html=table(['Prospect','Age','Pos','Tier','Editorial stage'],pair.map(p=>{
        const info=r.players.find(x=>x.name===p.name);return [p.name,info?.age,info?.pos,p.tier,p.stage];
      }));
-     render('<h2>Development paths</h2>'+html+'<p>Editorial readiness is uncertain. League difficulty and roles vary. Year-over-year changes require 15 games in each same-league stint and one prior stint. No cross-league equivalency is assumed. Ages use the saved roster.</p>'+pair.map(x=>trend(x,c)).join('')+'<a href="scouting.html">Scouting board and sources</a>');
+     render('<h2>The Pipeline</h2><p>Compare two prospects at the same stage or follow a player from league to league. <a href="scouting.html">BoltWatch 20</a> · <a href="history.html?view=depth">Depth by position</a></p>'+html+'<p>Readiness is a projection. Roles and competition vary by league. Year-over-year changes require 15 games in each same-league stint and one prior stint. No cross-league equivalency is assumed. Ages use the saved roster.</p>'+pair.map(x=>trend(x,c)).join('')+'<a href="scouting.html">Scouting board and sources</a>');
      BWShare($('output'),'Prospects',pair.map(x=>x.name).join(' / '),pair.flatMap(x=>['#'+x.rank+' · '+x.name+' · Tier '+x.tier,x.stage]),'Editorial scouting board · 2026–27 · stages are projections');
      const u=new URL(location.href);u.searchParams.set('a',a.value);u.searchParams.set('b',b.value);history.replaceState(null,'',u);
    }
@@ -113,7 +113,13 @@
      return [pos,nhl.length,group.length-nhl.length,nhl.filter(x=>x.age>=32).length,nhl.filter(x=>x.expiry===2027).length,nhl.filter(x=>x.expiry>=2028).length];
    });
    const board=r.players.map(x=>({...x,deal:contracts.find(p=>p.name===x.name),rank:RANKINGS.find(p=>p.name===x.name)})).filter(x=>x.rank||x.affiliate||x.deal||x.draft);
-   render('<h2>Where depth could thin</h2><p>'+e(cap.date)+' F denotes an unspecified forward. Expiring contracts show exposure before renewals, not expected departures.</p>'+table(['Position','NHL group','Other signed','Age 32+','Expiring','Signed next'],rows)+
+   const max=Math.max(1,...rows.map(([,a,b])=>a+b));
+   const chart=rows.map(([pos,nhl,other])=>'<div class="depth-row"><b>'+e(pos)+'</b>'+
+     '<span class="depth-bar" aria-hidden="true"><i style="width:'+100*nhl/max+'%"></i><i style="width:'+100*other/max+'%"></i></span>'+
+     '<span>'+nhl+' NHL · '+other+' other</span></div>').join('');
+   render('<h2>Depth by position</h2><p>'+e(cap.date)+' <a href="cap.html">The Cap Outlook</a> · <a href="history.html?view=pipeline">The Pipeline</a></p>'+
+     '<div class="depth-figure"><div class="depth-key"><span>NHL / IR</span><span>Other signed players</span></div>'+chart+'</div>'+
+     '<p>F denotes an unspecified forward. The last three columns cover the NHL group. Expiring deals can be renewed.</p>'+table(['Position','NHL group','Other signed','Age 32+','Expiring','Signed next'],rows)+
      '<h2>Development and coverage</h2><p>A signed row indicates a listed Tampa contract. A draft record alone cannot establish current rights. Affiliate coverage by itself does not indicate ownership.</p>'+
      table(['Player','Pos','Age','Contract or coverage','Expires','Scouting stage'],board.sort((a,b)=>a.pos.localeCompare(b.pos)).map(x=>[x.name,x.pos,x.age,x.deal?'Signed · '+(x.deal.active?'NHL group':'Other'):x.affiliate?'Affiliate coverage':x.draft?'Drafted · rights unverified':'Rights unverified',x.deal?.expiry,x.rank?.stage])));
    return true;

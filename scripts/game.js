@@ -81,10 +81,11 @@
    const box=lines(g,logs,players),skaters=box.filter(x=>x.pos!=='G').sort((x,y)=>y.points-x.points||y.shots-x.shots),goalies=box.filter(x=>x.pos==='G');
    const html=shotReport(attempts(g,shots),shots,g);
    if(!box.length)return html+'<p>Player game logs unavailable.</p>';
-   return html+'<h2>Lightning game log</h2><p>Official logs matched for '+box.length+' players. Coverage may be partial.</p>'+
+   const grades=window.BWGrades?.report(box)||'';
+   return (grades?'<p><a href="#postgame-grades">Jump to Postgame Grades ↓</a></p>':'')+html+'<h2>Lightning game log</h2><p>Official logs matched for '+box.length+' players. Coverage may be partial.</p>'+
     table(['Skater','TOI','G','A','Shots','PIM'],skaters.map(x=>[x.name,x.toi,x.goals,x.assists,x.shots,x.pim]))+
     table(['Goalie','TOI','Shots faced','GA','SV%'],goalies.map(x=>[x.name,x.toi,x.shotsAgainst,x.goalsAgainst,pct(x.savePctg)]))+
-    (window.BWGrades?.report(box)||'');
+    grades;
  }
  async function refresh(){
    const token=++seq;

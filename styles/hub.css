@@ -29,3 +29,14 @@ main.hub{max-width:1140px}
 .season-key{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-size:14px;font-weight:650}
 .season-key span::before{content:"";display:inline-block;width:26px;border-top:3px solid var(--blue);vertical-align:middle;margin-right:8px}
 .season-key span+span::before{border-top:3px dashed var(--bw-chart-secondary)}
+.hub :is(#milestones,#postgame-grades){scroll-margin-top:108px}
+.depth-figure{max-width:880px;margin-block:24px}
+.depth-row,.depth-key{display:flex;align-items:center;gap:16px}
+.depth-key{flex-wrap:wrap;margin-bottom:12px}
+.depth-key span{font-size:14px;font-weight:650}
+.depth-row{display:grid;grid-template-columns:30px minmax(0,1fr) 140px;font-size:14px;padding:6px 0;font-variant-numeric:tabular-nums}
+.depth-bar{display:flex;align-items:stretch;height:15px;background:var(--tint)}
+.depth-key span::before{content:"";display:inline-block;width:16px;height:12px;margin-right:6px}
+.depth-key span::before,.depth-bar i{background:var(--blue)}
+.depth-key span+span::before,.depth-bar i+i{background:repeating-linear-gradient(-45deg,#864515 0 3px,#bb753f 3px 5px)}
+@media(max-width:600px){.depth-row{grid-template-columns:24px minmax(0,1fr) 105px;gap:8px;font-size:12px}.depth-key span{font-size:12px}}

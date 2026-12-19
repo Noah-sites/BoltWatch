@@ -49,3 +49,9 @@ Verified rc.4 at [1a4b441](https://github.com/Noah-sites/BoltWatch/commit/1a4b44
 ## 2.0 rc.5 · Player profiles and scouting reports
 
 Reworked the player header, tabs, career and trend links. Prefer the stored NHL portraits and keep credited fallbacks. The phone scouting report opens beneath the selected row and returns to the rankings. Tested selection, starring and search at 390 and 1024 and inspected 16 layouts. One shared close-button color failed in 16 states. A dark button surface brought the repeat 40-state scan to zero findings. All static, model and iPad WebKit tests passed.
+
+Verified rc.5 at [982a2bc](https://github.com/Noah-sites/BoltWatch/commit/982a2bcf17f79323483f2460030fe01e6feb4387).
+
+## 2.0 rc.6 · Reporting and recurring features
+
+The Weekly Bolt uses seven Eastern calendar days of completed NHL results and sourced news, excluding rumors. Added links to reports and Postgame Grades, the 16 published prospects in this edition of BoltWatch 20, The Pipeline, The Cap Outlook and Milestone Tracker. Added a chart of signed depth by position. No new scoring rules, contracts, predictions or reporting. Inspected 27 renders. Restored the standouts description after a regression test caught its absence. The repeat suite passed, including 40 contrast states. New tests/editorial.mjs exercises Eastern midnight, unsafe and duplicate links, rumor separation, final scores, scouting and depth counts.

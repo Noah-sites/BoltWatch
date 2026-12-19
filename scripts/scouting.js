@@ -17,6 +17,7 @@ function currentNhlPhoto(id){return ['assets/player-headshots/nhl-20262027-'+Num
 function affiliatePortrait(p){for(const [code,lg] of [['SYR','ahl'],['ORL','echl']]){const id=p.affiliateIds?.[code];if(Number.isInteger(id)&&id>0){return ['https://assets.leaguestat.com/'+lg+'/240x240/'+id+'.jpg',lg==='ahl'?'https://theahl.com/stats/player/'+id:'https://echl.com/stats/players',lg.toUpperCase()+' · league roster portrait','portrait','https://assets.leaguestat.com/'+lg+'/60x60/'+id+'.jpg']}}return null}
 function photoFor(p){const mapped=PLAYER_PHOTOS[p.name];if(mapped&&/^https:\/\/assets\.nhle\.com\/mugs\/nhl\/20262027\/TBL\/\d+\.png$/.test(mapped[0]))return currentNhlPhoto(mapped[0].match(/(\d+)\.png$/)[1]);if(mapped)return ['portrait','nhl'].includes(mapped[3])?mapped:null;return Number(p.id)>=8000000?currentNhlPhoto(p.id):affiliatePortrait(p)}
 function portrait(p){const photo=photoFor(p);return '<div class="portrait '+(photo?esc(photo[3]):'')+'"><span class="initials">'+esc(initials(p))+'</span>'+(photo?'<img alt="'+esc(p.name)+'" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(photo[0])+'" data-fallback="'+esc(photo[4]||'')+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\'}else{this.hidden=true}">':'')+'</div>'}
+$('edition-count').textContent=RANKINGS.length;
 const narrow=matchMedia('(max-width:760px)');
 let inspecting=false;
 function positionReport(){

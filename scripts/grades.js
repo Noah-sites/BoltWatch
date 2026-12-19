@@ -46,7 +46,7 @@ window.BWGrades=(()=>{
    const rows=box.map(x=>[x,grade(x)]).filter(r=>r[1]).sort((a,b)=>b[1].score-a[1].score);
    if(!rows.length)return '';
    const {esc,table}=BWHub;
-   return '<h2>Lightning standouts</h2><p class="accent">'+rows.slice(0,3).map(([x,g])=>esc(x.name)+' '+g.letter).join(' · ')+'</p><p>Highest experimental marks among graded players. Ties share a score. <a href="predictions.html#boltscore">How to read grades</a></p>'+table(['Report card','Grade','Box score factors'],rows.map(([x,g])=>[x.name,g.letter,g.reason]));
+   return '<h2 id="postgame-grades">Postgame Grades</h2><p class="accent">'+rows.slice(0,3).map(([x,g])=>esc(x.name)+' '+g.letter).join(' · ')+'</p><p>Lightning standouts are ranked by experimental BoltScore grades. Ties share a score. <a href="predictions.html#boltscore">How to read grades</a></p>'+table(['Report card','Grade','Box score factors'],rows.map(([x,g])=>[x.name,g.letter,g.reason]));
  }
  async function mount(root,p,id){
    const [doc,logs]=await Promise.all([bwCardLeagueLoad(),BoltWatchData.load('game-logs.json',d=>d?.season===20262027&&d.players)]);
