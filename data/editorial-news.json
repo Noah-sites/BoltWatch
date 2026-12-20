@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-18T13:11:58Z",
+  "updated": "2026-12-20T17:11:55Z",
   "stories": [
     {
       "kind": "reported",
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "source": "NHL.com",
-      "title": "Kucherov returns; Vasilevskiy remains day to day",
-      "summary": "Kucherov played against Calgary after missing seven games. Vasilevskiy missed the game; Jon Cooper indicated a possible December 19 return, not confirmed.",
-      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-17-2026"
+      "title": "Gourde week to week; Vasilevskiy remains day to day",
+      "summary": "Gourde has a lower-body injury. Cooper indicated Vasilevskiy could return against St. Louis on December 22, but availability remains uncertain. Hagel also missed the Toronto game.",
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-19-2026"
     },
     {
       "kind": "reported",
