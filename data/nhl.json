@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-20T02:07:31+00:00",
+    "attempted": "2026-12-20T02:44:05+00:00",
     "check_status": "ok",
-    "checked": "2026-12-20T02:07:31+00:00",
+    "checked": "2026-12-20T02:44:05+00:00",
     "data": [
       {
         "a": 4,
@@ -287,9 +287,9 @@
     "updated": "2026-12-18T03:50:10+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-20T02:07:31+00:00",
+    "attempted": "2026-12-20T02:44:06+00:00",
     "check_status": "ok",
-    "checked": "2026-12-20T02:07:31+00:00",
+    "checked": "2026-12-20T02:44:06+00:00",
     "data": [
       {
         "against": 5,
@@ -672,9 +672,9 @@
         "id": 2026020570,
         "opponent": "Toronto Maple Leafs",
         "result_type": null,
-        "score": 3,
+        "score": 4,
         "start": "2026-12-20T00:00:00Z",
-        "state": "LIVE"
+        "state": "CRIT"
       },
       {
         "against": null,
@@ -1216,14 +1216,14 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-20T02:07:31+00:00"
+    "updated": "2026-12-20T02:44:06+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-20T02:07:31+00:00",
+    "attempted": "2026-12-20T02:44:06+00:00",
     "check_status": "ok",
-    "checked": "2026-12-20T02:07:31+00:00",
+    "checked": "2026-12-20T02:44:06+00:00",
     "data": {
       "division": "Atlantic",
       "ga": 104,
