@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-20T02:41:33+00:00",
+        "attempted": "2026-12-20T03:19:53+00:00",
         "check_status": "ok",
-        "checked": "2026-12-20T02:41:33+00:00",
+        "checked": "2026-12-20T03:19:53+00:00",
         "data": [
           {
             "a": 5,
@@ -439,9 +439,9 @@
         "updated": "2026-12-19T19:21:52+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-20T02:41:36+00:00",
+        "attempted": "2026-12-20T03:19:56+00:00",
         "check_status": "ok",
-        "checked": "2026-12-20T02:41:36+00:00",
+        "checked": "2026-12-20T03:19:56+00:00",
         "data": [
           {
             "against": 3,
@@ -1239,9 +1239,9 @@
         "updated": "2026-12-19T03:22:32+00:00"
       },
       "standings": {
-        "attempted": "2026-12-20T02:41:34+00:00",
+        "attempted": "2026-12-20T03:19:54+00:00",
         "check_status": "ok",
-        "checked": "2026-12-20T02:41:34+00:00",
+        "checked": "2026-12-20T03:19:54+00:00",
         "data": {
           "division": "South",
           "ga": 78,
@@ -1261,9 +1261,9 @@
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-20T02:41:25+00:00",
+        "attempted": "2026-12-20T03:19:43+00:00",
         "check_status": "ok",
-        "checked": "2026-12-20T02:41:25+00:00",
+        "checked": "2026-12-20T03:19:43+00:00",
         "data": [
           {
             "a": 2,
@@ -1324,7 +1324,7 @@
             "w": 7
           },
           {
-            "gaa": 2.93,
+            "gaa": 2.92,
             "gp": 15,
             "id": 8484,
             "name": "Olivier Rodrigue",
@@ -1348,7 +1348,7 @@
           {
             "a": 3,
             "g": 0,
-            "gp": 16,
+            "gp": 17,
             "id": 8837,
             "name": "Shawn Element",
             "pim": 22,
@@ -1366,8 +1366,8 @@
             "pim": 39,
             "pm": 5,
             "pos": "D",
-            "shpct": 3.45,
-            "sog": 29
+            "shpct": 3.33,
+            "sog": 30
           },
           {
             "a": 1,
@@ -1414,8 +1414,8 @@
             "pim": 16,
             "pm": 5,
             "pos": "D",
-            "shpct": 5.26,
-            "sog": 19
+            "shpct": 5.0,
+            "sog": 20
           },
           {
             "a": 1,
@@ -1436,10 +1436,10 @@
             "id": 9563,
             "name": "Nick Abruzzese",
             "pim": 4,
-            "pm": 2,
+            "pm": 1,
             "pos": "LW",
-            "shpct": 18.6,
-            "sog": 43
+            "shpct": 18.18,
+            "sog": 44
           },
           {
             "a": 7,
@@ -1450,8 +1450,8 @@
             "pim": 20,
             "pm": 0,
             "pos": "LW",
-            "shpct": 4.35,
-            "sog": 46
+            "shpct": 4.08,
+            "sog": 49
           },
           {
             "a": 3,
@@ -1472,7 +1472,7 @@
             "id": 9896,
             "name": "Maxim Groshev",
             "pim": 12,
-            "pm": -3,
+            "pm": -4,
             "pos": "D",
             "shpct": 8.7,
             "sog": 23
@@ -1534,8 +1534,8 @@
             "pim": 13,
             "pm": 0,
             "pos": "LW",
-            "shpct": 10.0,
-            "sog": 20
+            "shpct": 9.52,
+            "sog": 21
           },
           {
             "a": 1,
@@ -1563,14 +1563,14 @@
           {
             "a": 13,
             "g": 8,
-            "gp": 26,
+            "gp": 27,
             "id": 10607,
             "name": "Ethan Gauthier",
             "pim": 6,
             "pm": -4,
             "pos": "RW",
-            "shpct": 20.51,
-            "sog": 39
+            "shpct": 19.51,
+            "sog": 41
           },
           {
             "a": 12,
@@ -1579,10 +1579,10 @@
             "id": 10903,
             "name": "Dominic James",
             "pim": 6,
-            "pm": 3,
+            "pm": 2,
             "pos": "C",
-            "shpct": 16.67,
-            "sog": 48
+            "shpct": 15.69,
+            "sog": 51
           },
           {
             "a": 1,
@@ -1621,12 +1621,12 @@
             "sog": 19
           }
         ],
-        "updated": "2026-12-20T02:41:25+00:00"
+        "updated": "2026-12-20T03:19:43+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-20T02:41:27+00:00",
+        "attempted": "2026-12-20T03:19:46+00:00",
         "check_status": "ok",
-        "checked": "2026-12-20T02:41:27+00:00",
+        "checked": "2026-12-20T03:19:46+00:00",
         "data": [
           {
             "against": 0,
@@ -1926,15 +1926,15 @@
             "state": "FINAL"
           },
           {
-            "against": 2,
+            "against": 3,
             "date": "2026-12-19",
             "home": false,
             "id": 1029534,
             "opponent": "Cleveland Monsters",
-            "result_type": "REG",
+            "result_type": "OT",
             "score": 2,
             "start": "2026-12-20T00:00:00+00:00",
-            "state": "LIVE"
+            "state": "FINAL"
           },
           {
             "against": null,
@@ -2421,25 +2421,25 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-20T02:41:27+00:00"
+        "updated": "2026-12-20T03:19:46+00:00"
       },
       "standings": {
-        "attempted": "2026-12-20T02:41:26+00:00",
+        "attempted": "2026-12-20T03:19:44+00:00",
         "check_status": "ok",
-        "checked": "2026-12-20T02:41:26+00:00",
+        "checked": "2026-12-20T03:19:44+00:00",
         "data": {
           "division": "North",
-          "ga": 81,
+          "ga": 82,
           "gf": 78,
-          "gp": 27,
+          "gp": 28,
           "l": 11,
-          "otl": 4,
-          "pts": 28,
+          "otl": 5,
+          "pts": 29,
           "rank": 6,
           "sol": 0,
           "w": 12
         },
-        "updated": "2026-12-20T02:41:26+00:00"
+        "updated": "2026-12-20T03:19:44+00:00"
       },
       "team": "Syracuse Crunch"
     }
