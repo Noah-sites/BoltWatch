@@ -1,15 +1,23 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-20T21:11:55Z",
+  "updated": "2026-12-21T01:11:55Z",
   "stories": [
     {
       "kind": "reported",
       "date": "2026-12-20",
+      "source": "Hockey.com",
+      "title": "Detroit rallies to defeat Tampa Bay 4–1",
+      "summary": "Justin Faulk scored the tying goal and assisted on J.T. Compher’s goal as Detroit defeated the Lightning on Sunday.",
+      "url": "https://www.hockey.com/news/faulk-sparks-red-wings-comeback-with-two-power-play-points-b51ff2"
+    },
+    {
+      "kind": "reported",
+      "date": "2026-12-20",
       "source": "Tampa Bay Lightning / Benjamin Pierce",
-      "title": "Lightning finish weekend back-to-back in Detroit",
-      "summary": "Tampa Bay visits Detroit at 5 p.m. Eastern on Sunday. The team preview lists Hedman at right wing in Saturday’s deployment, with lines subject to change.",
-      "url": "https://frontend.d3.nhle.com/lightning/news/topic/nuts-and-bolts/nuts-bolts-atlantic-division-back-to-back-wraps-up-in-detroit"
+      "title": "Hedman scores twice at forward in Toronto win",
+      "summary": "Hedman scored his first two goals at forward and Dennis Hildeby made 33 saves in Tampa Bay’s 5–1 victory on December 19.",
+      "url": "https://www.nhl.com/lightning/news/topic/the-backcheck/the-backcheck-dennis-hildeby-tops-former-team-forward-victor-hedman-scores-twice-in-tampa-bay-lightning-win-over-toronto-maple-leafs"
     },
     {
       "kind": "reported",
@@ -90,14 +98,6 @@
       "title": "Ratzlaff shuts out Rapid City",
       "summary": "Scott Ratzlaff made 31 saves and Liam Valente scored on the power play as Orlando won 1–0.",
       "url": "https://www.oursportscentral.com/services/releases/orlando-scores-lone-goal-on-teddy-bear-toss-night/n-6429868"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-12",
-      "source": "NHL.com",
-      "title": "Viel scores as Tampa Bay falls to Pittsburgh in shootout",
-      "summary": "Jeffrey Viel tied the game in the third period and Andrei Vasilevskiy stopped 21 shots. Pittsburgh won 2–1 in a shootout, extending Tampa Bay's winless streak to four games.",
-      "url": "https://www.nhl.com/news/pittsburgh-penguins-tampa-bay-lightning-game-recap-december-12-2026"
     }
   ]
 }
