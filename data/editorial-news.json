@@ -1,8 +1,24 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-21T17:11:54Z",
+  "updated": "2026-12-22T04:11:54Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-21",
+      "source": "NHL.com",
+      "title": "Vasilevskiy questionable for St. Louis game",
+      "summary": "Andrei Vasilevskiy remains day-to-day with an upper-body injury; his availability for December 22 is uncertain. Gourde was previously reported week-to-week.",
+      "url": "https://frontend.d3.nhle.com/news/nhl-status-report-news-and-notes-december-21-2026"
+    },
+    {
+      "kind": "reported",
+      "date": "2026-12-21",
+      "source": "Tampa Bay Lightning",
+      "title": "Lightning host St. Louis before holiday break",
+      "summary": "Tampa Bay hosts the Blues December 22 at 7 p.m. Eastern. The team preview lists prior-game combinations, not confirmed Tuesday lines.",
+      "url": "https://frontend.d3.nhle.com/lightning/news/nuts-bolts-home-for-the-holidays-dec-22-2026"
+    },
     {
       "kind": "reported",
       "date": "2026-12-21",
@@ -18,14 +34,6 @@
       "title": "Hedman scores twice at forward in Toronto win",
       "summary": "Hedman scored his first two goals at forward and Dennis Hildeby made 33 saves in Tampa Bay’s 5–1 victory on December 19.",
       "url": "https://www.nhl.com/lightning/news/topic/the-backcheck/the-backcheck-dennis-hildeby-tops-former-team-forward-victor-hedman-scores-twice-in-tampa-bay-lightning-win-over-toronto-maple-leafs"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-20",
-      "source": "NHL.com",
-      "title": "Gourde week to week; Vasilevskiy remains day to day",
-      "summary": "Gourde has a lower-body injury. Cooper indicated Vasilevskiy could return against St. Louis on December 22, but availability remains uncertain. Hagel also missed the Toronto game.",
-      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-19-2026"
     },
     {
       "kind": "reported",
@@ -90,14 +98,6 @@
       "title": "Abruzzese leads Syracuse comeback against Belleville",
       "summary": "Nick Abruzzese scored twice and added an assist in a 3–2 win. Ethan Gauthier had two points and Dominic James added two assists.",
       "url": "https://syracusecrunch.com/news/2026/12/12/syracuse-crunch-crunch-rally-past-senators-3-2.aspx"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-12",
-      "source": "Rapid City Rush via OurSports Central",
-      "title": "Ratzlaff shuts out Rapid City",
-      "summary": "Scott Ratzlaff made 31 saves and Liam Valente scored on the power play as Orlando won 1–0.",
-      "url": "https://www.oursportscentral.com/services/releases/orlando-scores-lone-goal-on-teddy-bear-toss-night/n-6429868"
     }
   ]
 }
