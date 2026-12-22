@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-22T04:11:54Z",
+  "updated": "2026-12-22T17:11:55Z",
   "stories": [
     {
       "kind": "reported",
-      "date": "2026-12-21",
-      "source": "NHL.com",
-      "title": "Vasilevskiy questionable for St. Louis game",
-      "summary": "Andrei Vasilevskiy remains day-to-day with an upper-body injury; his availability for December 22 is uncertain. Gourde was previously reported week-to-week.",
-      "url": "https://frontend.d3.nhle.com/news/nhl-status-report-news-and-notes-december-21-2026"
+      "date": "2026-12-22",
+      "source": "Sportsnet",
+      "title": "Vasilevskiy set to return against St. Louis",
+      "summary": "Sportsnet reported Tuesday morning that Andrei Vasilevskiy is returning to the Lightning lineup against the Blues.",
+      "url": "https://www.sportsnet.ca/nhl/article/lightnings-andrei-vasilevskiy-returning-to-lineup-vs-blues/"
     },
     {
       "kind": "reported",
