@@ -1,40 +1,40 @@
 {
   "players": {
-    "attempted": "2026-12-23T03:08:16+00:00",
+    "attempted": "2026-12-23T03:53:58+00:00",
     "check_status": "ok",
-    "checked": "2026-12-23T03:08:16+00:00",
+    "checked": "2026-12-23T03:53:58+00:00",
     "data": [
       {
         "a": 5,
         "g": 3,
-        "gp": 36,
+        "gp": 37,
         "id": 8474151,
         "name": "Ryan McDonagh",
         "pm": 11,
         "pos": "D"
       },
       {
-        "a": 19,
+        "a": 20,
         "g": 8,
-        "gp": 36,
+        "gp": 37,
         "id": 8474590,
         "name": "John Carlson",
-        "pm": -9,
+        "pm": -8,
         "pos": "D"
       },
       {
         "a": 2,
         "g": 6,
-        "gp": 31,
+        "gp": 32,
         "id": 8475167,
         "name": "Victor Hedman",
         "pm": 5,
         "pos": "D"
       },
       {
-        "a": 25,
+        "a": 26,
         "g": 13,
-        "gp": 29,
+        "gp": 30,
         "id": 8476453,
         "name": "Nikita Kucherov",
         "pm": 7,
@@ -52,25 +52,25 @@
       {
         "a": 6,
         "g": 2,
-        "gp": 31,
+        "gp": 32,
         "id": 8476878,
         "name": "Zemgus Girgensons",
         "pm": 3,
         "pos": "C"
       },
       {
-        "gaa": 2.457981,
-        "gp": 25,
+        "gaa": 2.394974,
+        "gp": 26,
         "id": 8476883,
         "name": "Andrei Vasilevskiy",
         "pos": "G",
-        "sv": 0.89673,
+        "sv": 0.900489,
         "w": 13
       },
       {
         "a": 2,
         "g": 1,
-        "gp": 20,
+        "gp": 21,
         "id": 8477149,
         "name": "Scott Sabourin",
         "pm": 3,
@@ -78,26 +78,26 @@
       },
       {
         "a": 20,
-        "g": 18,
-        "gp": 36,
+        "g": 19,
+        "gp": 37,
         "id": 8477404,
         "name": "Jake Guentzel",
-        "pm": 10,
+        "pm": 11,
         "pos": "C"
       },
       {
         "a": 19,
         "g": 7,
-        "gp": 33,
+        "gp": 34,
         "id": 8478010,
         "name": "Brayden Point",
-        "pm": 2,
+        "pm": 3,
         "pos": "C"
       },
       {
         "a": 12,
         "g": 0,
-        "gp": 27,
+        "gp": 28,
         "id": 8478416,
         "name": "Erik Cernak",
         "pm": 16,
@@ -115,10 +115,10 @@
       {
         "a": 11,
         "g": 8,
-        "gp": 28,
+        "gp": 29,
         "id": 8478519,
         "name": "Anthony Cirelli",
-        "pm": 2,
+        "pm": 3,
         "pos": "C"
       },
       {
@@ -133,16 +133,16 @@
       {
         "a": 3,
         "g": 1,
-        "gp": 33,
+        "gp": 34,
         "id": 8479705,
         "name": "Jeffrey Viel",
-        "pm": -4,
+        "pm": -5,
         "pos": "LW"
       },
       {
         "a": 13,
         "g": 5,
-        "gp": 35,
+        "gp": 36,
         "id": 8480426,
         "name": "Charle-Edouard D'Astous",
         "pm": -4,
@@ -178,7 +178,7 @@
       {
         "a": 8,
         "g": 7,
-        "gp": 36,
+        "gp": 37,
         "id": 8481624,
         "name": "Ilya Mikheyev",
         "pm": 0,
@@ -187,10 +187,10 @@
       {
         "a": 6,
         "g": 0,
-        "gp": 25,
+        "gp": 26,
         "id": 8481719,
         "name": "Max Crozier",
-        "pm": 2,
+        "pm": 1,
         "pos": "D"
       },
       {
@@ -205,7 +205,7 @@
       {
         "a": 5,
         "g": 4,
-        "gp": 33,
+        "gp": 34,
         "id": 8482201,
         "name": "Gage Goncalves",
         "pm": -9,
@@ -214,16 +214,16 @@
       {
         "a": 0,
         "g": 1,
-        "gp": 9,
+        "gp": 10,
         "id": 8482518,
         "name": "Lucas Mercuri",
-        "pm": -2,
+        "pm": -3,
         "pos": "C"
       },
       {
         "a": 3,
         "g": 0,
-        "gp": 36,
+        "gp": 37,
         "id": 8482655,
         "name": "J.J. Moser",
         "pm": 4,
@@ -286,19 +286,19 @@
       {
         "a": 1,
         "g": 4,
-        "gp": 14,
+        "gp": 15,
         "id": 8484770,
         "name": "Sam O'Reilly",
         "pm": 2,
         "pos": "RW"
       }
     ],
-    "updated": "2026-12-21T01:59:40+00:00"
+    "updated": "2026-12-23T03:53:58+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-23T03:08:16+00:00",
+    "attempted": "2026-12-23T03:53:58+00:00",
     "check_status": "ok",
-    "checked": "2026-12-23T03:08:16+00:00",
+    "checked": "2026-12-23T03:53:58+00:00",
     "data": [
       {
         "against": 5,
@@ -705,7 +705,7 @@
         "result_type": "SO",
         "score": 1,
         "start": "2026-12-23T00:00:00Z",
-        "state": "FINAL"
+        "state": "OFF"
       },
       {
         "against": null,
@@ -1225,14 +1225,14 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-23T03:08:16+00:00"
+    "updated": "2026-12-23T03:53:58+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-23T03:08:16+00:00",
+    "attempted": "2026-12-23T03:53:58+00:00",
     "check_status": "ok",
-    "checked": "2026-12-23T03:08:16+00:00",
+    "checked": "2026-12-23T03:53:58+00:00",
     "data": {
       "division": "Atlantic",
       "ga": 111,
