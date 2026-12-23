@@ -1,23 +1,31 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-22T17:11:55Z",
+  "updated": "2026-12-23T13:11:54Z",
   "stories": [
     {
       "kind": "reported",
+      "date": "2026-12-23",
+      "source": "Tampa Bay Lightning / Benjamin Pierce",
+      "title": "Vasilevskiy makes 31 saves in shootout loss",
+      "summary": "Vasilevskiy returned from a three-game injury absence as Tampa Bay lost 2–1 to St. Louis on December 22. Jake Guentzel tied the game late, and Lucas Mercuri recorded 10 hits.",
+      "url": "https://www.nhl.com/lightning/news/the-backcheck-andrei-vasilevskiy-jake-guentzel-help-tampa-bay-lightning-tie-st-louis-blues-late-but-tuesday-ends-in-shootout-loss"
+    },
+    {
+      "kind": "official",
       "date": "2026-12-22",
-      "source": "Sportsnet",
-      "title": "Vasilevskiy set to return against St. Louis",
-      "summary": "Sportsnet reported Tuesday morning that Andrei Vasilevskiy is returning to the Lightning lineup against the Blues.",
-      "url": "https://www.sportsnet.ca/nhl/article/lightnings-andrei-vasilevskiy-returning-to-lineup-vs-blues/"
+      "source": "Tampa Bay Lightning",
+      "title": "Jakob Pelletier reassigned to Syracuse",
+      "summary": "Tampa Bay reassigned the forward to its AHL affiliate on December 22.",
+      "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-reassign-forward-jakob-pelletier-to-ahl-syracuse-crunch"
     },
     {
       "kind": "reported",
-      "date": "2026-12-21",
-      "source": "Tampa Bay Lightning",
-      "title": "Lightning host St. Louis before holiday break",
-      "summary": "Tampa Bay hosts the Blues December 22 at 7 p.m. Eastern. The team preview lists prior-game combinations, not confirmed Tuesday lines.",
-      "url": "https://frontend.d3.nhle.com/lightning/news/nuts-bolts-home-for-the-holidays-dec-22-2026"
+      "date": "2026-12-22",
+      "source": "Syracuse Crunch",
+      "title": "Kralovic scores three goals in Syracuse's three-point week",
+      "summary": "Rookie defenseman Tomas Kralovic scored his first three goals of the season as Syracuse went 1–1–1 over three road games.",
+      "url": "https://syracusecrunch.com/news/2026/12/22/syracuse-crunch-weekly-release-vol-33-no-12.aspx"
     },
     {
       "kind": "reported",
@@ -90,14 +98,6 @@
       "title": "Grant Spada signs three-year entry-level contract",
       "summary": "Tampa Bay signed the Guelph Storm defenseman to a three-year NHL entry-level deal.",
       "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-sign-defenseman-grant-spada-to-a-three-year-entry-level-nhl-contract"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-12",
-      "source": "Syracuse Crunch",
-      "title": "Abruzzese leads Syracuse comeback against Belleville",
-      "summary": "Nick Abruzzese scored twice and added an assist in a 3–2 win. Ethan Gauthier had two points and Dominic James added two assists.",
-      "url": "https://syracusecrunch.com/news/2026/12/12/syracuse-crunch-crunch-rally-past-senators-3-2.aspx"
     }
   ]
 }
