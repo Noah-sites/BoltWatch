@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-23T02:20:41+00:00",
+    "attempted": "2026-12-23T02:55:08+00:00",
     "check_status": "ok",
-    "checked": "2026-12-23T02:20:41+00:00",
+    "checked": "2026-12-23T02:55:08+00:00",
     "data": [
       {
         "a": 5,
@@ -296,9 +296,9 @@
     "updated": "2026-12-21T01:59:40+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-23T02:20:41+00:00",
+    "attempted": "2026-12-23T02:55:08+00:00",
     "check_status": "ok",
-    "checked": "2026-12-23T02:20:41+00:00",
+    "checked": "2026-12-23T02:55:08+00:00",
     "data": [
       {
         "against": 5,
@@ -703,9 +703,9 @@
         "id": 2026020590,
         "opponent": "St. Louis Blues",
         "result_type": null,
-        "score": 0,
+        "score": 1,
         "start": "2026-12-23T00:00:00Z",
-        "state": "LIVE"
+        "state": "CRIT"
       },
       {
         "against": null,
@@ -1225,14 +1225,14 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-23T01:04:44+00:00"
+    "updated": "2026-12-23T02:55:08+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-23T02:20:41+00:00",
+    "attempted": "2026-12-23T02:55:08+00:00",
     "check_status": "ok",
-    "checked": "2026-12-23T02:20:41+00:00",
+    "checked": "2026-12-23T02:55:08+00:00",
     "data": {
       "division": "Atlantic",
       "ga": 109,
