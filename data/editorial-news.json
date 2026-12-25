@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-24T04:11:54Z",
+  "updated": "2026-12-25T01:11:56Z",
   "stories": [
     {
       "kind": "reported",
@@ -18,6 +18,14 @@
       "title": "Vasilevskiy makes 31 saves in shootout loss",
       "summary": "Vasilevskiy returned from a three-game injury absence as Tampa Bay lost 2–1 to St. Louis on December 22. Jake Guentzel tied the game late, and Lucas Mercuri recorded 10 hits.",
       "url": "https://www.nhl.com/lightning/news/the-backcheck-andrei-vasilevskiy-jake-guentzel-help-tampa-bay-lightning-tie-st-louis-blues-late-but-tuesday-ends-in-shootout-loss"
+    },
+    {
+      "kind": "reported",
+      "date": "2026-12-23",
+      "source": "Inside The Rink / Cash Emerson",
+      "title": "Parker-Jones returns to Orlando after Belleville loan",
+      "summary": "Orlando affiliate skater John Parker-Jones returned December 20 following a brief AHL stint with Belleville. Orlando also activated Holden Wale from reserve that day.",
+      "url": "https://insidetherink.com/echl-roster-transactions-orlando-solar-bears-12-22-2026/"
     },
     {
       "kind": "official",
@@ -90,14 +98,6 @@
       "title": "Point's four points power Lightning to 7–2 win in St. Louis",
       "summary": "Tampa Bay ended its four-game winless run on Dec. 13. Brayden Point scored twice and added two assists, John Carlson and Gage Goncalves each had three points, and Dennis Hildeby made 16 saves.",
       "url": "https://www.nhl.com/news/tampa-bay-lightning-st-louis-blues-game-recap-december-13-2026"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-13",
-      "source": "Hockey.com",
-      "title": "Gauthier nets hat trick in Syracuse's 8–3 win",
-      "summary": "Ethan Gauthier scored three goals against Toronto. Gauthier and Dominic James each recorded three points in the opening period, and Maxim Groshev reached 50 career AHL assists.",
-      "url": "https://www.hockey.com/news/gauthier-scores-three-as-crunch-end-four-game-winning-streak-73c4a7"
     }
   ]
 }
