@@ -1,8 +1,24 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-25T01:11:56Z",
+  "updated": "2026-12-26T17:11:55Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-26",
+      "source": "NHL.com",
+      "title": "Hagel nearing return against Florida; Holmberg still sidelined",
+      "summary": "Brandon Hagel joined morning line rushes and is expected back after a 12-game absence. Jon Cooper indicated Pontus Holmberg needs at least another week. Hagel’s participation remains projected.",
+      "url": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-preview-december-26-2026"
+    },
+    {
+      "kind": "rumor",
+      "date": "2026-12-25",
+      "source": "Sports Illustrated / Austin Dobbins",
+      "title": "Dreger reports league expectation that Tampa Bay retains Kucherov through deadline",
+      "summary": "Darren Dreger described an expectation among NHL general managers that Tampa Bay could keep Kucherov for a playoff run despite uncertainty over an extension. No trade or extension was announced.",
+      "url": "https://www.si.com/nhl/lightning/onsi/news/the-latest-on-lightning-nhl-superstar-nikita-kucherov-01maq3mfscr0"
+    },
     {
       "kind": "reported",
       "date": "2026-12-23",
@@ -82,22 +98,6 @@
       "title": "Crunch sign Henry Welsch to professional tryout",
       "summary": "Syracuse added goaltender Henry Welsch on a PTO following Sogaard’s recall.",
       "url": "https://syracusecrunch.com/news/2026/12/17/tampa-bay-lightning-recall-goaltender-mads-sogaard-from-syracuse-crunch.aspx"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-14",
-      "source": "Tampa Bay Lightning / Benjamin Pierce",
-      "title": "Hedman fills in at forward during injury shortage",
-      "summary": "Hedman played right wing alongside Zemgus Girgensons and Ilya Mikheyev against Pittsburgh on Saturday, remained at forward against St. Louis on Sunday and returned to defense on the penalty kill. His future deployment is not confirmed.",
-      "url": "https://www.nhl.com/lightning/news/victor-hedman-steps-up-to-make-forward-debut-for-tampa-bay"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-14",
-      "source": "NHL.com",
-      "title": "Point's four points power Lightning to 7–2 win in St. Louis",
-      "summary": "Tampa Bay ended its four-game winless run on Dec. 13. Brayden Point scored twice and added two assists, John Carlson and Gage Goncalves each had three points, and Dennis Hildeby made 16 saves.",
-      "url": "https://www.nhl.com/news/tampa-bay-lightning-st-louis-blues-game-recap-december-13-2026"
     }
   ]
 }
