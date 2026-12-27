@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-26T21:21:40.942Z",
+  "updated": "2026-12-27T04:11:55Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2026-12-26",
+      "source": "Associated Press / Sportsnet",
+      "title": "Hagel returns as Lightning fall 4–1 to Florida",
+      "summary": "Brandon Hagel returned after his injury absence. John Carlson scored Tampa Bay’s only goal and the Lightning fell to 20–13–5.",
+      "url": "https://www.sportsnet.ca/nhl/article/panthers-roll-past-lightning-in-another-penalty-laden-battle-of-florida/"
+    },
     {
       "kind": "reported",
       "date": "2026-12-26",
@@ -90,14 +98,6 @@
       "title": "Sogaard recalled from Syracuse",
       "summary": "Tampa Bay recalled goaltender Mads Sogaard ahead of the Calgary game.",
       "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-recall-g-mads-sogaard-from-ahl-syracuse-crunch-dec-17-2026"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-17",
-      "source": "Syracuse Crunch",
-      "title": "Crunch sign Henry Welsch to professional tryout",
-      "summary": "Syracuse added goaltender Henry Welsch on a PTO following Sogaard’s recall.",
-      "url": "https://syracusecrunch.com/news/2026/12/17/tampa-bay-lightning-recall-goaltender-mads-sogaard-from-syracuse-crunch.aspx"
     }
   ]
 }
