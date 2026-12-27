@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-27T01:26:23+00:00",
+    "attempted": "2026-12-27T02:16:05+00:00",
     "check_status": "ok",
-    "checked": "2026-12-27T01:26:23+00:00",
+    "checked": "2026-12-27T02:16:05+00:00",
     "data": [
       {
         "a": 5,
@@ -296,9 +296,9 @@
     "updated": "2026-12-23T03:53:58+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-27T01:26:23+00:00",
+    "attempted": "2026-12-27T02:16:05+00:00",
     "check_status": "ok",
-    "checked": "2026-12-27T01:26:23+00:00",
+    "checked": "2026-12-27T02:16:05+00:00",
     "data": [
       {
         "against": 5,
@@ -713,10 +713,10 @@
         "home": false,
         "id": 2026020601,
         "opponent": "Florida Panthers",
-        "result_type": null,
+        "result_type": "REG",
         "score": 1,
         "start": "2026-12-26T23:00:00Z",
-        "state": "LIVE"
+        "state": "FINAL"
       },
       {
         "against": null,
@@ -1225,25 +1225,25 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-27T01:26:23+00:00"
+    "updated": "2026-12-27T02:16:05+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-27T01:26:23+00:00",
+    "attempted": "2026-12-27T02:16:05+00:00",
     "check_status": "ok",
-    "checked": "2026-12-27T01:26:23+00:00",
+    "checked": "2026-12-27T02:16:05+00:00",
     "data": {
       "division": "Atlantic",
-      "ga": 111,
-      "gf": 115,
-      "gp": 37,
-      "l": 12,
+      "ga": 115,
+      "gf": 116,
+      "gp": 38,
+      "l": 13,
       "otl": 5,
       "pts": 45,
       "rank": 3,
       "w": 20
     },
-    "updated": "2026-12-23T03:08:16+00:00"
+    "updated": "2026-12-27T02:16:05+00:00"
   }
 }
