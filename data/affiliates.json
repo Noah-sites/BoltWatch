@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-27T22:38:59+00:00",
+        "attempted": "2026-12-27T23:14:39+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T22:38:59+00:00",
+        "checked": "2026-12-27T23:14:39+00:00",
         "data": [
           {
             "a": 6,
@@ -295,7 +295,7 @@
           },
           {
             "gaa": 2.75,
-            "gp": 15,
+            "gp": 16,
             "id": 11084,
             "name": "Scott Ratzlaff",
             "pos": "G",
@@ -436,12 +436,12 @@
             "sog": 11
           }
         ],
-        "updated": "2026-12-27T04:51:36+00:00"
+        "updated": "2026-12-27T23:14:39+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-27T22:39:03+00:00",
+        "attempted": "2026-12-27T23:14:42+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T22:39:03+00:00",
+        "checked": "2026-12-27T23:14:42+00:00",
         "data": [
           {
             "against": 3,
@@ -741,15 +741,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 0,
             "date": "2026-12-27",
             "home": false,
             "id": 25915,
             "opponent": "Florida Everblades",
             "result_type": "REG",
-            "score": null,
+            "score": 0,
             "start": "2026-12-27T23:00:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -1236,12 +1236,12 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-27T03:51:22+00:00"
+        "updated": "2026-12-27T23:14:42+00:00"
       },
       "standings": {
-        "attempted": "2026-12-27T22:39:01+00:00",
+        "attempted": "2026-12-27T23:14:40+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T22:39:01+00:00",
+        "checked": "2026-12-27T23:14:40+00:00",
         "data": {
           "division": "South",
           "ga": 88,
@@ -1261,9 +1261,9 @@
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-27T22:38:50+00:00",
+        "attempted": "2026-12-27T23:14:29+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T22:38:50+00:00",
+        "checked": "2026-12-27T23:14:29+00:00",
         "data": [
           {
             "a": 2,
@@ -1286,17 +1286,17 @@
             "pim": 10,
             "pm": -6,
             "pos": "C",
-            "shpct": 25.0,
-            "sog": 20
+            "shpct": 23.81,
+            "sog": 21
           },
           {
             "a": 2,
             "g": 2,
-            "gp": 16,
+            "gp": 17,
             "id": 6453,
             "name": "Clark Bishop",
             "pim": 16,
-            "pm": -5,
+            "pm": -6,
             "pos": "C",
             "shpct": 8.0,
             "sog": 25
@@ -1340,10 +1340,10 @@
             "id": 8744,
             "name": "Jakob Pelletier",
             "pim": 22,
-            "pm": 2,
+            "pm": 1,
             "pos": "LW",
-            "shpct": 21.43,
-            "sog": 42
+            "shpct": 20.93,
+            "sog": 43
           },
           {
             "a": 3,
@@ -1400,10 +1400,10 @@
             "id": 9032,
             "name": "Michael Callahan",
             "pim": 31,
-            "pm": 0,
+            "pm": -1,
             "pos": "D",
-            "shpct": 4.44,
-            "sog": 45
+            "shpct": 4.35,
+            "sog": 46
           },
           {
             "a": 3,
@@ -1412,7 +1412,7 @@
             "id": 9079,
             "name": "Tommy Miller",
             "pim": 16,
-            "pm": 6,
+            "pm": 5,
             "pos": "D",
             "shpct": 4.76,
             "sog": 21
@@ -1436,7 +1436,7 @@
             "id": 9563,
             "name": "Nick Abruzzese",
             "pim": 4,
-            "pm": 2,
+            "pm": 1,
             "pos": "LW",
             "shpct": 18.18,
             "sog": 44
@@ -1448,7 +1448,7 @@
             "id": 9693,
             "name": "Brendan Furry",
             "pim": 20,
-            "pm": -1,
+            "pm": -2,
             "pos": "LW",
             "shpct": 4.0,
             "sog": 50
@@ -1460,7 +1460,7 @@
             "id": 9754,
             "name": "Tristan Allard",
             "pim": 49,
-            "pm": -2,
+            "pm": -3,
             "pos": "C",
             "shpct": 12.9,
             "sog": 31
@@ -1472,7 +1472,7 @@
             "id": 9896,
             "name": "Maxim Groshev",
             "pim": 12,
-            "pm": -3,
+            "pm": -5,
             "pos": "D",
             "shpct": 8.7,
             "sog": 23
@@ -1496,10 +1496,10 @@
             "id": 10148,
             "name": "Dylan Duke",
             "pim": 46,
-            "pm": -3,
+            "pm": -4,
             "pos": "C",
-            "shpct": 9.43,
-            "sog": 53
+            "shpct": 9.26,
+            "sog": 54
           },
           {
             "a": 1,
@@ -1587,14 +1587,14 @@
           {
             "a": 1,
             "g": 4,
-            "gp": 24,
+            "gp": 25,
             "id": 11025,
             "name": "Noah Steen",
             "pim": 30,
             "pm": -4,
             "pos": "LW",
-            "shpct": 26.67,
-            "sog": 15
+            "shpct": 23.53,
+            "sog": 17
           },
           {
             "a": 2,
@@ -1621,12 +1621,12 @@
             "sog": 19
           }
         ],
-        "updated": "2026-12-27T22:38:50+00:00"
+        "updated": "2026-12-27T23:14:29+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-27T22:38:53+00:00",
+        "attempted": "2026-12-27T23:14:33+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T22:38:53+00:00",
+        "checked": "2026-12-27T23:14:33+00:00",
         "data": [
           {
             "against": 0,
@@ -1945,7 +1945,7 @@
             "result_type": "REG",
             "score": 4,
             "start": "2026-12-27T20:05:00+00:00",
-            "state": "LIVE"
+            "state": "FINAL"
           },
           {
             "against": null,
@@ -2421,25 +2421,25 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-27T22:38:53+00:00"
+        "updated": "2026-12-27T23:14:33+00:00"
       },
       "standings": {
-        "attempted": "2026-12-27T22:38:51+00:00",
+        "attempted": "2026-12-27T23:14:31+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T22:38:51+00:00",
+        "checked": "2026-12-27T23:14:31+00:00",
         "data": {
           "division": "North",
           "ga": 87,
           "gf": 82,
-          "gp": 28,
-          "l": 11,
+          "gp": 29,
+          "l": 12,
           "otl": 5,
           "pts": 29,
           "rank": 6,
           "sol": 0,
           "w": 12
         },
-        "updated": "2026-12-27T22:38:51+00:00"
+        "updated": "2026-12-27T23:14:31+00:00"
       },
       "team": "Syracuse Crunch"
     }
