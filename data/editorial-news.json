@@ -1,8 +1,24 @@
 {
   "schema": 1,
   "checked": "2026-12-11T15:53:13.559Z",
-  "updated": "2026-12-27T04:11:55Z",
+  "updated": "2026-12-28T17:11:55Z",
   "stories": [
+    {
+      "kind": "official",
+      "date": "2026-12-28",
+      "source": "Tampa Bay Lightning",
+      "title": "Dominic James recalled from Syracuse",
+      "summary": "Tampa Bay recalled the forward from its AHL affiliate.",
+      "url": "https://www.nhl.com/lightning/news/tampa-bay-lightning-recall-forward-dominic-james-from-ahl-syracuse-crunch-dec-28-2026"
+    },
+    {
+      "kind": "official",
+      "date": "2026-12-27",
+      "source": "Syracuse Crunch",
+      "title": "Connor Kurth reassigned and Zach Uens loaned to Orlando",
+      "summary": "Tampa Bay reassigned Kurth to the ECHL affiliate, while Syracuse loaned Uens to Orlando.",
+      "url": "https://syracusecrunch.com/news/2026/12/27/tampa-bay-lightning-reassign-forward-connor-kurth-from-syracuse-crunch-to-orlando-solar-bears.aspx"
+    },
     {
       "kind": "reported",
       "date": "2026-12-26",
@@ -82,22 +98,6 @@
       "title": "Hedman scores twice at forward in Toronto win",
       "summary": "Hedman scored his first two goals at forward and Dennis Hildeby made 33 saves in Tampa Bay’s 5–1 victory on December 19.",
       "url": "https://www.nhl.com/lightning/news/topic/the-backcheck/the-backcheck-dennis-hildeby-tops-former-team-forward-victor-hedman-scores-twice-in-tampa-bay-lightning-win-over-toronto-maple-leafs"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-18",
-      "source": "Tampa Bay Lightning",
-      "title": "Girgensons completes comeback against Calgary",
-      "summary": "Tampa Bay won 4–3 in overtime on December 17 after Anthony Cirelli tied the game late in regulation.",
-      "url": "https://www.nhl.com/lightning/news/the-backcheck-tampa-bay-lightning-up-urgency-in-third-period-comeback-to-beat-calgary-flames"
-    },
-    {
-      "kind": "official",
-      "date": "2026-12-17",
-      "source": "Tampa Bay Lightning",
-      "title": "Sogaard recalled from Syracuse",
-      "summary": "Tampa Bay recalled goaltender Mads Sogaard ahead of the Calgary game.",
-      "url": "https://www.nhl.com/lightning/news/topic/press-releases/tampa-bay-lightning-recall-g-mads-sogaard-from-ahl-syracuse-crunch-dec-17-2026"
     }
   ]
 }
