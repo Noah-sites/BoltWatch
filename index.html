@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#061e44"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#091529"><meta content="width=device-width,initial-scale=1" name="viewport"/><title>BoltWatch · Tampa Bay player tracker</title><link rel="stylesheet" href="styles/players.css?v=2.0.1"><link rel="stylesheet" href="styles/performance-chart.css?v=2.0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="styles/brand.css?v=2.0.1"><script>(function(){function sync(){var roster=location.hash==='#roster'||location.hash==='#stat-key';document.documentElement.dataset.bwView=roster?'roster':'home';document.title=roster?'BoltWatch · Roster Stats':'BoltWatch · Home';var h=document.getElementById('bw-home-tab'),r=document.getElementById('bw-roster-tab');if(h&&r){(roster?h:r).removeAttribute('aria-current');(roster?r:h).setAttribute('aria-current','page')}}sync();document.addEventListener('DOMContentLoaded',sync);window.addEventListener('hashchange',sync)})();</script><link rel="stylesheet" href="styles/home.css?v=2.0.1"><link rel="stylesheet" href="styles/player-card.css?v=2.0.1"><link rel="stylesheet" href="styles/trends.css?v=2.0.1"><link rel="stylesheet" href="styles/predictions.css?v=2.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="styles/brand.css?v=2.0.1"><script>(function(){function sync(){var roster=location.hash==='#roster'||location.hash==='#stat-key';document.documentElement.dataset.bwView=roster?'roster':'home';document.title=roster?'BoltWatch · Roster Stats':'BoltWatch · Home';var h=document.getElementById('bw-home-tab'),r=document.getElementById('bw-roster-tab');if(h&&r){(roster?h:r).removeAttribute('aria-current');(roster?r:h).setAttribute('aria-current','page')}}sync();document.addEventListener('DOMContentLoaded',sync);window.addEventListener('hashchange',sync)})();</script><link rel="stylesheet" href="styles/home.css?v=2.0.2"><link rel="stylesheet" href="styles/player-card.css?v=2.0.1"><link rel="stylesheet" href="styles/trends.css?v=2.0.1"><link rel="stylesheet" href="styles/predictions.css?v=2.0">
 <meta name="description" content="Track Tampa Bay Lightning players, team news, prospects, standings and game reports in one independent fan dashboard.">
 <link rel="canonical" href="https://noah-sites.github.io/BoltWatch/">
 <link rel="icon" href="assets/boltwatch-radar.svg" type="image/svg+xml">
@@ -56,10 +56,33 @@ if(document.documentElement.dataset.bwView==='roster'){
       <div class="bw-h-stack"><section class="bw-h-panel"><h2>Atlantic Division</h2><div class="bw-h-rank"><div><small>DIVISION RANK</small><strong id="bw-h-rank">#3</strong></div><div><small>POINTS</small><strong id="bw-h-points">45</strong></div></div><table class="bw-h-table"><thead><tr><th scope="col">TEAM</th><th scope="col">W</th><th scope="col">L</th><th scope="col">OTL</th><th scope="col">PTS</th></tr></thead><tbody id="bw-h-nhl-standing"><tr class="bw-h-highlight"><td>Tampa Bay</td><td>20</td><td>12</td><td>5</td><td>45</td></tr></tbody></table><a class="bw-h-link" href="https://www.nhl.com/standings">Full NHL standings ↗</a></section><section class="bw-h-panel"><h2>Organization standings</h2><table class="bw-h-table"><thead><tr><th scope="col">TEAM</th><th scope="col">RANK</th><th scope="col">PTS</th></tr></thead><tbody id="bw-h-org-standing"><tr class="bw-h-highlight"><td>Tampa Bay</td><td>3</td><td>45</td></tr>
 <tr><td>Syracuse</td><td>6</td><td>29</td></tr>
 <tr><td>Orlando</td><td>6</td><td>20</td></tr></tbody></table><a class="bw-h-link" href="teams.html">Team standings →</a></section><section class="bw-h-panel"><h2>The Pipeline</h2><a class="bw-h-aff" href="scouting.html"><span class="bw-h-count">16</span><span><strong>BoltWatch 20</strong><small>Prospects ranked this edition</small></span></a><a class="bw-h-link" href="history.html?view=pipeline">Compare development paths →</a></section></div>
-      <div class="bw-h-stack">
-        <section class="bw-h-panel"><h2>Lightning stat leaders</h2><div id="bw-h-leaders"><div class="bw-h-leader"><div class="bw-h-leader-info"><small>Points · Tied</small><strong>Jake Guentzel / Nikita Kucherov</strong></div><b>39</b></div><div class="bw-h-leader"><div class="bw-h-leader-info"><small>Goals</small><strong>Jake Guentzel</strong></div><b>19</b></div><div class="bw-h-leader"><div class="bw-h-leader-info"><small>Assists</small><strong>Nikita Kucherov</strong></div><b>26</b></div></div><p class="bw-h-note" id="bw-h-leaders-date">NHL season totals · Dec 22 games</p><a class="bw-h-link" href="index.html#roster">All player stats →</a></section>
-        <section class="bw-h-panel"><h2>Stock Watch</h2><div id="bw-trending" aria-live="polite"><a href="index.html#roster">See player stats →</a></div></section>
-      </div>
+      <section class="bw-h-player-carousel bw-h-panel" id="bw-player-carousel" aria-labelledby="bw-player-carousel-title">
+        <h2 id="bw-player-carousel-title">Lightning players</h2>
+        <div class="bw-h-player-controls" hidden>
+          <button type="button" class="bw-h-player-play">Pause</button>
+          <div class="bw-h-player-tabs" aria-label="Lightning player views">
+            <button type="button" id="bw-tab-standouts" aria-controls="bw-slide-standouts">Last game</button>
+            <button type="button" id="bw-tab-stock" aria-controls="bw-slide-stock">Stock Watch</button>
+            <button type="button" id="bw-tab-leaders" aria-controls="bw-slide-leaders">Leaders</button>
+          </div>
+        </div>
+        <div class="bw-h-player-slides">
+          <section id="bw-slide-standouts">
+            <h3>Last Game Standouts</h3>
+            <p class="bw-h-note" id="bw-standouts-game"></p>
+            <div id="bw-standouts"><p class="bw-h-note">See player performances in the game report.</p></div>
+            <a class="bw-h-link" id="bw-standouts-link" href="game.html">Game Center →</a>
+          </section>
+          <section id="bw-slide-stock">
+            <h3>Stock Watch</h3>
+            <div id="bw-trending"><a href="index.html#roster">See player stats →</a></div>
+          </section>
+          <section id="bw-slide-leaders">
+            <h3>Season Leaders</h3>
+            <div id="bw-h-leaders"><div class="bw-h-leader"><div class="bw-h-leader-info"><small>Points · Tied</small><strong>Jake Guentzel / Nikita Kucherov</strong></div><b>39</b></div><div class="bw-h-leader"><div class="bw-h-leader-info"><small>Goals</small><strong>Jake Guentzel</strong></div><b>19</b></div><div class="bw-h-leader"><div class="bw-h-leader-info"><small>Assists</small><strong>Nikita Kucherov</strong></div><b>26</b></div></div><p class="bw-h-note" id="bw-h-leaders-date">NHL season totals · Dec 22 games</p><a class="bw-h-link" href="index.html#roster">All player stats →</a>
+          </section>
+        </div>
+      </section>
     </div>
   </div>
   <div class="bw-start"><a href="game.html">Game Center</a> · <a href="history.html?view=records">Milestone Tracker</a> · <a href="cap.html">The Cap Outlook</a> · <a href="news.html#weekly">The Weekly Bolt</a> · <a href="about.html">About BoltWatch</a></div>
@@ -306,5 +329,5 @@ const SUPPLEMENT_SOURCES={"ahl":["HockeyTech AHL published team totals","https:/
 <script src="scripts/grades.js?v=2.0"></script><script src="scripts/player-analytics.js?v=2.0"></script>
 <script src="scripts/player-career.js?v=2.0.1"></script>
 <script src="scripts/share.js"></script><script src="scripts/player-profile.js?v=2.0"></script>
-<script src="scripts/player-runtime.js?v=cleanup5"></script><script src="scripts/photo-cutouts.js?v=2.0"></script><script src="scripts/game-model.js"></script><script src="scripts/home.js?v=2.0.2"></script><script src="scripts/trends.js?v=2.0.2"></script><script src="scripts/predictions.js?v=layout6"></script><script src="scripts/navigation.js?v=2.0"></script><footer class="bw-independent"><noscript><a href="game.html">Game Center</a> · <a href="history.html">Franchise</a> · <a href="gm.html">Roster simulator</a> · </noscript><a href="https://noah-sites.github.io/Home/">← Project Hub</a> · <a href="about.html">About BoltWatch</a> · Independent fan site · BoltWatch 2.0.1 · <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a> · <a href="https://github.com/Noah-sites/BoltWatch/issues/new?title=BoltWatch%20feedback">Feedback</a></footer>
+<script src="scripts/player-runtime.js?v=cleanup5"></script><script src="scripts/photo-cutouts.js?v=2.0"></script><script src="scripts/game-model.js"></script><script src="scripts/home.js?v=2.0.3"></script><script src="scripts/trends.js?v=2.0.3"></script><script src="scripts/predictions.js?v=layout6"></script><script src="scripts/navigation.js?v=2.0"></script><footer class="bw-independent"><noscript><a href="game.html">Game Center</a> · <a href="history.html">Franchise</a> · <a href="gm.html">Roster simulator</a> · </noscript><a href="https://noah-sites.github.io/Home/">← Project Hub</a> · <a href="about.html">About BoltWatch</a> · Independent fan site · BoltWatch 2.0.1 · <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a> · <a href="https://github.com/Noah-sites/BoltWatch/issues/new?title=BoltWatch%20feedback">Feedback</a></footer>
 <script defer src="scripts/visits.js"></script></body></html>

@@ -38,7 +38,28 @@ const g=BWGame.featured(all);if(g){const c=code(g.opponent),other='<div>'+crest(
    q('bw-h-preview-head').textContent='Lightning '+(g.home?'vs. ':'at ')+g.opponent;
  }
  copy.textContent=(live?'Scores may lag. ':'')+(feed.checked?'Checked '+BoltWatchFeed.stamp(feed.checked):'Check time unavailable');}
-lastSchedule=Date.parse(feed.updated);stamps['NHL schedule']=feed.updated;}
+lastSchedule=Date.parse(feed.updated);stamps['NHL schedule']=feed.updated;return last;}
+
+let lastStandoutsGame;
+async function standouts(game,players){
+ if(!game||!BWGame.final(game)||!Number.isInteger(game.id)||!Array.isArray(players))return;
+ const dest=q('bw-standouts'),link=q('bw-standouts-link');
+ if(lastStandoutsGame!==game.id){
+   lastStandoutsGame=game.id;
+   q('bw-standouts-game').textContent=date(game.start)+' · '+(game.home?'vs ':'at ')+game.opponent;
+   dest.innerHTML='<p class="bw-h-note">Waiting for published player game logs.</p>';
+   link.href='game.html?id='+game.id;
+   link.textContent='Full game report →';
+ }
+ const logs=await BoltWatchPerformance.snapshot();
+ if(lastStandoutsGame!==game.id||!logs?.players)return;
+ const best=BWGame.lines(game,logs,players).map(row=>({name:row.name,grade:BWGrades.grade(row)}))
+   .filter(p=>p.grade&&p.name)
+   .sort((a,b)=>b.grade.score-a.grade.score||a.name.localeCompare(b.name))
+   .slice(0,3);
+ if(!best.length)return;
+ dest.innerHTML=best.map(({name,grade})=>'<div class="bw-h-leader"><div class="bw-h-leader-info"><strong>'+esc(name)+'</strong><small>'+esc(grade.reason)+'</small></div><b aria-label="Grade '+esc(grade.letter)+'">'+esc(grade.letter)+'</b></div>').join('');
+}
 // Rank from the dated NHL team snapshot, not the mutable roster or affiliate views.
 let lastLeaders=Date.parse('2026-12-18T03:50:10Z');
 function leaders(feed){
@@ -68,7 +89,7 @@ function injuries(players){
  const count=ranked.length>rows.length?rows.length+' of '+ranked.length+' players':ranked.length+' monitored';
  q('bw-h-injury-date').textContent=meta?count+' · '+meta:count;
 }
-async function sync(){if(document.documentElement.dataset.bwView!=='home')return;try{const j=await BoltWatchFeed.load();leaders(j.players);standing(j.standings,'TBL');schedule(j.schedule)}catch{}try{const j=await BoltWatchAffiliates.load();for(const c of ['SYR','ORL'])standing(j.teams?.[c]?.standings,c)}catch{}const parts=Object.entries(stamps).filter(([,v])=>Number.isFinite(Date.parse(v)));if(parts.length){const el=q('bw-home-feed-date');el.textContent=parts.map(([k,v])=>k+' '+BoltWatchFeed.stamp(v)).join(' · ');el.hidden=false}}
+async function sync(){if(document.documentElement.dataset.bwView!=='home')return;try{const j=await BoltWatchFeed.load();leaders(j.players);standing(j.standings,'TBL');standouts(schedule(j.schedule),j.players?.data).catch(()=>{})}catch{}try{const j=await BoltWatchAffiliates.load();for(const c of ['SYR','ORL'])standing(j.teams?.[c]?.standings,c)}catch{}const parts=Object.entries(stamps).filter(([,v])=>Number.isFinite(Date.parse(v)));if(parts.length){const el=q('bw-home-feed-date');el.textContent=parts.map(([k,v])=>k+' '+BoltWatchFeed.stamp(v)).join(' · ');el.hidden=false}}
 function transactions(){const a=q('recent-moves')?.querySelector('a.source');if(!a)return;const u=a.getAttribute('href');if(!/^https:\/\//i.test(u||''))return;const d=a.querySelector('small')?.textContent.trim()||'';const copy=a.cloneNode(true);copy.querySelector('small')?.remove();const headline=copy.textContent.trim();if(!headline)return;q('bw-h-transaction-date').textContent='Transaction'+(d?' · '+d:'');q('bw-h-transaction-head').textContent=headline;q('bw-h-transaction-art').href=u;q('bw-h-transaction-link').href=u}
 // A reviewed illustration belongs only to the story it was selected for.
 // Without a matching URL, publication date and non-rumor tag, lead with type.
@@ -151,6 +172,98 @@ async function editorialNews(){
    return;
   }catch{}
 }
+function playerCarousel(){
+ const carousel=q('bw-player-carousel');
+ if(!carousel)return;
+ const controls=carousel.querySelector('.bw-h-player-controls');
+ const play=controls.querySelector('.bw-h-player-play');
+ const tablist=controls.querySelector('.bw-h-player-tabs');
+ const tabs=Array.from(tablist.querySelectorAll('button'));
+ const slides=carousel.querySelector('.bw-h-player-slides');
+ const panels=tabs.map(tab=>q(tab.getAttribute('aria-controls')));
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const stockHash='#bw-trending';
+ let active=0,timer,touchStart,hovered=false,visible=false,paused=motion.matches,linked=false;
+ const interval=20000;
+ const wrap=index=>(index+tabs.length)%tabs.length;
+
+ function scheduleRotation(){
+   clearTimeout(timer);
+   if(paused||linked||hovered||!visible||document.hidden||carousel.contains(document.activeElement)||
+      document.documentElement.dataset.bwView!=='home')return;
+   timer=setTimeout(()=>select(wrap(active+1),1),interval);
+ }
+ function updatePlay(){
+   play.textContent=paused||linked?'Play':'Pause';
+   play.setAttribute('aria-label',(paused||linked?'Play':'Pause')+' automatic card rotation');
+   scheduleRotation();
+ }
+ function select(index,direction=0){
+   const focusInPanel=panels[active].contains(document.activeElement)&&active!==index;
+   slides.dataset.direction=direction<0?'back':direction>0?'forward':'';
+   active=index;
+   tabs.forEach((tab,i)=>{
+     const selected=i===active;
+     tab.tabIndex=selected?0:-1;
+     tab.setAttribute('aria-selected',String(selected));
+     panels[i].inert=!selected;
+     panels[i].toggleAttribute('data-active',selected);
+   });
+   if(focusInPanel)tabs[index].focus({preventScroll:true});
+   scheduleRotation();
+ }
+ tablist.setAttribute('role','tablist');
+ tabs.forEach((tab,i)=>{
+   tab.setAttribute('role','tab');
+   panels[i].setAttribute('role','tabpanel');
+   panels[i].setAttribute('aria-labelledby',tab.id);
+   panels[i].tabIndex=0;
+   tab.addEventListener('click',()=>select(i,Math.sign(i-active)));
+   tab.addEventListener('keydown',event=>{
+     const direction={ArrowLeft:-1,ArrowRight:1}[event.key];
+     if(!direction&&event.key!=='Home'&&event.key!=='End')return;
+     event.preventDefault();
+     const next=direction?wrap(i+direction):event.key==='Home'?0:tabs.length-1;
+     select(next,direction||Math.sign(next-active));
+     tabs[next].focus();
+   });
+ });
+ function syncHash(scroll){
+   linked=location.hash===stockHash;
+   if(linked){
+     select(1);
+     if(scroll)carousel.scrollIntoView();
+   }
+   updatePlay();
+ }
+ play.addEventListener('click',()=>{paused=!(paused||linked);linked=false;updatePlay()});
+ carousel.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovered=true;scheduleRotation()}});
+ carousel.addEventListener('pointerleave',()=>{hovered=false;scheduleRotation()});
+ carousel.addEventListener('focusin',scheduleRotation);
+ carousel.addEventListener('focusout',()=>queueMicrotask(scheduleRotation));
+ slides.addEventListener('touchstart',event=>{touchStart=event.touches.length===1?event.touches[0]:null},{passive:true});
+ slides.addEventListener('touchcancel',()=>{touchStart=null});
+ slides.addEventListener('touchend',event=>{
+   if(!touchStart)return;
+   const touch=event.changedTouches[0];
+   const dx=touch.clientX-touchStart.clientX,dy=touch.clientY-touchStart.clientY;
+   touchStart=null;
+   if(Math.abs(dx)<45||Math.abs(dx)<=Math.abs(dy)*1.5)return;
+   if(event.cancelable)event.preventDefault();
+   const direction=dx<0?1:-1;
+   select(wrap(active+direction),direction);
+ });
+ document.addEventListener('visibilitychange',scheduleRotation);
+ motion.addEventListener('change',()=>{paused=motion.matches;updatePlay()});
+ window.addEventListener('hashchange',()=>syncHash(true));
+ const observer=new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.25;scheduleRotation()},{threshold:.25});
+ observer.observe(carousel);
+ carousel.classList.add('bw-carousel-enhanced');
+ controls.hidden=false;
+ select(0);
+ syncHash(location.hash===stockHash);
+}
+playerCarousel();
 injuries(INITIAL.map(p=>({name:p.name,...p.lines.find(l=>l.league==='NHL')})));
 transactions();editorialNews();if(window.BoltWatchFeed){sync();BoltWatchFeed.watch(sync);window.addEventListener('hashchange',sync);BoltWatchFeed.watch(editorialNews);window.addEventListener('hashchange',editorialNews)}
 })();
