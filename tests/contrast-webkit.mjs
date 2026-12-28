@@ -60,7 +60,12 @@ try{
   reports.push({label,findings});console.log('CONTRAST '+label+' '+JSON.stringify(findings));
  }
  async function go(path){await page.goto('http://127.0.0.1:8765/'+path,{waitUntil:'domcontentloaded'});await page.waitForTimeout(700)}
- await go('index.html');await page.locator('#bw-trending .bwt-home-row').first().waitFor({timeout:20000});await scan('Home');
+ await go('index.html');await scan('Home');
+ const playerCards=page.locator('#bw-player-carousel');
+ await playerCards.getByRole('tab',{name:'Stock Watch'}).click();
+ await playerCards.getByText('Trends and filters',{exact:true}).click();
+ await page.locator('#bw-trending .bwt-home-row').first().waitFor({timeout:20000});
+ await scan('Stock Watch');
  const siteNav=page.getByRole('navigation',{name:'Site navigation',exact:true});
  await siteNav.getByRole('link',{name:'Players',exact:true}).click();
  await scan('Open player navigation');

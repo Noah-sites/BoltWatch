@@ -23,6 +23,10 @@ try {
  await page.locator('html.js-ready').waitFor();
  await page.locator('#bw-home').waitFor({state:'visible'});
  await page.locator('#bw-home .bw-h-dashboard').waitFor({state:'visible'});
+ const playerCards=page.locator('#bw-player-carousel');
+ await playerCards.getByRole('tabpanel',{name:'Last game'}).waitFor();
+ await playerCards.getByRole('tab',{name:'Stock Watch'}).click();
+ await playerCards.getByText('Trends and filters',{exact:true}).click();
  await page.locator('#bw-trending .bwt-home-row').first().waitFor({timeout:30000});
  assert.match(await page.locator('#bw-trending').textContent(),/Points per game/);
  await page.locator('#bwt-home-win').selectOption('10');
