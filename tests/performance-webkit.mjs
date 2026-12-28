@@ -415,6 +415,7 @@ async function injuryRegression(browser){
   window.BoltWatchPerformance={snapshot:async()=>({players:Object.fromEntries(players.map(p=>[p.id,{games}]))})};
  });
  await page.addScriptTag({path:'scripts/trends.js'});
+ await page.locator('#bw-trending').getByText('Trends and filters',{exact:true}).click();
  await page.locator('#bwt-home-mode').waitFor();
  assert.equal(await page.locator('.bwt-home-row').count(),0,'IR and out players are paused, including curly apostrophe names');
  await page.selectOption('#bwt-home-mode','goalies');
