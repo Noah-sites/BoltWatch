@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-27T23:55:40+00:00",
+        "attempted": "2026-12-28T01:05:12+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T23:55:40+00:00",
+        "checked": "2026-12-28T01:05:12+00:00",
         "data": [
           {
             "a": 6,
@@ -152,11 +152,11 @@
           {
             "a": 1,
             "g": 3,
-            "gp": 16,
+            "gp": 17,
             "id": 10573,
             "name": "Holden Wale",
             "pim": 4,
-            "pm": -10,
+            "pm": -11,
             "pos": "D",
             "shpct": 13.04,
             "sog": 23
@@ -188,23 +188,23 @@
           {
             "a": 10,
             "g": 6,
-            "gp": 32,
+            "gp": 33,
             "id": 10689,
             "name": "Kristóf Papp",
             "pim": 13,
-            "pm": -16,
+            "pm": -17,
             "pos": "F",
-            "shpct": 11.11,
-            "sog": 54
+            "shpct": 10.71,
+            "sog": 56
           },
           {
             "a": 1,
             "g": 0,
-            "gp": 14,
+            "gp": 15,
             "id": 10716,
             "name": "Nathan Dunkley",
             "pim": 16,
-            "pm": -7,
+            "pm": -8,
             "pos": "F",
             "shpct": 0.0,
             "sog": 18
@@ -272,11 +272,11 @@
           {
             "a": 10,
             "g": 0,
-            "gp": 17,
+            "gp": 18,
             "id": 11047,
             "name": "Dyllan Gill",
             "pim": 2,
-            "pm": -7,
+            "pm": -8,
             "pos": "D",
             "shpct": 0.0,
             "sog": 35
@@ -342,23 +342,23 @@
           {
             "a": 5,
             "g": 4,
-            "gp": 23,
+            "gp": 24,
             "id": 11309,
             "name": "Connor Eddy",
-            "pim": 46,
+            "pim": 48,
             "pm": 0,
             "pos": "F",
-            "shpct": 10.53,
-            "sog": 38
+            "shpct": 10.26,
+            "sog": 39
           },
           {
             "a": 2,
             "g": 2,
-            "gp": 16,
+            "gp": 17,
             "id": 11310,
             "name": "Massimo Lombardi",
             "pim": 0,
-            "pm": 0,
+            "pm": -1,
             "pos": "F",
             "shpct": 11.76,
             "sog": 17
@@ -436,12 +436,12 @@
             "sog": 12
           }
         ],
-        "updated": "2026-12-27T23:55:40+00:00"
+        "updated": "2026-12-28T01:05:12+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-27T23:55:44+00:00",
+        "attempted": "2026-12-28T01:05:15+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T23:55:44+00:00",
+        "checked": "2026-12-28T01:05:15+00:00",
         "data": [
           {
             "against": 3,
@@ -741,7 +741,7 @@
             "state": "FINAL"
           },
           {
-            "against": 2,
+            "against": 3,
             "date": "2026-12-27",
             "home": false,
             "id": 25915,
@@ -1236,15 +1236,15 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-27T23:55:44+00:00"
+        "updated": "2026-12-28T01:05:15+00:00"
       },
       "standings": {
-        "attempted": "2026-12-27T23:55:41+00:00",
+        "attempted": "2026-12-28T01:05:14+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T23:55:41+00:00",
+        "checked": "2026-12-28T01:05:14+00:00",
         "data": {
           "division": "South",
-          "ga": 90,
+          "ga": 91,
           "gf": 64,
           "gp": 27,
           "l": 16,
@@ -1254,16 +1254,16 @@
           "sol": 1,
           "w": 9
         },
-        "updated": "2026-12-27T23:55:41+00:00"
+        "updated": "2026-12-28T01:05:14+00:00"
       },
       "team": "Orlando Solar Bears"
     },
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-27T23:55:30+00:00",
+        "attempted": "2026-12-28T01:05:04+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T23:55:30+00:00",
+        "checked": "2026-12-28T01:05:04+00:00",
         "data": [
           {
             "a": 2,
@@ -1624,9 +1624,9 @@
         "updated": "2026-12-27T23:14:29+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-27T23:55:33+00:00",
+        "attempted": "2026-12-28T01:05:07+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T23:55:33+00:00",
+        "checked": "2026-12-28T01:05:07+00:00",
         "data": [
           {
             "against": 0,
@@ -2424,9 +2424,9 @@
         "updated": "2026-12-27T23:14:33+00:00"
       },
       "standings": {
-        "attempted": "2026-12-27T23:55:31+00:00",
+        "attempted": "2026-12-28T01:05:05+00:00",
         "check_status": "ok",
-        "checked": "2026-12-27T23:55:31+00:00",
+        "checked": "2026-12-28T01:05:05+00:00",
         "data": {
           "division": "North",
           "ga": 87,
