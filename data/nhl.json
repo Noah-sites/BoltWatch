@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-29T00:05:04+00:00",
+    "attempted": "2026-12-29T00:23:30+00:00",
     "check_status": "ok",
-    "checked": "2026-12-29T00:05:04+00:00",
+    "checked": "2026-12-29T00:23:30+00:00",
     "data": [
       {
         "a": 5,
@@ -296,9 +296,9 @@
     "updated": "2026-12-27T02:52:15+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-29T00:05:04+00:00",
+    "attempted": "2026-12-29T00:23:31+00:00",
     "check_status": "ok",
-    "checked": "2026-12-29T00:05:04+00:00",
+    "checked": "2026-12-29T00:23:31+00:00",
     "data": [
       {
         "against": 5,
@@ -719,15 +719,15 @@
         "state": "OFF"
       },
       {
-        "against": null,
+        "against": 1,
         "date": "2026-12-28",
         "home": false,
         "id": 2026020623,
         "opponent": "Carolina Hurricanes",
         "result_type": null,
-        "score": null,
+        "score": 0,
         "start": "2026-12-29T00:00:00Z",
-        "state": "PRE"
+        "state": "LIVE"
       },
       {
         "against": null,
@@ -1225,14 +1225,14 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-29T00:05:04+00:00"
+    "updated": "2026-12-29T00:23:31+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-29T00:05:04+00:00",
+    "attempted": "2026-12-29T00:23:30+00:00",
     "check_status": "ok",
-    "checked": "2026-12-29T00:05:04+00:00",
+    "checked": "2026-12-29T00:23:30+00:00",
     "data": {
       "division": "Atlantic",
       "ga": 115,
