@@ -16,6 +16,8 @@ window.BoltWatchTrends=(()=>{
  // NHL logs record appearances, including games interrupted by injury. Retain these
  // player ID / game ID pairs after a return. Never infer injury from low minutes.
  const injuryGames=new Set([
+  '8477404/2026020623', // Guentzel https://www.nhl.com/lightning/news/the-backcheck-early-deficit-ends-with-bolts-loss-in-raleigh-dec-28-2026
+  '8480426/2026020623', // D’Astous https://www.nhl.com/lightning/news/the-backcheck-early-deficit-ends-with-bolts-loss-in-raleigh-dec-28-2026
   '8482929/2026020024', // Lilleberg https://www.dailyfaceoff.com/players/news/emil-lilleberg/37940
   '8475167/2026020167', // Hedman https://www.nhl.com/news/tampa-bay-lightning-utah-mammoth-game-preview-october-24-2026
   '8476878/2026020177', // Girgensons https://www.cbssports.com/fantasy/hockey/news/lightnings-zemgus-girgensons-hurt-in-saturdays-game/
