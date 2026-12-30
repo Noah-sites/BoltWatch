@@ -5,26 +5,26 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2026-12-29T23:57:33+00:00",
+        "attempted": "2026-12-30T00:58:24+00:00",
         "check_status": "ok",
-        "checked": "2026-12-29T23:57:33+00:00",
+        "checked": "2026-12-30T00:58:24+00:00",
         "data": [
           {
             "a": 6,
-            "g": 1,
-            "gp": 28,
+            "g": 2,
+            "gp": 29,
             "id": 7432,
             "name": "Brennan Saulnier",
-            "pim": 55,
-            "pm": -15,
+            "pim": 57,
+            "pm": -14,
             "pos": "F",
-            "shpct": 2.22,
-            "sog": 45
+            "shpct": 4.17,
+            "sog": 48
           },
           {
             "a": 7,
             "g": 5,
-            "gp": 28,
+            "gp": 29,
             "id": 7708,
             "name": "Tyler Bird",
             "pim": 20,
@@ -106,7 +106,7 @@
           {
             "a": 1,
             "g": 0,
-            "gp": 19,
+            "gp": 20,
             "id": 9581,
             "name": "Jack Dougherty",
             "pim": 20,
@@ -141,7 +141,7 @@
           },
           {
             "gaa": 2.81,
-            "gp": 4,
+            "gp": 5,
             "id": 10486,
             "name": "Connor Ungar",
             "pos": "G",
@@ -174,6 +174,18 @@
             "sog": 8
           },
           {
+            "a": 1,
+            "g": 0,
+            "gp": 1,
+            "id": 10660,
+            "name": "Gustav Müller",
+            "pim": 0,
+            "pm": 1,
+            "pos": "F",
+            "shpct": 0.0,
+            "sog": 1
+          },
+          {
             "a": 6,
             "g": 4,
             "gp": 13,
@@ -198,13 +210,13 @@
             "sog": 56
           },
           {
-            "a": 1,
+            "a": 2,
             "g": 0,
-            "gp": 15,
+            "gp": 16,
             "id": 10716,
             "name": "Nathan Dunkley",
             "pim": 16,
-            "pm": -8,
+            "pm": -7,
             "pos": "F",
             "shpct": 0.0,
             "sog": 19
@@ -212,22 +224,22 @@
           {
             "a": 2,
             "g": 0,
-            "gp": 26,
+            "gp": 27,
             "id": 10765,
             "name": "Tony Follmer",
             "pim": 16,
-            "pm": -1,
+            "pm": 0,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 18
+            "sog": 19
           },
           {
             "a": 3,
             "g": 1,
-            "gp": 24,
+            "gp": 25,
             "id": 10774,
             "name": "Andrew Bruder",
-            "pim": 12,
+            "pim": 14,
             "pm": -9,
             "pos": "F",
             "shpct": 3.57,
@@ -248,14 +260,14 @@
           {
             "a": 5,
             "g": 1,
-            "gp": 28,
+            "gp": 29,
             "id": 10797,
             "name": "Ethan Szmagaj",
             "pim": 6,
             "pm": 2,
             "pos": "D",
-            "shpct": 3.23,
-            "sog": 31
+            "shpct": 3.12,
+            "sog": 32
           },
           {
             "a": 0,
@@ -272,11 +284,11 @@
           {
             "a": 10,
             "g": 0,
-            "gp": 18,
+            "gp": 19,
             "id": 11047,
             "name": "Dyllan Gill",
             "pim": 2,
-            "pm": -9,
+            "pm": -8,
             "pos": "D",
             "shpct": 0.0,
             "sog": 36
@@ -330,7 +342,7 @@
           {
             "a": 13,
             "g": 6,
-            "gp": 28,
+            "gp": 29,
             "id": 11265,
             "name": "Luciano Wilson",
             "pim": 13,
@@ -342,7 +354,7 @@
           {
             "a": 5,
             "g": 4,
-            "gp": 24,
+            "gp": 25,
             "id": 11309,
             "name": "Connor Eddy",
             "pim": 48,
@@ -378,10 +390,10 @@
           {
             "a": 1,
             "g": 2,
-            "gp": 15,
+            "gp": 16,
             "id": 11360,
             "name": "Ian Amsbaugh",
-            "pim": 4,
+            "pim": 6,
             "pm": -3,
             "pos": "F",
             "shpct": 11.76,
@@ -438,7 +450,7 @@
           {
             "a": 2,
             "g": 0,
-            "gp": 4,
+            "gp": 5,
             "id": 11645,
             "name": "Wyatt Newpower",
             "pim": 2,
@@ -448,12 +460,12 @@
             "sog": 12
           }
         ],
-        "updated": "2026-12-29T16:50:53+00:00"
+        "updated": "2026-12-30T00:58:24+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-29T23:57:37+00:00",
+        "attempted": "2026-12-30T00:58:27+00:00",
         "check_status": "ok",
-        "checked": "2026-12-29T23:57:37+00:00",
+        "checked": "2026-12-30T00:58:27+00:00",
         "data": [
           {
             "against": 3,
@@ -764,15 +776,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 3,
             "date": "2026-12-29",
             "home": true,
             "id": 25905,
             "opponent": "Florida Everblades",
             "result_type": "REG",
-            "score": null,
+            "score": 1,
             "start": "2026-12-30T00:00:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -1248,16 +1260,16 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-28T18:51:53+00:00"
+        "updated": "2026-12-30T00:58:27+00:00"
       },
       "standings": {
-        "attempted": "2026-12-29T23:57:35+00:00",
+        "attempted": "2026-12-30T00:58:25+00:00",
         "check_status": "ok",
-        "checked": "2026-12-29T23:57:35+00:00",
+        "checked": "2026-12-30T00:58:25+00:00",
         "data": {
           "division": "South",
-          "ga": 94,
-          "gf": 64,
+          "ga": 97,
+          "gf": 65,
           "gp": 28,
           "l": 17,
           "otl": 1,
@@ -1266,16 +1278,16 @@
           "sol": 1,
           "w": 9
         },
-        "updated": "2026-12-28T01:50:08+00:00"
+        "updated": "2026-12-30T00:58:25+00:00"
       },
       "team": "Orlando Solar Bears"
     },
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2026-12-29T23:57:23+00:00",
+        "attempted": "2026-12-30T00:58:15+00:00",
         "check_status": "ok",
-        "checked": "2026-12-29T23:57:23+00:00",
+        "checked": "2026-12-30T00:58:15+00:00",
         "data": [
           {
             "a": 2,
@@ -1304,19 +1316,19 @@
           {
             "a": 2,
             "g": 2,
-            "gp": 17,
+            "gp": 18,
             "id": 6453,
             "name": "Clark Bishop",
             "pim": 16,
             "pm": -6,
             "pos": "C",
-            "shpct": 8.0,
-            "sog": 25
+            "shpct": 7.69,
+            "sog": 26
           },
           {
             "a": 3,
             "g": 0,
-            "gp": 21,
+            "gp": 22,
             "id": 6522,
             "name": "Steven Santini",
             "pim": 6,
@@ -1337,7 +1349,7 @@
           },
           {
             "gaa": 3.07,
-            "gp": 16,
+            "gp": 17,
             "id": 8484,
             "name": "Olivier Rodrigue",
             "pos": "G",
@@ -1372,7 +1384,7 @@
           {
             "a": 6,
             "g": 1,
-            "gp": 25,
+            "gp": 26,
             "id": 8884,
             "name": "Matteo Pietroniro",
             "pim": 39,
@@ -1540,7 +1552,7 @@
           {
             "a": 1,
             "g": 2,
-            "gp": 20,
+            "gp": 21,
             "id": 10526,
             "name": "Cooper Flinton",
             "pim": 15,
@@ -1599,10 +1611,10 @@
           {
             "a": 1,
             "g": 4,
-            "gp": 25,
+            "gp": 26,
             "id": 11025,
             "name": "Noah Steen",
-            "pim": 30,
+            "pim": 32,
             "pm": -4,
             "pos": "LW",
             "shpct": 23.53,
@@ -1633,12 +1645,12 @@
             "sog": 19
           }
         ],
-        "updated": "2026-12-27T23:14:29+00:00"
+        "updated": "2026-12-30T00:58:15+00:00"
       },
       "schedule": {
-        "attempted": "2026-12-29T23:57:26+00:00",
+        "attempted": "2026-12-30T00:58:18+00:00",
         "check_status": "ok",
-        "checked": "2026-12-29T23:57:26+00:00",
+        "checked": "2026-12-30T00:58:18+00:00",
         "data": [
           {
             "against": 0,
@@ -1960,15 +1972,15 @@
             "state": "FINAL"
           },
           {
-            "against": null,
+            "against": 1,
             "date": "2026-12-29",
             "home": false,
             "id": 1029573,
             "opponent": "Toronto Marlies",
             "result_type": "REG",
-            "score": null,
+            "score": 0,
             "start": "2026-12-30T00:00:00+00:00",
-            "state": "FUT"
+            "state": "LIVE"
           },
           {
             "against": null,
@@ -2433,15 +2445,15 @@
             "state": "FUT"
           }
         ],
-        "updated": "2026-12-27T23:14:33+00:00"
+        "updated": "2026-12-30T00:58:18+00:00"
       },
       "standings": {
-        "attempted": "2026-12-29T23:57:24+00:00",
+        "attempted": "2026-12-30T00:58:16+00:00",
         "check_status": "ok",
-        "checked": "2026-12-29T23:57:24+00:00",
+        "checked": "2026-12-30T00:58:16+00:00",
         "data": {
           "division": "North",
-          "ga": 87,
+          "ga": 88,
           "gf": 82,
           "gp": 29,
           "l": 12,
@@ -2451,7 +2463,7 @@
           "sol": 0,
           "w": 12
         },
-        "updated": "2026-12-27T23:14:31+00:00"
+        "updated": "2026-12-30T00:58:16+00:00"
       },
       "team": "Syracuse Crunch"
     }
