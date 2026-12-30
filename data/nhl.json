@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-30T02:54:27+00:00",
+    "attempted": "2026-12-30T03:19:12+00:00",
     "check_status": "ok",
-    "checked": "2026-12-30T02:54:27+00:00",
+    "checked": "2026-12-30T03:19:12+00:00",
     "data": [
       {
         "a": 5,
@@ -296,9 +296,9 @@
     "updated": "2026-12-29T18:21:31+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-30T02:54:27+00:00",
+    "attempted": "2026-12-30T03:19:12+00:00",
     "check_status": "ok",
-    "checked": "2026-12-30T02:54:27+00:00",
+    "checked": "2026-12-30T03:19:12+00:00",
     "data": [
       {
         "against": 5,
@@ -730,15 +730,15 @@
         "state": "OFF"
       },
       {
-        "against": 4,
+        "against": 5,
         "date": "2026-12-29",
         "home": true,
         "id": 2026020628,
         "opponent": "Nashville Predators",
-        "result_type": null,
+        "result_type": "SO",
         "score": 4,
         "start": "2026-12-30T00:00:00Z",
-        "state": "CRIT"
+        "state": "FINAL"
       },
       {
         "against": null,
@@ -1225,25 +1225,25 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-30T02:54:27+00:00"
+    "updated": "2026-12-30T03:19:12+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-30T02:54:27+00:00",
+    "attempted": "2026-12-30T03:19:12+00:00",
     "check_status": "ok",
-    "checked": "2026-12-30T02:54:27+00:00",
+    "checked": "2026-12-30T03:19:12+00:00",
     "data": {
       "division": "Atlantic",
-      "ga": 121,
-      "gf": 118,
-      "gp": 39,
+      "ga": 126,
+      "gf": 122,
+      "gp": 40,
       "l": 14,
-      "otl": 5,
-      "pts": 45,
+      "otl": 6,
+      "pts": 46,
       "rank": 4,
       "w": 20
     },
-    "updated": "2026-12-29T02:53:44+00:00"
+    "updated": "2026-12-30T03:19:12+00:00"
   }
 }
