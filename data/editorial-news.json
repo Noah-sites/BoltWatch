@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "checked": "2026-12-29T06:45:34.303Z",
-  "updated": "2026-12-29T06:45:34.303Z",
+  "updated": "2026-12-31T01:12:00Z",
   "stories": [
+    {
+      "kind": "official",
+      "date": "2026-12-30",
+      "source": "NHL.com",
+      "title": "Lightning suspend Kucherov without pay pending trade",
+      "summary": "General manager Julien BriseBois announced that Kucherov must remain away from the team while Tampa Bay seeks a trade. No completed deal was announced.",
+      "url": "https://www.nhl.com/news/nikita-kucherov-suspended-by-tampa-bay-lightning"
+    },
     {
       "kind": "reported",
       "date": "2026-12-29",
@@ -74,14 +82,6 @@
       "title": "Holmberg resumes team skating; Hagel expected back",
       "summary": "Holmberg skated with teammates for the first time since his November injury and remains out for at least another week. Hagel took second-line and first-power-play reps at the morning skate.",
       "url": "https://www.nhl.com/lightning/news/brandon-hagel-trending-toward-return-against-florida-panthers-saturday-pontus-holmberg-skates-in-sunrise"
-    },
-    {
-      "kind": "rumor",
-      "date": "2026-12-25",
-      "source": "Sports Illustrated / Austin Dobbins",
-      "title": "Dreger reports league expectation that Tampa Bay retains Kucherov through deadline",
-      "summary": "Darren Dreger described an expectation among NHL general managers that Tampa Bay could keep Kucherov for a playoff run despite uncertainty over an extension. No trade or extension was announced.",
-      "url": "https://www.si.com/nhl/lightning/onsi/news/the-latest-on-lightning-nhl-superstar-nikita-kucherov-01maq3mfscr0"
     },
     {
       "kind": "reported",
