@@ -1,8 +1,8 @@
 {
   "players": {
-    "attempted": "2026-12-31T21:22:48+00:00",
+    "attempted": "2026-12-31T21:57:25+00:00",
     "check_status": "ok",
-    "checked": "2026-12-31T21:22:48+00:00",
+    "checked": "2026-12-31T21:57:25+00:00",
     "data": [
       {
         "a": 6,
@@ -296,9 +296,9 @@
     "updated": "2026-12-30T03:56:05+00:00"
   },
   "schedule": {
-    "attempted": "2026-12-31T21:22:48+00:00",
+    "attempted": "2026-12-31T21:57:25+00:00",
     "check_status": "ok",
-    "checked": "2026-12-31T21:22:48+00:00",
+    "checked": "2026-12-31T21:57:25+00:00",
     "data": [
       {
         "against": 5,
@@ -741,15 +741,15 @@
         "state": "OFF"
       },
       {
-        "against": 5,
+        "against": 4,
         "date": "2026-12-31",
         "home": true,
         "id": 2026020644,
         "opponent": "Montréal Canadiens",
-        "result_type": null,
+        "result_type": "REG",
         "score": 1,
         "start": "2026-12-31T19:00:00Z",
-        "state": "LIVE"
+        "state": "FINAL"
       },
       {
         "against": null,
@@ -1225,25 +1225,25 @@
         "state": "FUT"
       }
     ],
-    "updated": "2026-12-31T21:22:48+00:00"
+    "updated": "2026-12-31T21:57:25+00:00"
   },
   "schema": 1,
   "season": 20262027,
   "standings": {
-    "attempted": "2026-12-31T21:22:48+00:00",
+    "attempted": "2026-12-31T21:57:25+00:00",
     "check_status": "ok",
-    "checked": "2026-12-31T21:22:48+00:00",
+    "checked": "2026-12-31T21:57:25+00:00",
     "data": {
       "division": "Atlantic",
-      "ga": 126,
-      "gf": 122,
-      "gp": 40,
-      "l": 14,
+      "ga": 130,
+      "gf": 123,
+      "gp": 41,
+      "l": 15,
       "otl": 6,
       "pts": 46,
-      "rank": 4,
+      "rank": 5,
       "w": 20
     },
-    "updated": "2026-12-30T03:19:12+00:00"
+    "updated": "2026-12-31T21:57:25+00:00"
   }
 }
