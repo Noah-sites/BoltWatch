@@ -1,8 +1,32 @@
 {
   "schema": 1,
   "checked": "2026-12-29T06:45:34.303Z",
-  "updated": "2026-12-31T01:12:00Z",
+  "updated": "2027-01-01T22:40:00Z",
   "stories": [
+    {
+      "kind": "reported",
+      "date": "2027-01-01",
+      "source": "Daily Faceoff / Eduardo Encina and Erik Erlendsson",
+      "title": "Holmberg expected back Saturday; Hagel remains out",
+      "summary": "Holmberg is expected to return against Buffalo. Hagel practiced Friday but is ruled out for Saturday; no confirmed return date.",
+      "url": "https://www.dailyfaceoff.com/teams/tampa-bay-lightning/news"
+    },
+    {
+      "kind": "reported",
+      "date": "2027-01-01",
+      "source": "Hockey.com",
+      "title": "Jakob Pelletier reassigned to Syracuse",
+      "summary": "Tampa Bay sent Pelletier back to its AHL affiliate after two NHL games this week.",
+      "url": "https://www.hockey.com/news/nhl-roster-moves-for-friday-january-1-8nlhy3"
+    },
+    {
+      "kind": "reported",
+      "date": "2027-01-01",
+      "source": "Reuters",
+      "title": "Guentzel reaches 700 points in loss to Montreal",
+      "summary": "Tampa Bay lost 4–1 on December 31. Guentzel scored shorthanded, while Hedman and Carlson each reached 1,200 NHL games.",
+      "url": "https://www.reuters.com/sports/nhl/habs-prevail-lightnings-first-game-without-nikita-kucherov--flm-2027-01-01/"
+    },
     {
       "kind": "official",
       "date": "2026-12-30",
@@ -74,30 +98,6 @@
       "title": "Hagel returns as Lightning fall 4–1 to Florida",
       "summary": "Brandon Hagel returned after his injury absence. John Carlson scored Tampa Bay’s only goal and the Lightning fell to 20–13–5.",
       "url": "https://www.sportsnet.ca/nhl/article/panthers-roll-past-lightning-in-another-penalty-laden-battle-of-florida/"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-26",
-      "source": "Tampa Bay Lightning / Benjamin Pierce",
-      "title": "Holmberg resumes team skating; Hagel expected back",
-      "summary": "Holmberg skated with teammates for the first time since his November injury and remains out for at least another week. Hagel took second-line and first-power-play reps at the morning skate.",
-      "url": "https://www.nhl.com/lightning/news/brandon-hagel-trending-toward-return-against-florida-panthers-saturday-pontus-holmberg-skates-in-sunrise"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-23",
-      "source": "Tampa Bay Lightning / Benjamin Pierce",
-      "title": "Girgensons sets Latvian NHL games-played record",
-      "summary": "Zemgus Girgensons played his 876th NHL game on December 22, surpassing Sandis Ozolinsh for the most appearances by a Latvian-born player.",
-      "url": "https://www.nhl.com/lightning/news/next-stop-history-zemgus-girgensons-takes-latvias-nhl-games-played-crown"
-    },
-    {
-      "kind": "reported",
-      "date": "2026-12-23",
-      "source": "Tampa Bay Lightning / Benjamin Pierce",
-      "title": "Vasilevskiy makes 31 saves in shootout loss",
-      "summary": "Vasilevskiy returned from a three-game injury absence as Tampa Bay lost 2–1 to St. Louis on December 22. Jake Guentzel tied the game late, and Lucas Mercuri recorded 10 hits.",
-      "url": "https://www.nhl.com/lightning/news/the-backcheck-andrei-vasilevskiy-jake-guentzel-help-tampa-bay-lightning-tie-st-louis-blues-late-but-tuesday-ends-in-shootout-loss"
     }
   ]
 }
