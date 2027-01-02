@@ -5,9 +5,9 @@
     "ORL": {
       "league": "ECHL",
       "players": {
-        "attempted": "2027-01-02T00:59:11+00:00",
+        "attempted": "2027-01-02T01:30:04+00:00",
         "check_status": "ok",
-        "checked": "2027-01-02T00:59:11+00:00",
+        "checked": "2027-01-02T01:30:04+00:00",
         "data": [
           {
             "a": 6,
@@ -106,11 +106,11 @@
           {
             "a": 1,
             "g": 0,
-            "gp": 21,
+            "gp": 22,
             "id": 9581,
             "name": "Jack Dougherty",
             "pim": 20,
-            "pm": -4,
+            "pm": -3,
             "pos": "D",
             "shpct": 0.0,
             "sog": 19
@@ -175,15 +175,15 @@
           },
           {
             "a": 1,
-            "g": 0,
-            "gp": 2,
+            "g": 1,
+            "gp": 3,
             "id": 10660,
             "name": "Gustav Müller",
             "pim": 0,
-            "pm": 0,
+            "pm": 1,
             "pos": "F",
-            "shpct": 0.0,
-            "sog": 2
+            "shpct": 25.0,
+            "sog": 4
           },
           {
             "a": 6,
@@ -216,7 +216,7 @@
             "id": 10716,
             "name": "Nathan Dunkley",
             "pim": 18,
-            "pm": -10,
+            "pm": -9,
             "pos": "F",
             "shpct": 0.0,
             "sog": 20
@@ -236,14 +236,14 @@
           {
             "a": 3,
             "g": 1,
-            "gp": 26,
+            "gp": 27,
             "id": 10774,
             "name": "Andrew Bruder",
-            "pim": 14,
+            "pim": 16,
             "pm": -8,
             "pos": "F",
-            "shpct": 3.03,
-            "sog": 33
+            "shpct": 2.94,
+            "sog": 34
           },
           {
             "a": 0,
@@ -260,11 +260,11 @@
           {
             "a": 5,
             "g": 2,
-            "gp": 30,
+            "gp": 31,
             "id": 10797,
             "name": "Ethan Szmagaj",
             "pim": 6,
-            "pm": 3,
+            "pm": 4,
             "pos": "D",
             "shpct": 5.56,
             "sog": 36
@@ -342,23 +342,23 @@
           {
             "a": 15,
             "g": 6,
-            "gp": 30,
+            "gp": 31,
             "id": 11265,
             "name": "Luciano Wilson",
             "pim": 13,
             "pm": 1,
             "pos": "F",
-            "shpct": 8.57,
-            "sog": 70
+            "shpct": 8.45,
+            "sog": 71
           },
           {
-            "a": 5,
+            "a": 6,
             "g": 4,
             "gp": 27,
             "id": 11309,
             "name": "Connor Eddy",
-            "pim": 57,
-            "pm": -3,
+            "pim": 55,
+            "pm": -2,
             "pos": "F",
             "shpct": 9.09,
             "sog": 44
@@ -457,15 +457,15 @@
             "pm": -5,
             "pos": "D",
             "shpct": 0.0,
-            "sog": 16
+            "sog": 17
           }
         ],
-        "updated": "2027-01-02T00:59:11+00:00"
+        "updated": "2027-01-02T01:30:04+00:00"
       },
       "schedule": {
-        "attempted": "2027-01-02T00:59:14+00:00",
+        "attempted": "2027-01-02T01:30:07+00:00",
         "check_status": "ok",
-        "checked": "2027-01-02T00:59:14+00:00",
+        "checked": "2027-01-02T01:30:07+00:00",
         "data": [
           {
             "against": 3,
@@ -798,13 +798,13 @@
             "state": "FINAL"
           },
           {
-            "against": 1,
+            "against": 2,
             "date": "2027-01-01",
             "home": true,
             "id": 25940,
             "opponent": "South Carolina Stingrays",
             "result_type": "REG",
-            "score": 0,
+            "score": 1,
             "start": "2027-01-02T00:00:00+00:00",
             "state": "LIVE"
           },
@@ -1260,16 +1260,16 @@
             "state": "FUT"
           }
         ],
-        "updated": "2027-01-02T00:15:21+00:00"
+        "updated": "2027-01-02T01:30:07+00:00"
       },
       "standings": {
-        "attempted": "2027-01-02T00:59:12+00:00",
+        "attempted": "2027-01-02T01:30:06+00:00",
         "check_status": "ok",
-        "checked": "2027-01-02T00:59:12+00:00",
+        "checked": "2027-01-02T01:30:06+00:00",
         "data": {
           "division": "South",
-          "ga": 102,
-          "gf": 67,
+          "ga": 103,
+          "gf": 68,
           "gp": 30,
           "l": 18,
           "otl": 2,
@@ -1278,16 +1278,16 @@
           "sol": 1,
           "w": 9
         },
-        "updated": "2027-01-02T00:15:20+00:00"
+        "updated": "2027-01-02T01:30:06+00:00"
       },
       "team": "Orlando Solar Bears"
     },
     "SYR": {
       "league": "AHL",
       "players": {
-        "attempted": "2027-01-02T00:59:01+00:00",
+        "attempted": "2027-01-02T01:29:56+00:00",
         "check_status": "ok",
-        "checked": "2027-01-02T00:59:01+00:00",
+        "checked": "2027-01-02T01:29:56+00:00",
         "data": [
           {
             "a": 2,
@@ -1648,9 +1648,9 @@
         "updated": "2026-12-31T03:33:49+00:00"
       },
       "schedule": {
-        "attempted": "2027-01-02T00:59:05+00:00",
+        "attempted": "2027-01-02T01:29:59+00:00",
         "check_status": "ok",
-        "checked": "2027-01-02T00:59:05+00:00",
+        "checked": "2027-01-02T01:29:59+00:00",
         "data": [
           {
             "against": 0,
@@ -2448,9 +2448,9 @@
         "updated": "2026-12-31T03:33:52+00:00"
       },
       "standings": {
-        "attempted": "2027-01-02T00:59:03+00:00",
+        "attempted": "2027-01-02T01:29:57+00:00",
         "check_status": "ok",
-        "checked": "2027-01-02T00:59:03+00:00",
+        "checked": "2027-01-02T01:29:57+00:00",
         "data": {
           "division": "North",
           "ga": 91,
